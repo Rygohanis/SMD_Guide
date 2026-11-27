@@ -4,22 +4,25 @@
 
 Live site: **https://rygohanis.github.io/SMD_Guide/**
 
-Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin and PDC side by side. It shows:
+Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from 12 manufacturers (KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin, PDC, Murata, Samsung, Knowles, TDK, KEMET) side by side. It shows:
 
 - the **typical part in 3D**: the average nominal across makers, with dimension callouts
 - the **tolerance envelope**: the min of mins and max of maxes, which a footprint has to clear
 - **land patterns**: each maker's recommended pads, plus IPC-7351B pads computed from the tolerances
 - a **maker overlay**, to see how the outlines differ
 - for MLCCs, **size + rated voltage → the possible thickness classes (H)**
+- **metal lead frame MLCCs** ("MegaCap"): L-type / J-type / tab leads, 1–2 stacked chips
+- a **part number engine**: paste an ordering code into the search box to decode it and open its sheet (with the exact thickness where the code fixes it), or build a valid ordering code from parameters on any sheet. It covers 22 series, and every datasheet example round-trips in the tests.
 
-Each of the four 3D layers can be switched on and off. Every value links to the datasheet it came from (document, revision, page) and carries a `verified` flag.
+Each of the 3D layers can be switched on and off, and the classic views (iso, top, bottom, front, side) are one click away. Every value links to the datasheet it came from (document, revision, page) and carries a `verified` flag.
 
 ## Coverage
 
 | Phase | Content |
 |---|---|
-| **I (now)** | Thick-film chip resistors and MLCCs (X7R) in 0603 · 0805 · 1206 · 1210 |
-| II | 0402 · 1812 · 2010 · 2512 · thin film / anti-sulfur / current sense · 2010 low-ohm shunts (< 7 mΩ, Isabellenhütte / KOA pad designs) · Murata metal-frame MLCCs (PSA L-type / J-type) · SOT-23 and other packages · automated datasheet refresh |
+| **I (now)** | Thick-film chip resistors and chip MLCCs (X7R) in 0603 · 0805 · 1206 · 1210; metal lead frame MLCCs 1206–2225; part number engine |
+| next | Mouser / DigiKey cross-check of part numbers and dimensions |
+| II | 0402 · 1812 · 2010 · 2512 chips · thin film / anti-sulfur / current sense · 2010 low-ohm shunts (< 7 mΩ, Isabellenhütte / KOA pad designs) · SOT-23 and other packages · automated datasheet refresh |
 
 ```mermaid
 flowchart LR
@@ -49,6 +52,7 @@ design/                    design sketches and build spec
 ```bash
 python -m http.server 8000     # then open http://localhost:8000/
 node tests/core.test.mjs       # logic tests
+node tests/pn-engine.test.mjs  # part number engine (decode/encode round-trips)
 ```
 
 ## Data caveats

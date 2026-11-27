@@ -1,177 +1,177 @@
 {
- "schema": 1,
- "datasetId": "mlcc-metalframe",
- "mfr": "KEMET",
- "series": "KPS (X7R commercial)",
- "example": "C1210C475M5R1C",
- "exampleIsVerbatim": true,
- "examples": [
-  "C1210C475M5R1C",
-  "C1210C224K5R2C",
-  "C2220C476M3R2C"
- ],
- "segments": [
-  {
-   "id": "prefix",
-   "type": "literal",
-   "code": "C"
-  },
-  {
-   "id": "size",
-   "type": "enum",
-   "label": "Case size (EIA)",
-   "options": [
+  "schema": 1,
+  "datasetId": "mlcc-metalframe",
+  "mfr": "KEMET",
+  "series": "KPS (X7R commercial)",
+  "example": "C1210C475M5R1C",
+  "exampleIsVerbatim": true,
+  "examples": [
+    "C1210C475M5R1C",
+    "C1210C224K5R2C",
+    "C2220C476M3R2C"
+  ],
+  "segments": [
     {
-     "code": "1210",
-     "value": "1210",
-     "label": "1210"
+      "id": "prefix",
+      "type": "literal",
+      "code": "C"
     },
     {
-     "code": "1812",
-     "value": "1812",
-     "label": "1812"
+      "id": "size",
+      "type": "enum",
+      "label": "Case size (EIA)",
+      "options": [
+        {
+          "code": "1210",
+          "value": "1210",
+          "label": "1210"
+        },
+        {
+          "code": "1812",
+          "value": "1812",
+          "label": "1812"
+        },
+        {
+          "code": "2220",
+          "value": "2220",
+          "label": "2220"
+        }
+      ],
+      "length": 4
     },
     {
-     "code": "2220",
-     "value": "2220",
-     "label": "2220"
+      "id": "spec",
+      "type": "literal",
+      "code": "C"
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Capacitance",
+      "unit": "pF",
+      "encoding": "pf-3",
+      "length": 3,
+      "notes": ""
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Capacitance tolerance",
+      "options": [
+        {
+          "code": "K",
+          "value": "10%",
+          "label": "10%"
+        },
+        {
+          "code": "M",
+          "value": "20%",
+          "label": "20%"
+        }
+      ],
+      "length": 1
+    },
+    {
+      "id": "voltage",
+      "type": "enum",
+      "label": "Rated voltage (VDC)",
+      "options": [
+        {
+          "code": "8",
+          "value": "10 V",
+          "label": "10 V"
+        },
+        {
+          "code": "4",
+          "value": "16 V",
+          "label": "16 V"
+        },
+        {
+          "code": "3",
+          "value": "25 V",
+          "label": "25 V"
+        },
+        {
+          "code": "5",
+          "value": "50 V",
+          "label": "50 V"
+        },
+        {
+          "code": "1",
+          "value": "100 V",
+          "label": "100 V"
+        },
+        {
+          "code": "A",
+          "value": "250 V",
+          "label": "250 V"
+        }
+      ],
+      "length": 1
+    },
+    {
+      "id": "dielectric",
+      "type": "literal",
+      "code": "R"
+    },
+    {
+      "id": "chips",
+      "type": "enum",
+      "label": "Design",
+      "options": [
+        {
+          "code": "1",
+          "value": "1",
+          "label": "KPS single chip stack"
+        },
+        {
+          "code": "2",
+          "value": "2",
+          "label": "KPS double chip stack"
+        }
+      ],
+      "length": 1
+    },
+    {
+      "id": "finish",
+      "type": "enum",
+      "label": "Leadframe finish",
+      "options": [
+        {
+          "code": "C",
+          "value": "100% matte Sn",
+          "label": "100% matte Sn"
+        }
+      ],
+      "length": 1
     }
-   ],
-   "length": 4
-  },
-  {
-   "id": "spec",
-   "type": "literal",
-   "code": "C"
-  },
-  {
-   "id": "value",
-   "type": "value",
-   "label": "Capacitance",
-   "unit": "pF",
-   "encoding": "pf-3",
-   "length": 3,
-   "notes": ""
-  },
-  {
-   "id": "tol",
-   "type": "enum",
-   "label": "Capacitance tolerance",
-   "options": [
+  ],
+  "constraints": [
     {
-     "code": "K",
-     "value": "10%",
-     "label": "10%"
+      "if": {
+        "chips": "2"
+      },
+      "then": {
+        "tol": [
+          "M"
+        ]
+      }
     },
     {
-     "code": "M",
-     "value": "20%",
-     "label": "20%"
+      "text": "Double chip stacks are only available in M (+-20 %); single chip stacks in K or M. The ordering code has a packaging/C-Spec suffix (e.g. 7186) that was not decoded."
     }
-   ],
-   "length": 1
+  ],
+  "notInPartNumber": [
+    "leadType",
+    "thickness"
+  ],
+  "source": {
+    "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+    "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade)",
+    "rev": "8/11/2016",
+    "page": 2,
+    "retrieved": "2026-11-27"
   },
-  {
-   "id": "voltage",
-   "type": "enum",
-   "label": "Rated voltage (VDC)",
-   "options": [
-    {
-     "code": "8",
-     "value": "10 V",
-     "label": "10 V"
-    },
-    {
-     "code": "4",
-     "value": "16 V",
-     "label": "16 V"
-    },
-    {
-     "code": "3",
-     "value": "25 V",
-     "label": "25 V"
-    },
-    {
-     "code": "5",
-     "value": "50 V",
-     "label": "50 V"
-    },
-    {
-     "code": "1",
-     "value": "100 V",
-     "label": "100 V"
-    },
-    {
-     "code": "A",
-     "value": "250 V",
-     "label": "250 V"
-    }
-   ],
-   "length": 1
-  },
-  {
-   "id": "dielectric",
-   "type": "literal",
-   "code": "R"
-  },
-  {
-   "id": "chips",
-   "type": "enum",
-   "label": "Design",
-   "options": [
-    {
-     "code": "1",
-     "value": "1",
-     "label": "KPS single chip stack"
-    },
-    {
-     "code": "2",
-     "value": "2",
-     "label": "KPS double chip stack"
-    }
-   ],
-   "length": 1
-  },
-  {
-   "id": "finish",
-   "type": "enum",
-   "label": "Leadframe finish",
-   "options": [
-    {
-     "code": "C",
-     "value": "100% matte Sn",
-     "label": "100% matte Sn"
-    }
-   ],
-   "length": 1
-  }
- ],
- "constraints": [
-  {
-   "if": {
-    "chips": "2"
-   },
-   "then": {
-    "tol": [
-     "M"
-    ]
-   }
-  },
-  {
-   "text": "Double chip stacks are only available in M (+-20 %); single chip stacks in K or M. The ordering code has a packaging/C-Spec suffix (e.g. 7186) that was not decoded."
-  }
- ],
- "notInPartNumber": [
-  "leadType",
-  "thickness"
- ],
- "source": {
-  "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
-  "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade)",
-  "rev": "8/11/2016",
-  "page": 2,
-  "retrieved": "2026-11-27"
- },
- "verified": true,
- "notes": "Ordering information on p.2 (C2220C106M5R2C style, C-Spec suffix after the finish letter). Examples are catalog numbers shown in the performance graphs. KPS commercial is J lead only; KEMET L-lead stacks belong to a different (KPS-MCC/MCL) family not covered here."
+  "verified": true,
+  "notes": "Ordering information on p.2 (C2220C106M5R2C style, C-Spec suffix after the finish letter). Examples are catalog numbers shown in the performance graphs. KPS commercial is J lead only; KEMET L-lead stacks belong to a different (KPS-MCC/MCL) family not covered here. Datasheet inconsistency (checked 2026-11-27): the impedance chart labels C1210C224K5R2C as a 2-chip stack with K tolerance, which contradicts the ordering footnote (2-chip stacks M only). The ordering rule is treated as authoritative."
 }

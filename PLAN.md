@@ -69,7 +69,8 @@ WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
 - Makers: + Walsin, PDC (PSA group), and catalog/colors/markers for Murata, Samsung, Knowles, TDK, KEMET.
 - **MLCC metal lead frame** ("MegaCap") option under MLCC: PDC FE, Murata KRM/KR3, TDK CKG, KEMET KPS, Knowles Syfer leaded; L-type / J-type / tab, 1–2 stacked chips, E lead foot. The 3D shape is `mlcc-leaded`.
 - Chip MLCC: + Murata GRM, Samsung CL, Knowles Syfer X7R (0603–1210). Murata data is from the C02E catalog (Dec 2016) + per-part sheets: refresh to a current Murata source. Murata 1210 unverified. Samsung/Knowles publish no land pattern.
-Next: WP10 PN engine → WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`).
+- **WP10 part number engine DONE**: `js/pn.js` (decode/encode/describe), search decode + per-sheet builder panel, 282 tests. Known: the KEMET KPS datasheet contradicts itself (chart label C1210C224K5R2C vs the 2-chip = M-only ordering rule; the engine follows the rule).
+Next: WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`). It confirms the constructed example part numbers.
 
 ### Metal lead frame data limits
 - PDC FE thickness (Table I, 1.45–13.55 mm) isn't mapped to size/stack/voltage, so H is unknown and excluded from stats.

@@ -35,7 +35,9 @@ const isLeaded = (sheet) => sheet?.meta?.shape === 'mlcc-leaded';
 const col = (m) => `var(--mfr-${MFR[m]?.key ?? 'koa'})`;
 
 let data, sheets, viewer = null;
-const state = { sheet: null, voltage: null, leadType: null, chips: null, mfrs: null, layers: new Set(DEFAULT_LAYERS), level: 'B', theme: 'light', view: 'iso' };
+/* part number engine (js/pn.js), loaded lazily; the page works without it */
+let pnMod = null, patterns = null, patternsP = null, patternsErr = null, pnWanted = false;
+const state = { sheet: null, voltage: null, leadType: null, chips: null, mfrs: null, layers: new Set(DEFAULT_LAYERS), level: 'B', theme: 'light', view: 'iso', t: null, pn: null, pnIn: null, fromMfr: null };
 let appliedView = 'iso';   // what the 3D viewer currently shows (null after a manual orbit)
 
 /* ------------------------------------------------------------ marks */
@@ -65,12 +67,12 @@ function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, qs = ''] = raw.split('?');
   const [ds, size] = path.split('/');
-  const out = { ds, size, v: null, m: null, layers: null, view: null, lead: null, chips: null };
+  const out = { ds, size, v: null, m: null, layers: null, view: null, lead: null, chips: null, t: null, pn: null };
   for (const part of qs.split('&')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
     const k = part.slice(0, i), v = part.slice(i + 1);
-    if (k === 'v') out.v = v; else if (k === 'm') out.m = v; else if (k === 'layers') out.layers = v; else if (k === 'view') out.view = v; else if (k === 'lead') out.lead = dec(v); else if (k === 'chips') out.chips = v;
+    if (k === 'v') out.v = v; else if (k === 'm') out.m = v; else if (k === 'layers') out.layers = v; else if (k === 'view') out.view = v; else if (k === 'lead') out.lead = dec(v); else if (k === 'chips') out.chips = v; else if (k === 't') out.t = dec(v); else if (k === 'pn') out.pn = dec(v);
   }
   return out;
 }
@@ -114,23 +116,27 @@ function applyHash() {
   state.mfrs = ms.length && ms.length < sheet.mfrs.length ? ms : null;
   state.layers = h.layers != null ? new Set(h.layers.split(',').filter((l) => LAYER_KEYS.includes(l))) : new Set(DEFAULT_LAYERS);
   state.view = VIEW_NAMES.includes(h.view) ? h.view : 'iso';
+  state.t = h.t || null; state.pnIn = h.pn || null; state.pn = null; state.fromMfr = null;
+  if (state.pnIn) pnWanted = true;
   render();
 }
 
-function buildHash(sheet, { voltage, mfrs, layers, view, leadType, chips }) {
+function buildHash(sheet, { voltage, mfrs, layers, view, leadType, chips, t, pn }) {
   const q = [];
   if (leadType) q.push(`lead=${encodeURIComponent(leadType)}`);
   if (chips) q.push(`chips=${chips}`);
   if (voltage != null) q.push(`v=${voltage}`);
   else if (sheet.voltages?.length) q.push('v=all');
   if (mfrs?.length) q.push(`m=${mfrs.map(encodeURIComponent).join(',')}`);
+  if (t) q.push(`t=${encodeURIComponent(t)}`);
   const same = layers.size === DEFAULT_LAYERS.length && DEFAULT_LAYERS.every((l) => layers.has(l));
   if (!same) q.push(`layers=${LAYER_KEYS.filter((l) => layers.has(l)).join(',')}`);
   if (view && view !== 'iso') q.push(`view=${view}`);
+  if (pn) q.push(`pn=${encodeURIComponent(pn)}`);
   return `#/${sheet.datasetId}/${sheet.size}${q.length ? '?' + q.join('&') : ''}`;
 }
 function syncHash() {
-  const h = buildHash(state.sheet, state);
+  const h = buildHash(state.sheet, { ...state, pn: state.pn ?? state.pnIn });
   if (location.hash !== h) history.replaceState(null, '', h);
 }
 function openSheet(sheet, parsed) {
@@ -229,6 +235,7 @@ function render() {
   document.title = `${c.sheet.size} ${datasetName(c.sheet.meta)}: SMD Guide`;
   renderDatasetSwitch();
   renderDial(c);
+  renderPn(c);
   renderTitleBlock(c);
   renderViewer(c);
   renderSched(c);
@@ -401,7 +408,7 @@ function renderTitleBlock(c) {
       : hs
       ? `At <strong>${state.voltage} V</strong>, ${sheet.size} height is <strong>${hs.minOfMins != null ? hs.minOfMins.toFixed(2) + '–' : '≤ '}${hs.maxOfMaxes.toFixed(2)}</strong> mm across the selected makers.${c.reset ? ' <em>Maker filter was reset: none of the selected makers has data at this voltage.</em>' : ''}`
       : `No maker in this data publishes ${sheet.size} parts rated ${state.voltage} V.`;
-    $('#thick').innerHTML = recs.filter((r) => r.options.length && !r.Hunknown).map((r) => `<div class="th-row"><span class="w" style="color:${col(r.mfr)}">${esc(recLabel(r, recs))}</span>${r.options.map((o) => `<span class="c" title="${esc(o.notes)}">${esc(o.code)} <i>${o.T.maxOnly ? '≤' : ''}${o.T.nom.toFixed(2)}</i></span>`).join('')}</div>`).join('')
+    $('#thick').innerHTML = recs.filter((r) => r.options.length && !r.Hunknown).map((r) => `<div class="th-row"><span class="w" style="color:${col(r.mfr)}">${esc(recLabel(r, recs))}</span>${r.options.map((o) => { const hi = isFromT(r, o); return `<span class="c${hi ? ' pn-hi' : ''}" title="${esc(o.notes)}${hi ? ' (from part number)' : ''}">${esc(o.code)} <i>${o.T.maxOnly ? '≤' : ''}${o.T.nom.toFixed(2)}</i></span>`; }).join('')}${r.options.some((o) => isFromT(r, o)) ? '<span class="pn-tag">from part number</span>' : ''}</div>`).join('')
       || '';
   }
 
@@ -414,13 +421,15 @@ function renderTitleBlock(c) {
     const on = actSet.has(m);
     return rs.map((r) => {
       if (r.unavailable) return `<li class="nodata" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(recLabel(r, recs))}</span><span class="sr">no data at ${state.voltage} V</span></span><span></span></label></li>`;
-      return `<li class="${on ? '' : 'off'}" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(recLabel(r, recs))}</span><span class="sr">${esc(r.series)}</span></span>
+      return `<li class="${on ? '' : 'off'}" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(recLabel(r, recs))}</span><span class="sr">${esc(r.series)}</span>${state.fromMfr === m ? '<span class="pn-tag">from part number</span>' : ''}</span>
       <input type="checkbox" data-mfr="${esc(m)}"${on ? ' checked' : ''}${on && onlyOne ? ' disabled' : ''} aria-label="Show ${esc(recLabel(r, recs))}"></label></li>`;
     });
   }).join('');
   $('[data-theme-set="light"]').setAttribute('aria-pressed', String(state.theme === 'light'));
   $('[data-theme-set="dark"]').setAttribute('aria-pressed', String(state.theme === 'dark'));
 }
+/* thickness chip that matches the class given by a part number (t= in the URL, or a decoded pn=) */
+const isFromT = (r, o) => state.t != null && String(o.code) === state.t && (state.fromMfr ? r.mfr === state.fromMfr : !state.mfrs || state.mfrs.includes(r.mfr));
 /* "Murata KRM" when the maker has several records in the sheet, else just the maker */
 const seriesTag = (r) => String(r.series).split(/[\s(]/)[0];
 const mfrCount = (r, rows) => rows.filter((x) => x.mfr === r.mfr).length;
@@ -639,6 +648,258 @@ function renderTable(c) {
   }).join('');
 }
 
+/* ------------------------------------------------------------ part number panel */
+function ensurePatterns() {
+  patternsP ??= import('./pn.js').then(async (m) => { const ps = await m.loadPatterns('./data/'); pnMod = m; patterns = ps; })
+    .catch((e) => { patternsErr = e; patterns = null; console.warn('Part number engine unavailable:', e); });
+  return patternsP;
+}
+const pnRefresh = () => { if (state.sheet) { const c = context(); renderPn(c); renderTitleBlock(c); } };
+
+/* engineering notation → number in Ω or pF: 100n, 0.1u, 1µ, 4k7, 10k, 1R5, 100p, 2.2u, 47, 0R. null when unreadable */
+function parseEng(text, cap) {
+  let s = String(text ?? '').replace(/\s+/g, '').replace(/µ/g, 'u').replace(/(ohms?|Ω)$/i, '');
+  if (cap) s = s.replace(/F$/i, '');
+  if (!s) return null;
+  const mult = (ch) => {
+    if (!ch) return 1;
+    if (cap) return { p: 1, n: 1e3, u: 1e6, r: 1 }[ch.toLowerCase()] ?? null;
+    if (ch === 'M') return 1e6;
+    if (ch === 'm') return 1e-3;
+    return { r: 1, k: 1e3 }[ch.toLowerCase()] ?? null;
+  };
+  let m = /^(\d+(?:\.\d+)?|\.\d+)([A-Za-z]?)$/.exec(s), v, k;
+  if (m) { v = parseFloat(m[1]); k = mult(m[2]); }
+  else if ((m = /^(\d*)([A-Za-z])(\d*)$/.exec(s)) && (m[1] || m[3])) { v = parseFloat(`${m[1] || '0'}.${m[3] || '0'}`); k = mult(m[2]); }
+  else return null;
+  return k == null ? null : Number((v * k).toPrecision(12));
+}
+
+const pnS = { patId: null, codes: {}, valueText: '', dirty: false, key: null, note: '' };
+const patById = (id) => patterns?.find((p) => p.id === id);
+const segName = (seg) => seg.label || seg.id;
+/* EIA size of a size option ("21" → 0805, from its value / label) */
+const optSize = (o) => {
+  if (/^\d{4}$/.test(String(o.value ?? ''))) return String(o.value);
+  const m = /\b(\d{4})\b/.exec(`${o.value ?? ''} ${o.label ?? ''}`);
+  return m && !/mm/i.test(m[0]) ? m[1] : null;
+};
+const optVolts = (o) => { const m = /^\s*([\d.]+)\s*(k?)\s*V?\b/i.exec(String(o.value ?? '')); return m ? parseFloat(m[1]) * (m[2] ? 1000 : 1) : null; };
+const optChips = (o) => { const m = /(\d)\s*chips?/i.exec(o.label ?? '') ?? (/single/i.test(o.label ?? '') ? [0, '1'] : null); return m ? parseInt(m[1], 10) : null; };
+const exCache = new Map();
+function exampleOf(p) {
+  if (!exCache.has(p.id)) {
+    let ex = null;
+    try { ex = p.example.pn ? pnMod.decode(p.example.pn, [p])[0] ?? null : null; } catch { /* no example */ }
+    exCache.set(p.id, ex);
+  }
+  return exCache.get(p.id);
+}
+const exCode = (p, id) => exampleOf(p)?.segments.find((s) => s.id === id)?.code;
+const isCap = (p) => /f$/i.test(p.segments.find((s) => s.id === p.mainValueId)?.unit ?? '');
+
+/* codes the sheet fixes: size (locked), voltage, lead style / chips */
+function sheetCodes(p, c) {
+  const out = {}, seg = (id) => p.segments.find((s) => s.id === id && s.type === 'enum');
+  const sz = seg('size');
+  if (sz) out.size = sz.options.find((o) => optSize(o) === c.sheet.size)?.code ?? '';
+  const v = seg('voltage');
+  if (v && state.voltage != null) { const o = v.options.find((x) => optVolts(x) === state.voltage); if (o) out.voltage = o.code; }
+  if (isLeaded(c.sheet) && state.chips != null) {
+    const ch = seg('chips');
+    if (ch) { const o = ch.options.find((x) => parseInt(x.code, 10) === state.chips); if (o) out.chips = o.code; }
+    for (const id of ['struct', 'tcode']) { const o = seg(id)?.options.find((x) => optChips(x) === state.chips); if (o) out[id] = o.code; }
+    const ctl = seg('control');
+    if (p.mfr === 'PDC' && ctl && state.leadType) { const o = ctl.options.find((x) => x.code === state.leadType); if (o) out.control = o.code; }
+  }
+  return out;
+}
+/* start values: the pattern's own example where it is an option, else the first option */
+function baseCodes(p) {
+  const out = {};
+  for (const seg of p.segments) {
+    if (seg.type === 'enum') {
+      const ex = exCode(p, seg.id);
+      out[seg.id] = ex != null && (seg.options.some((o) => o.code === ex) || (ex === '' && seg.optional)) ? ex : (seg.optional ? '' : seg.options[0]?.code ?? '');
+    } else if (seg.type === 'value' && seg.id !== p.mainValueId) out[seg.id] = exCode(p, seg.id) ?? '';
+  }
+  return out;
+}
+
+function renderPn(c) {
+  const host = $('#pn-body');
+  if (!host) return;
+  if (!patterns) {
+    host.innerHTML = patternsErr ? '<p class="pn-msg">The part number patterns could not be loaded, so this panel is unavailable. The rest of the sheet is not affected.</p>' : '<p class="pn-msg">Loading part number patterns…</p>';
+    if (pnWanted && !patternsErr) ensurePatterns().then(pnRefresh);
+    state.pn = null;
+    return;
+  }
+  const sheet = c.sheet;
+  const pats = patterns.filter((p) => p.datasetId === sheet.datasetId && sheet.mfrs.includes(p.mfr));
+  if (!pats.length) { host.innerHTML = '<p class="pn-msg">No part number pattern for the makers on this sheet yet.</p>'; state.pn = null; return; }
+  const key = `${sheet.id}|${state.voltage}|${state.leadType}|${state.chips}`;
+  let pat = pats.find((p) => p.id === pnS.patId);
+  if (!pat) {
+    const act = new Set(c.act.map((r) => r.mfr));
+    pat = pats.find((p) => act.has(p.mfr)) ?? pats[0];
+    Object.assign(pnS, { patId: pat.id, codes: { ...baseCodes(pat), ...sheetCodes(pat, c) }, valueText: '', dirty: false, key, note: '' });
+  } else if (pnS.key !== key) { Object.assign(pnS.codes, sheetCodes(pat, c)); pnS.key = key; }
+  if (state.pnIn) {                                              // decode a pn= from the URL
+    const want = state.pnIn;
+    state.pnIn = null;
+    let cs = [];
+    try { cs = pnMod.decode(want, pats, data); } catch (e) { console.warn('decode failed', e); }
+    const hit = cs.find((x) => x.info?.size === sheet.size) ?? cs[0];
+    if (hit) {
+      pat = pats.find((p) => p.id === hit.patternId);
+      const main = pat.mainValueId, ms = pat.segments.find((s) => s.id === main);
+      pnS.codes = {};
+      for (const sg of hit.segments) pnS.codes[sg.id] = sg.code;
+      pnS.valueText = ms ? (ms.encoding === 'custom' ? pnS.codes[main] ?? '' : hit.value?.text ?? '') : '';
+      Object.assign(pnS, { patId: pat.id, dirty: true, key, note: '' });
+      state.fromMfr = hit.mfr;
+      if (state.t == null && hit.info?.thickness && sheet.datasetId === 'mlcc') state.t = hit.info.thickness.code;
+    } else pnS.note = `"${want}" does not match a part number pattern of the makers on this sheet.`;
+  }
+  const p = pat, der = sheetCodes(p, c);
+  const optHtml = (seg) => {
+    const cur = pnS.codes[seg.id] ?? '';
+    const known = seg.options.some((o) => o.code === cur);
+    const blank = !known || (seg.optional && !seg.options.some((o) => o.code === ''));
+    return (blank ? `<option value=""${known ? '' : ' selected'}>${seg.optional ? '— none —' : '— choose —'}</option>` : '')
+      + seg.options.map((o) => `<option value="${esc(o.code)}"${o.code === cur ? ' selected' : ''}>${esc(o.code === '' ? '(none)' : o.code)} · ${esc(o.label ?? o.value ?? '')}</option>`).join('');
+  };
+  const fields = p.segments.map((seg) => {
+    const id = `pn-s-${seg.id}`;
+    if (seg.type === 'literal') return seg.code ? `<div class="pn-f"><span class="lb">${esc(seg.label || 'Fixed text')}</span><span class="pn-fixed num">${esc(seg.code)}</span></div>` : '';
+    if (seg.type === 'enum') {
+      const locked = seg.id === 'size' && der.size;
+      const from = der[seg.id] && pnS.codes[seg.id] === der[seg.id];
+      return `<div class="pn-f"><label for="${id}">${esc(segName(seg))}${seg.optional ? ' (optional)' : ''}</label><select id="${id}" data-seg="${esc(seg.id)}"${locked ? ' disabled' : ''}>${optHtml(seg)}</select>${locked ? `<small class="pn-from">locked to ${esc(sheet.size)}, code ${esc(der.size)}</small>` : from ? '<small class="pn-from">from this sheet</small>' : ''}</div>`;
+    }
+    const ex = exCode(p, seg.id);
+    if (seg.id === p.mainValueId) {
+      const cap = isCap(p), custom = seg.encoding === 'custom';
+      const hint = custom ? `Code string${seg.length ? `, ${seg.length} characters` : ''}${ex ? `, for example ${ex} (as in ${p.example.pn})` : ''}${cap ? '. A value such as 100n also works.' : '.'}`
+        : cap ? 'Engineering notation, pF unless a suffix is given: 100n, 0.1u, 1µ, 4n7, 1R5, 100p' : 'Engineering notation, in ohms: 10k, 4k7, 1R5, 100, 0R';
+      return `<div class="pn-f pn-val"><label for="pn-v">${esc(segName(seg))}</label><input id="pn-v" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(pnS.valueText)}" placeholder="${custom ? esc(ex ?? 'code') : cap ? 'e.g. 100n' : 'e.g. 4k7'}" aria-describedby="pn-v-hint pn-enc"><span class="pn-enc num" id="pn-enc" aria-live="polite"></span><small id="pn-v-hint" class="pn-from">${esc(hint)}</small></div>`;
+    }
+    return `<div class="pn-f"><label for="${id}">${esc(segName(seg))}</label><input id="${id}" data-seg="${esc(seg.id)}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(pnS.codes[seg.id] ?? '')}"${seg.length ? ` maxlength="${seg.length}"` : ''}><small class="pn-from">Free code${seg.length ? `, ${seg.length} characters` : ''}${ex ? `, for example ${esc(ex)}` : ''}</small></div>`;
+  }).join('');
+  host.innerHTML = `${pnS.note ? `<p class="pn-msg pn-note" role="status">⚠ ${esc(pnS.note)}</p>` : ''}
+    <div class="pn-ctl">
+      <div class="pn-f pn-pat"><label for="pn-pat">Maker / series</label><span class="pn-sel">${markSvg(p.mfr, 18, 5.5)}<select id="pn-pat">${pats.map((x) => `<option value="${esc(x.id)}"${x.id === p.id ? ' selected' : ''}>${esc(MFR[x.mfr]?.short ?? x.mfr)} ${esc(x.series)}</option>`).join('')}</select></span></div>
+      <div class="pn-segs">${fields}</div>
+    </div>
+    <div class="pn-out">
+      <div class="pn-pnrow"><output id="pn-code" class="pn-code num" aria-label="Part number"></output><button type="button" id="pn-copy" class="pn-copy">Copy</button></div>
+      <div id="pn-blocks" class="pn-blocks" role="list" aria-label="Segment breakdown"></div>
+      <div id="pn-status" role="status"></div>
+      <p id="pn-t" class="pn-t"></p>
+      <p id="pn-trust" class="pn-trust"></p>
+    </div>`;
+  updatePnOut();
+}
+
+function updatePnOut() {
+  const p = patById(pnS.patId);
+  if (!p || !$('#pn-code')) return;
+  const main = p.segments.find((s) => s.id === p.mainValueId);
+  const cap = isCap(p), values = {};
+  let badValue = null;
+  for (const seg of p.segments) {
+    if (seg.type === 'enum') values[seg.id] = pnS.codes[seg.id] ?? '';
+    else if (seg.type === 'value' && seg !== main) values[seg.id] = String(pnS.codes[seg.id] ?? '').toUpperCase();
+  }
+  const raw = pnS.valueText.trim();
+  if (main && raw) {
+    if (main.encoding === 'custom') {
+      const n = cap && /[pnuµ.]/i.test(raw) ? parseEng(raw, true) : null;
+      values[main.id] = n ?? raw.toUpperCase().replace(/\s+/g, '');
+    } else {
+      const n = parseEng(raw, cap);
+      if (n == null) badValue = `Could not read "${raw}" as a ${cap ? 'capacitance' : 'resistance'}. Try ${cap ? '100n, 4n7, 1R5, 100p' : '10k, 4k7, 1R5, 47'}.`;
+      else values[main.id] = n;
+    }
+  }
+  const res = pnMod.encode(p, values);
+  const names = Object.fromEntries(p.segments.map((s) => [s.id, segName(s)]));
+  let errors = res.errors.map((e) => e.replace(/^missing required segment: (\S+)/, (_, id) => `Missing: ${names[id] ?? id}`));
+  if (badValue) errors = [badValue, ...errors.filter((e) => e !== `Missing: ${names[main.id]}`)];
+  const codes = res.codes ?? {};
+  const blocks = p.segments.map((seg) => {
+    let code = seg.type === 'literal' ? seg.code ?? '' : seg === main ? codes[seg.id] ?? '' : (res.pn != null ? codes[seg.id] : pnS.codes[seg.id]) ?? '';
+    const o = seg.type === 'enum' ? seg.options.find((x) => x.code === code) : null;
+    if (seg === main && !code) code = '…';
+    return code === '' ? null : { code, name: segName(seg), kind: seg === main ? 'value' : seg.type, title: o?.label ?? seg.label ?? '' };
+  }).filter(Boolean);
+  const text = res.pn ?? blocks.map((b) => b.code).join('');
+  const out = $('#pn-code');
+  out.textContent = text || '—';
+  out.classList.toggle('bad', !res.pn);
+  $('#pn-copy').disabled = !res.pn;
+  $('#pn-blocks').innerHTML = blocks.map((b) => `<div class="pn-b ${b.kind}" role="listitem" style="--bc:${col(p.mfr)}" title="${esc(b.title)}"><b>${esc(b.code)}</b><span>${esc(b.name)}</span></div>`).join('');
+  $('#pn-enc').textContent = main && codes[main.id] && !badValue ? `→ ${codes[main.id]}${typeof values[main.id] === 'number' ? ' · ' + pnMod.formatValue(values[main.id], main.unit) : ''}` : '';
+  const warns = res.warnings;
+  let st;
+  if (errors.length) st = `<div class="pn-st err"><span aria-hidden="true">✗</span> ${errors.length > 1 ? `${errors.length} problems` : 'Not a valid part number yet'}</div><ul class="pn-list err">${errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`;
+  else st = '<div class="pn-st ok"><span aria-hidden="true">✓</span> Valid part number</div>';
+  if (!errors.length && warns.length) st += `<details class="pn-warn"><summary><span aria-hidden="true">⚠</span> ${warns.length} datasheet note${warns.length > 1 ? 's' : ''} this tool does not check</summary><ul class="pn-list">${warns.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>`;
+  $('#pn-status').innerHTML = st;
+  let tl = '';
+  if (res.pn) {
+    let info = null;
+    try { info = pnMod.decode(res.pn, [p], data)[0]?.info ?? null; } catch { /* ignore */ }
+    const hasT = p.segments.some((s) => s.id === 'thickness' || s.id === 'tcode');
+    if (info?.thickness) tl = `T for this part = <strong class="num">${esc(fmtT(info.thickness))}</strong> mm (class ${esc(info.thickness.code)})`;
+    else if (hasT) tl = `<span aria-hidden="true">⚠</span> T for this part: not found in the data for this size and voltage${info?.warnings?.length ? ` (${esc(info.warnings[0])})` : ''}`;
+    else if (p.notInPartNumber?.includes('thickness')) tl = 'Thickness is not part of this maker’s part number. See the thickness classes for this voltage in the title block.';
+  }
+  $('#pn-t').innerHTML = tl;
+  $('#pn-t').hidden = !tl;
+  const s = p.source, when = [s?.rev, s?.page != null && `p.${s.page}`].filter(Boolean).join(', ');
+  $('#pn-trust').innerHTML = `<span class="pn-badge ${p.verified ? 'ok' : 'no'}">${p.verified ? '✓ Pattern from the datasheet' : 'Unverified pattern'}</span> ${s?.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.doc)}</a>` : esc(s?.doc ?? '')} <span class="docn">${esc(when)}</span>`
+    + (p.example.verbatim === false ? ' <span class="pn-badge warn">⚠ constructed pattern; confirm with the distributor</span>' : '');
+  state.pn = pnS.dirty && res.pn ? res.pn : null;
+  syncHash();
+}
+
+function copyText(text) {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+  return new Promise((ok, fail) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy') ? ok() : fail(new Error('copy refused')); } catch (e) { fail(e); } finally { ta.remove(); }
+  });
+}
+const pnBody = $('#pn-body');
+{
+  const onPn = (e) => {
+    const t = e.target;
+    if (t.id === 'pn-pat') {
+      const p = patById(t.value), c = context();
+      if (!p) return;
+      Object.assign(pnS, { patId: p.id, codes: { ...baseCodes(p), ...sheetCodes(p, c) }, dirty: true, note: '' });
+      renderPn(c);
+      $('#pn-pat')?.focus();
+    } else if (t.id === 'pn-v') { pnS.valueText = t.value; pnS.dirty = true; updatePnOut(); }
+    else if (t.dataset?.seg) { pnS.codes[t.dataset.seg] = t.value; pnS.dirty = true; updatePnOut(); }
+  };
+  pnBody.addEventListener('input', onPn);
+  pnBody.addEventListener('change', onPn);
+  pnBody.addEventListener('click', (e) => {
+    const b = e.target.closest('#pn-copy');
+    if (!b || b.disabled) return;
+    copyText($('#pn-code').textContent).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Copy failed'; })
+      .finally(() => setTimeout(() => { b.textContent = 'Copy'; }, 1600));
+  });
+  if ('IntersectionObserver' in window) {                                  // load the patterns shortly before the panel scrolls into view
+    new IntersectionObserver((es, ob) => { if (es.some((x) => x.isIntersecting)) { ob.disconnect(); pnWanted = true; ensurePatterns().then(pnRefresh); } }, { rootMargin: '600px' }).observe(pnBody);
+  } else pnWanted = true;
+}
+
 /* ------------------------------------------------------------ search */
 const q = $('#q'), dd = $('#dd');
 let hits = [], active = -1, parsed = null;
@@ -652,14 +913,66 @@ function chipsHtml(p) {
 function updateSearch() {
   parsed = parseQuery(q.value, data);
   $('#chips').innerHTML = chipsHtml(parsed);
-  hits = searchSheets(sheets, parsed);
+  hits = [...pnHits(q.value), ...searchSheets(sheets, parsed)];
   active = hits.findIndex((h) => !h.planned);
   renderDD();
+}
+/* ---- part number decode in the search box */
+const looksLikePn = (t) => /^[A-Za-z0-9][A-Za-z0-9-]{7,}$/.test(t.trim()) && /[A-Za-z]/.test(t) && /\d/.test(t);
+const tolText = (seg) => {
+  const m = /^(?:\+-|\+\/-|±)?\s*([\d.]+)\s*%$/.exec(String(seg?.value ?? ''));
+  return m ? `±${m[1]} %` : (seg?.label ?? '');
+};
+const fmtT = (t) => {
+  if (!t) return '';
+  const T = t.T;
+  if (T.plus != null && T.minus == null) return `≤ ${(T.nom + T.plus).toFixed(2)}`;
+  if (T.plus != null && T.plus === T.minus) return `${T.nom.toFixed(2)} ±${T.plus.toFixed(2)}`;
+  return `${T.nom.toFixed(2)} +${(T.plus ?? 0).toFixed(2)}/−${(T.minus ?? 0).toFixed(2)}`;
+};
+/* "0805 · X7R · 25 V · 1 µF · ±10 %" */
+function pnSummary(cand, info) {
+  const seg = (...ids) => ids.map((id) => cand.segments.find((s) => s.id === id)).find((x) => x && x.code);
+  const diel = seg('dielectric', 'diel', 'temp', 'tc');
+  const parts = [info.size, diel && (diel.value && !/^\d/.test(diel.value) ? diel.value : diel.code),
+    info.leadType && `${LEAD_NAME[info.leadType] ?? info.leadType}${info.chips ? ` ×${info.chips}` : ''}`,
+    info.voltage != null && `${info.voltage} V`, cand.value?.text, seg('tol') && tolText(seg('tol'))];
+  return parts.filter(Boolean).join(' · ');
+}
+function pnHits(text) {
+  if (!patterns || !looksLikePn(text)) return [];
+  let cs;
+  try { cs = pnMod.decode(text, patterns, data); } catch (e) { console.warn('decode failed', e); return []; }
+  if (!cs.length || cs[0].score < 4) return [];
+  const norm = text.toUpperCase().replace(/\s+/g, '');
+  const out = [], seen = new Set();
+  for (const cand of cs.filter((c) => c.score === cs[0].score)) {
+    const info = cand.info ?? pnMod.describe(cand, data);
+    const key = `${cand.patternId}|${info.hash}|${cand.value?.text}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ pn: true, cand, info, norm, hash: `${info.hash}&pn=${encodeURIComponent(norm)}` });
+  }
+  const amb = out.length > 1;
+  return out.slice(0, 5).map((h) => ({ ...h, amb }));
+}
+function pnRowHtml(h, i) {
+  const { cand, info } = h;
+  const warn = [...cand.warnings, ...info.warnings];
+  const t = info.thickness ? `<span class="pn-l3 num">T = ${fmtT(info.thickness)} (class ${esc(info.thickness.code)})</span>` : '';
+  return `<div class="dd-row dd-pn" role="option" id="opt-${i}" data-i="${i}" aria-selected="${i === active}"><span class="pn-mk">${markSvg(cand.mfr, 18, 5.5)}</span>
+    <span class="pn-main"><span class="pn-l1"><b>${esc(MFR[cand.mfr]?.short ?? cand.mfr)} ${esc(cand.series)}</b>${h.amb ? '<span class="tag">ambiguous</span>' : ''}</span><span class="pn-l2 num">${esc(pnSummary(cand, info))}</span>${t}</span>
+    ${warn.length ? `<span class="pn-w" title="${esc(warn.join('; '))}" aria-hidden="true">⚠</span><span class="sr">Warning: ${esc(warn.join('; '))}</span>` : '<span></span>'}</div>`;
 }
 function renderDD() {
   if (!hits.length) { dd.innerHTML = '<div class="dd-empty">No sheet matches. Try fewer words.</div>'; setOpen(true); return; }
   let html = '', last = null;
   hits.forEach((h, i) => {
+    if (h.pn) {
+      if (last !== 'pn') { last = 'pn'; html += `<div class="dd-h" role="presentation"><span>Part number</span>${h.amb ? '<span>ambiguous</span>' : ''}</div>`; }
+      html += pnRowHtml(h, i);
+      return;
+    }
     if (h.datasetId !== last) {
       last = h.datasetId;
       html += `<div class="dd-h" role="presentation"><span>${esc(datasetName(h.meta))}</span>${h.planned ? '<span>Phase II</span>' : ''}</div>`;
@@ -692,12 +1005,16 @@ function moveActive(dir) {
 function commit(i) {
   const h = hits[i];
   if (!h || h.planned) return;
+  if (h.pn) { location.hash = h.hash; setOpen(false); q.blur(); return; }
   openSheet(h, parsed);
   setOpen(false);
   q.blur();
 }
 q.addEventListener('input', updateSearch);
-q.addEventListener('focus', () => { if (dd.hidden) updateSearch(); });
+q.addEventListener('focus', () => {
+  if (dd.hidden) updateSearch();
+  if (!patterns) ensurePatterns().then(() => { if (patterns && document.activeElement === q && looksLikePn(q.value)) updateSearch(); });
+});
 q.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown') { e.preventDefault(); if (dd.hidden) updateSearch(); else moveActive(1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); if (dd.hidden) updateSearch(); else moveActive(-1); }
@@ -786,7 +1103,7 @@ function setLeadParams(lead, chips) {
   const has = (l, n) => ds.parts.some((p) => p.size === sheet.size && p.leadType === l && (p.chips ?? 1) === n);
   if (!has(lead, chips)) chips = sheet.chips.find((n) => has(lead, n)) ?? chips;
   state.leadType = lead; state.chips = chips;
-  history.pushState(null, '', buildHash(sheet, state));
+  history.pushState(null, '', buildHash(sheet, { ...state, t: null, pn: null }));
   applyHash();
 }
 $('#lead-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-lead]'); if (b) setLeadParams(b.dataset.lead, state.chips); });

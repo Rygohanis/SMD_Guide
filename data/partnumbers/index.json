@@ -1,0 +1,22 @@
+{
+  "files": [
+    "asj-cr.json",
+    "kemet-kps.json",
+    "knowles-leaded-x7r.json",
+    "knowles-syfer-x7r.json",
+    "koa-rk73b.json",
+    "kyocera-avx-x7r.json",
+    "murata-grm.json",
+    "murata-kr3.json",
+    "murata-krm.json",
+    "pdc-fe.json",
+    "pdc-fn.json",
+    "samsung-cl.json",
+    "tdk-ckg.json",
+    "vishay-crcw.json",
+    "vishay-vj.json",
+    "walsin-gp.json",
+    "yageo-cc.json",
+    "yageo-rc.json"
+  ]
+}

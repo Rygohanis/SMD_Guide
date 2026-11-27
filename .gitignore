@@ -9,3 +9,4 @@ shots/
 .env.*
 !.env.example
 design/shots/
+.chrome-profiles/
