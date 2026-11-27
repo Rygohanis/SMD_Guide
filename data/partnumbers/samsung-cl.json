@@ -1,0 +1,704 @@
+{
+  "schema": 1,
+  "mfr": "Samsung",
+  "series": "CL",
+  "datasetId": "mlcc",
+  "example": "CL10A106MQ8NNNC",
+  "exampleIsVerbatim": true,
+  "examples": [
+    "CL21B104KBCNNNC"
+  ],
+  "constructedExampleNote": "CL10A106MQ8NNNC is printed verbatim in the catalog Part Numbering diagram (CL 10 A 106 M Q 8 N N N C = 0603, X5R, 10 uF, +-20 %, 6.3 V, 0.80 mm). CL21B104KBCNNNC is not printed in the catalog; it is the catalog list entry \"CL21B104KBCNNN#\" with the packaging code C (7\" reel, paper) appended, and is the part named in the task brief.",
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "CL"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Size code (inch/mm)",
+      "length": 2,
+      "options": [
+        {
+          "code": "10",
+          "value": "0603",
+          "label": "0603/1608"
+        },
+        {
+          "code": "21",
+          "value": "0805",
+          "label": "0805/2012"
+        },
+        {
+          "code": "31",
+          "value": "1206",
+          "label": "1206/3216"
+        },
+        {
+          "code": "32",
+          "value": "1210",
+          "label": "1210/3225"
+        }
+      ]
+    },
+    {
+      "id": "diel",
+      "type": "enum",
+      "label": "Dielectric",
+      "length": 1,
+      "options": [
+        {
+          "code": "C",
+          "value": "C0G",
+          "label": "C0G"
+        },
+        {
+          "code": "G",
+          "value": "X8G",
+          "label": "X8G"
+        },
+        {
+          "code": "A",
+          "value": "X5R",
+          "label": "X5R"
+        },
+        {
+          "code": "X",
+          "value": "X6S",
+          "label": "X6S"
+        },
+        {
+          "code": "W",
+          "value": "X6T",
+          "label": "X6T"
+        },
+        {
+          "code": "B",
+          "value": "X7R",
+          "label": "X7R, -55 to 125 C, +-15 %"
+        },
+        {
+          "code": "K",
+          "value": "X7R(S)",
+          "label": "X7R(S) (DC bias 0.5Vr TCC)"
+        },
+        {
+          "code": "Y",
+          "value": "X7S",
+          "label": "X7S"
+        },
+        {
+          "code": "Z",
+          "value": "X7T",
+          "label": "X7T"
+        },
+        {
+          "code": "F",
+          "value": "Y5V",
+          "label": "Y5V"
+        },
+        {
+          "code": "M",
+          "value": "X8M",
+          "label": "X8M"
+        },
+        {
+          "code": "E",
+          "value": "X8L",
+          "label": "X8L"
+        },
+        {
+          "code": "J",
+          "value": "JIS-B",
+          "label": "JIS-B"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Capacitance",
+      "unit": "pF",
+      "encoding": "pf-3",
+      "length": 3,
+      "notes": "2 significant digits + zeros; R = decimal point below 10 pF."
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Capacitance tolerance",
+      "length": 1,
+      "options": [
+        {
+          "code": "N",
+          "value": "+-0.03pF",
+          "label": "+-0.03pF"
+        },
+        {
+          "code": "A",
+          "value": "+-0.05pF",
+          "label": "+-0.05pF"
+        },
+        {
+          "code": "B",
+          "value": "+-0.1pF",
+          "label": "+-0.1pF"
+        },
+        {
+          "code": "C",
+          "value": "+-0.25pF",
+          "label": "+-0.25pF"
+        },
+        {
+          "code": "H",
+          "value": "+0.25pF",
+          "label": "+0.25pF"
+        },
+        {
+          "code": "L",
+          "value": "-0.25pF",
+          "label": "-0.25pF"
+        },
+        {
+          "code": "D",
+          "value": "+-0.5pF",
+          "label": "+-0.5pF"
+        },
+        {
+          "code": "F",
+          "value": "+-1pF (<10pF) / +-1% (>=10pF)",
+          "label": "+-1pF (<10pF) / +-1% (>=10pF)"
+        },
+        {
+          "code": "G",
+          "value": "+-2%",
+          "label": "+-2%"
+        },
+        {
+          "code": "J",
+          "value": "+-5%",
+          "label": "+-5%"
+        },
+        {
+          "code": "U",
+          "value": "+5%",
+          "label": "+5%"
+        },
+        {
+          "code": "V",
+          "value": "-5%",
+          "label": "-5%"
+        },
+        {
+          "code": "K",
+          "value": "+-10%",
+          "label": "+-10%"
+        },
+        {
+          "code": "M",
+          "value": "+-20%",
+          "label": "+-20%"
+        },
+        {
+          "code": "Z",
+          "value": "-20,+80%",
+          "label": "-20,+80%"
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "type": "enum",
+      "label": "Rated voltage",
+      "length": 1,
+      "options": [
+        {
+          "code": "S",
+          "value": "2.5",
+          "label": "2.5 Vdc"
+        },
+        {
+          "code": "R",
+          "value": "4",
+          "label": "4 Vdc"
+        },
+        {
+          "code": "Q",
+          "value": "6.3",
+          "label": "6.3 Vdc"
+        },
+        {
+          "code": "P",
+          "value": "10",
+          "label": "10 Vdc"
+        },
+        {
+          "code": "O",
+          "value": "16",
+          "label": "16 Vdc"
+        },
+        {
+          "code": "A",
+          "value": "25",
+          "label": "25 Vdc"
+        },
+        {
+          "code": "L",
+          "value": "35",
+          "label": "35 Vdc"
+        },
+        {
+          "code": "B",
+          "value": "50",
+          "label": "50 Vdc"
+        },
+        {
+          "code": "C",
+          "value": "100",
+          "label": "100 Vdc"
+        },
+        {
+          "code": "D",
+          "value": "200",
+          "label": "200 Vdc"
+        },
+        {
+          "code": "E",
+          "value": "250",
+          "label": "250 Vdc"
+        },
+        {
+          "code": "F",
+          "value": "350",
+          "label": "350 Vdc"
+        },
+        {
+          "code": "G",
+          "value": "500",
+          "label": "500 Vdc"
+        },
+        {
+          "code": "H",
+          "value": "630",
+          "label": "630 Vdc"
+        },
+        {
+          "code": "I",
+          "value": "1000",
+          "label": "1 kVdc"
+        },
+        {
+          "code": "J",
+          "value": "2000",
+          "label": "2 kVdc"
+        },
+        {
+          "code": "K",
+          "value": "3000",
+          "label": "3 kVdc"
+        }
+      ]
+    },
+    {
+      "id": "thickness",
+      "type": "enum",
+      "label": "Thickness code (meaning depends on size, see derived.thicknessByCode)",
+      "length": 1,
+      "options": [
+        {
+          "code": "5",
+          "value": "5",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "8",
+          "value": "8",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "A",
+          "value": "A",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "C",
+          "value": "C",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "M",
+          "value": "M",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "F",
+          "value": "F",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "Q",
+          "value": "Q",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "Y",
+          "value": "Y",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "E",
+          "value": "E",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "P",
+          "value": "P",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "H",
+          "value": "H",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "9",
+          "value": "9",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "S",
+          "value": "S",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "U",
+          "value": "U",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "I",
+          "value": "I",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "J",
+          "value": "J",
+          "label": "see size-dependent table"
+        },
+        {
+          "code": "V",
+          "value": "V",
+          "label": "see size-dependent table"
+        }
+      ]
+    },
+    {
+      "id": "electrode",
+      "type": "enum",
+      "label": "Inner electrode / termination / plating",
+      "length": 1,
+      "options": [
+        {
+          "code": "N",
+          "value": "N",
+          "label": "normal; Ni inner, Cu termination, Ni/Sn"
+        },
+        {
+          "code": "G",
+          "value": "G",
+          "label": "normal; Cu inner, Cu termination, Ni/Sn"
+        },
+        {
+          "code": "S",
+          "value": "S",
+          "label": "normal; Ni inner, metal epoxy, Ni/Sn"
+        },
+        {
+          "code": "C",
+          "value": "C",
+          "label": "normal; Ni inner, control code, Ni/Sn"
+        },
+        {
+          "code": "L",
+          "value": "L",
+          "label": "low profile; Ni inner, Cu termination, Ni/Sn"
+        },
+        {
+          "code": "Y",
+          "value": "Y",
+          "label": "low profile; Ni inner, metal epoxy, Ni/Sn"
+        },
+        {
+          "code": "Z",
+          "value": "Z",
+          "label": "normal; Ni inner, metal epoxy, Ni/Sn"
+        },
+        {
+          "code": "F",
+          "value": "F",
+          "label": "low profile; Ni inner, metal epoxy, Ni/Sn"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "type": "enum",
+      "label": "Product code or size control code",
+      "length": 1,
+      "notes": "The catalog also shows size-control codes S, Q, R, U, Z, 9 for L/W tolerance (table not transcribed). Catalog part lists contain other letters (e.g. F) in this position that the part-numbering page does not define.",
+      "options": [
+        {
+          "code": "N",
+          "value": "N",
+          "label": "normal"
+        },
+        {
+          "code": "A",
+          "value": "A",
+          "label": "array (2-element)"
+        },
+        {
+          "code": "B",
+          "value": "B",
+          "label": "array (4-element)"
+        },
+        {
+          "code": "L",
+          "value": "L",
+          "label": "LICC"
+        },
+        {
+          "code": "J",
+          "value": "J",
+          "label": "SLIC"
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "type": "enum",
+      "label": "Control code",
+      "length": 1,
+      "options": [
+        {
+          "code": "N",
+          "value": "N",
+          "label": "reserved for future use"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging code",
+      "length": 1,
+      "options": [
+        {
+          "code": "8",
+          "value": "8",
+          "label": "7\" reel paper (qty option)"
+        },
+        {
+          "code": "C",
+          "value": "C",
+          "label": "7\" reel paper (qty option)"
+        },
+        {
+          "code": "H",
+          "value": "H",
+          "label": "7\" reel paper (qty option)"
+        },
+        {
+          "code": "J",
+          "value": "J",
+          "label": "7\" paper, 1 mm pitch"
+        },
+        {
+          "code": "Z",
+          "value": "Z",
+          "label": "7\" paper, chip aligned horizontal"
+        },
+        {
+          "code": "Y",
+          "value": "Y",
+          "label": "7\" paper, chip aligned vertical"
+        },
+        {
+          "code": "O",
+          "value": "O",
+          "label": "10\" paper"
+        },
+        {
+          "code": "3",
+          "value": "3",
+          "label": "13\" paper (qty option)"
+        },
+        {
+          "code": "D",
+          "value": "D",
+          "label": "13\" paper (qty option)"
+        },
+        {
+          "code": "L",
+          "value": "L",
+          "label": "13\" paper (qty option)"
+        },
+        {
+          "code": "2",
+          "value": "2",
+          "label": "13\" paper, 1 mm pitch"
+        },
+        {
+          "code": "7",
+          "value": "7",
+          "label": "13\" paper, chip aligned vertical"
+        },
+        {
+          "code": "E",
+          "value": "E",
+          "label": "7\" embossed (qty option)"
+        },
+        {
+          "code": "G",
+          "value": "G",
+          "label": "7\" embossed (qty option)"
+        },
+        {
+          "code": "R",
+          "value": "R",
+          "label": "7\" embossed, chip aligned horizontal"
+        },
+        {
+          "code": "W",
+          "value": "W",
+          "label": "7\" embossed, chip aligned vertical"
+        },
+        {
+          "code": "S",
+          "value": "S",
+          "label": "10\" embossed"
+        },
+        {
+          "code": "F",
+          "value": "F",
+          "label": "13\" embossed"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "size": "10",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "8"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "A",
+          "C",
+          "F",
+          "Q",
+          "Y"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "C",
+          "E",
+          "F",
+          "H",
+          "P"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "F",
+          "H",
+          "I",
+          "J",
+          "U",
+          "V"
+        ]
+      }
+    },
+    {
+      "text": "The thickness constraints list the codes seen on X7R (dielectric B) part numbers of the January 2024 catalog lists (omitting codes absent from the code table: 0805 \"6\", 1206 \"K\", 1210 \"D\"). Rated voltage per code is in data/mlcc.json."
+    },
+    {
+      "text": "A catalog code marked * in the thickness table (e.g. 1206 P 1.15+-0.10*) applies only for the 12th character L, Y or F (a variant letter beyond the 11-field system; not explained in the catalog)."
+    }
+  ],
+  "notInPartNumber": [
+    "L/W tolerance (set by the size control code and by the dimension table)"
+  ],
+  "derived": {
+    "thicknessByCode": {
+      "10": {
+        "5": "0.50 +0.0/-0.1",
+        "8": "0.80+-0.10"
+      },
+      "21": {
+        "A": "0.65+-0.10",
+        "C": "0.85+-0.10",
+        "M": "1.15+-0.10",
+        "F": "1.25+-0.10",
+        "Q": "1.25+-0.15",
+        "Y": "1.25+-0.20"
+      },
+      "31": {
+        "C": "0.85+-0.15",
+        "E": "1.10+-0.15",
+        "P": "1.15+-0.10*",
+        "M": "1.15+-0.15",
+        "F": "1.25+-0.15",
+        "H": "1.6+-0.20"
+      },
+      "32": {
+        "9": "0.90+-0.10*",
+        "C": "0.85+-0.10*",
+        "F": "1.25+-0.20",
+        "S": "1.35+-0.15*",
+        "H": "1.60+-0.20",
+        "U": "1.80+-0.20*",
+        "I": "2.00+-0.20",
+        "J": "2.50+-0.20",
+        "V": "2.50+-0.30"
+      }
+    },
+    "note": "Thickness IS in the part number (field 7, 11-field system; position 11 of the string). Values are nominal+-tolerance in mm per size."
+  },
+  "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/MLCC.pdf",
+    "doc": "Samsung Electro-Mechanics MLCC catalog, Part Numbering",
+    "rev": "January 2024 (distributor mirror)",
+    "page": 6,
+    "retrieved": "2026-11-27"
+  },
+  "verified": true,
+  "notes": "Pages 6-8 of the catalog (printed 06-08): series, size, dielectric, tolerance, voltage, thickness, electrode, product, control, packaging codes. Thickness table is on printed p.07."
+}

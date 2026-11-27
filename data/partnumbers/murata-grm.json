@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "mfr": "Murata",
+  "series": "GRM",
+  "datasetId": "mlcc",
+  "example": "GRM21BR71E105KA99L",
+  "exampleIsVerbatim": false,
+  "examples": [
+    "GRM21BR71H104KA01L",
+    "GRM21BR71E105KA99L",
+    "GRM188R71C104KA01D",
+    "GRM31CR72A225KA73L",
+    "GRM31MR71H105KA88L"
+  ],
+  "constructedExampleNote": "The per-part Reference Sheets print the part number with a packaging placeholder in the title (e.g. \"GRM21BR71H104KA01_\", \"_: packaging code\") and the packaging letter in the part-number-system row (L for these 0805/1206 sheets, D for the 0603 sheet). The examples above are those cells joined. The catalog part lists print \"GRM21BR71C225KA12#\" (# = packaging code).",
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "GRM"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "L/W dimension code (catalog: size code table)",
+      "length": 2,
+      "options": [
+        {
+          "code": "18",
+          "value": "0603",
+          "label": "1.6x0.8 mm, 0603"
+        },
+        {
+          "code": "21",
+          "value": "0805",
+          "label": "2.0x1.25 mm, 0805"
+        },
+        {
+          "code": "31",
+          "value": "1206",
+          "label": "3.2x1.6 mm, 1206"
+        },
+        {
+          "code": "32",
+          "value": "1210",
+          "label": "3.2x2.5 mm, 1210"
+        }
+      ]
+    },
+    {
+      "id": "thickness",
+      "type": "enum",
+      "label": "Height (T) code",
+      "length": 1,
+      "options": [
+        {
+          "code": "8",
+          "value": "0.8",
+          "label": "T 0.8 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "9",
+          "value": "0.85",
+          "label": "T 0.85 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "A",
+          "value": "1",
+          "label": "T 1 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "B",
+          "value": "1.25",
+          "label": "T 1.25 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "C",
+          "value": "1.6",
+          "label": "T 1.6 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "D",
+          "value": "2",
+          "label": "T 2 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "E",
+          "value": "2.5",
+          "label": "T 2.5 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "M",
+          "value": "1.15",
+          "label": "T 1.15 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "Q",
+          "value": "1.5",
+          "label": "T 1.5 mm nominal (tolerance depends on the part)"
+        }
+      ]
+    },
+    {
+      "id": "temp",
+      "type": "enum",
+      "label": "Temperature characteristic",
+      "length": 2,
+      "options": [
+        {
+          "code": "R7",
+          "value": "X7R",
+          "label": "X7R, -55 to 125 C, +-15 %"
+        },
+        {
+          "code": "5C",
+          "value": "C0G",
+          "label": "C0G, -55 to 125 C, 0+-30 ppm/C"
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "type": "enum",
+      "label": "Rated voltage",
+      "length": 2,
+      "options": [
+        {
+          "code": "0E",
+          "value": "2.5",
+          "label": "DC 2.5 V"
+        },
+        {
+          "code": "0G",
+          "value": "4",
+          "label": "DC 4 V"
+        },
+        {
+          "code": "0J",
+          "value": "6.3",
+          "label": "DC 6.3 V"
+        },
+        {
+          "code": "1A",
+          "value": "10",
+          "label": "DC 10 V"
+        },
+        {
+          "code": "1C",
+          "value": "16",
+          "label": "DC 16 V"
+        },
+        {
+          "code": "1E",
+          "value": "25",
+          "label": "DC 25 V"
+        },
+        {
+          "code": "YA",
+          "value": "35",
+          "label": "DC 35 V"
+        },
+        {
+          "code": "1H",
+          "value": "50",
+          "label": "DC 50 V"
+        },
+        {
+          "code": "1J",
+          "value": "63",
+          "label": "DC 63 V"
+        },
+        {
+          "code": "1K",
+          "value": "80",
+          "label": "DC 80 V"
+        },
+        {
+          "code": "2A",
+          "value": "100",
+          "label": "DC 100 V"
+        },
+        {
+          "code": "2D",
+          "value": "200",
+          "label": "DC 200 V"
+        },
+        {
+          "code": "2E",
+          "value": "250",
+          "label": "DC 250 V"
+        },
+        {
+          "code": "2W",
+          "value": "450",
+          "label": "DC 450 V"
+        },
+        {
+          "code": "2H",
+          "value": "500",
+          "label": "DC 500 V"
+        },
+        {
+          "code": "2J",
+          "value": "630",
+          "label": "DC 630 V"
+        },
+        {
+          "code": "3A",
+          "value": "1000",
+          "label": "DC 1 kV"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Capacitance",
+      "unit": "pF",
+      "encoding": "pf-3",
+      "length": 3,
+      "notes": "Two significant digits + number of zeros; R = decimal point; an alphabet other than R marks a non-standard part."
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Capacitance tolerance",
+      "options": [
+        {
+          "code": "B",
+          "value": "+-0.1pF",
+          "label": "+-0.1pF"
+        },
+        {
+          "code": "C",
+          "value": "+-0.25pF",
+          "label": "+-0.25pF"
+        },
+        {
+          "code": "D",
+          "value": "+-0.5pF (<10pF) / +-0.5% (>=10pF)",
+          "label": "+-0.5pF (<10pF) / +-0.5% (>=10pF)"
+        },
+        {
+          "code": "F",
+          "value": "+-1%",
+          "label": "+-1%"
+        },
+        {
+          "code": "G",
+          "value": "+-2%",
+          "label": "+-2%"
+        },
+        {
+          "code": "J",
+          "value": "+-5%",
+          "label": "+-5%"
+        },
+        {
+          "code": "K",
+          "value": "+-10%",
+          "label": "+-10%"
+        },
+        {
+          "code": "M",
+          "value": "+-20%",
+          "label": "+-20%"
+        },
+        {
+          "code": "W",
+          "value": "+-0.05pF",
+          "label": "+-0.05pF"
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "type": "value",
+      "label": "Murata's individual specification (control) code",
+      "encoding": "custom",
+      "length": 3,
+      "notes": "Three characters, e.g. A01, A99, A73, A88, E15, W01. Free; selects revision/thickness-tolerance variant. Not derivable."
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging code",
+      "options": [
+        {
+          "code": "L",
+          "value": "L",
+          "label": "180 mm embossed taping"
+        },
+        {
+          "code": "D",
+          "value": "D",
+          "label": "180 mm paper taping"
+        },
+        {
+          "code": "E",
+          "value": "E",
+          "label": "180 mm paper taping"
+        },
+        {
+          "code": "W",
+          "value": "W",
+          "label": "180 mm paper taping"
+        },
+        {
+          "code": "K",
+          "value": "K",
+          "label": "330 mm embossed taping"
+        },
+        {
+          "code": "J",
+          "value": "J",
+          "label": "330 mm paper taping"
+        },
+        {
+          "code": "F",
+          "value": "F",
+          "label": "330 mm paper taping"
+        },
+        {
+          "code": "B",
+          "value": "B",
+          "label": "bulk"
+        },
+        {
+          "code": "C",
+          "value": "C",
+          "label": "bulk case"
+        },
+        {
+          "code": "T",
+          "value": "T",
+          "label": "bulk tray"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "size": "18",
+        "temp": "R7"
+      },
+      "then": {
+        "thickness": [
+          "8"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "temp": "R7"
+      },
+      "then": {
+        "thickness": [
+          "9",
+          "A",
+          "B"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "temp": "R7"
+      },
+      "then": {
+        "thickness": [
+          "A",
+          "B",
+          "C",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "temp": "R7"
+      },
+      "then": {
+        "thickness": [
+          "C",
+          "D",
+          "E",
+          "Q"
+        ]
+      }
+    },
+    {
+      "text": "The size-to-thickness constraints list only the codes seen on X7R (R7) part numbers of the catalog Part Number List, which is \"only a portion of the product lineup\"; other codes may exist. Thickness code -> nominal T from the catalog Height Dimension table: 8 0.8, 9 0.85, A 1.0, B 1.25, C 1.6, D 2.0, E 2.5, M 1.15, Q 1.5, S 2.8 mm (KR types differ). The actual T tolerance and the L/W tolerance depend on the part (e.g. GRM21B: T 1.25+-0.10 on 50 V parts, +-0.15 on 25 V parts); look the part up in data/mlcc.json by size + code + voltage, or read the Reference Sheet."
+    },
+    {
+      "text": "Code 1X, 2C, 3C, 3U, 4C, 5C, 7U = temperature-compensating types; B1/B3 JIS B, C7 X7S, C8 X6S, D7 X7T, D8 X6T, E7 X7U, R1 JIS R, R6 X5R. Only R7 (X7R) and 5C (C0G) are offered as options here."
+    }
+  ],
+  "notInPartNumber": [],
+  "derived": {
+    "thicknessCodeToT": {
+      "8": 0.8,
+      "9": 0.85,
+      "A": 1,
+      "B": 1.25,
+      "C": 1.6,
+      "D": 2,
+      "E": 2.5,
+      "M": 1.15,
+      "Q": 1.5,
+      "S": 2.8
+    },
+    "note": "Thickness IS in the part number (position 6, after the 2-character L/W code). Nominal T per code; use data/mlcc.json for tolerance classes by voltage."
+  },
+  "source": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Part Numbering (printed pp.5-7); per-part Reference Sheets, section 2 MURATA Part NO. System",
+    "rev": "C02E.pdf Dec.7,2016; Reference Sheets Feb-Mar 2016",
+    "page": 7,
+    "retrieved": "2026-11-27"
+  },
+  "verified": true,
+  "notes": "Catalog part-numbering example is \"GR M 18 8 B1 1H 102 K A01 D\" (GRM188B11H102KA01D, JIS B). Series ID GRM = general purpose; GR3/GRJ/GQM/GJM are other series with the same code layout."
+}

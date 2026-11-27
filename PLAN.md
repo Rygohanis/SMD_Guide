@@ -68,7 +68,7 @@ Z = L_min + 2J_T + √(C_L² + F² + P²), G = S_max − 2J_H − √(C_S² + F�
 WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
 - Makers: + Walsin, PDC (PSA group), and catalog/colors/markers for Murata, Samsung, Knowles, TDK, KEMET.
 - **MLCC metal lead frame** ("MegaCap") option under MLCC: PDC FE, Murata KRM/KR3, TDK CKG, KEMET KPS, Knowles Syfer leaded; L-type / J-type / tab, 1–2 stacked chips, E lead foot. The 3D shape is `mlcc-leaded`.
-- In progress: Murata GRM / Samsung CL / Knowles chip MLCC data.
+- Chip MLCC: + Murata GRM, Samsung CL, Knowles Syfer X7R (0603–1210). Murata data is from the C02E catalog (Dec 2016) + per-part sheets: refresh to a current Murata source. Murata 1210 unverified. Samsung/Knowles publish no land pattern.
 Next: WP10 PN engine → WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`).
 
 ### Metal lead frame data limits

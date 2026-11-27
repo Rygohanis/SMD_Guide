@@ -2224,6 +2224,1299 @@
    },
    "verified": true,
    "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 1210: C/T/D L 3.20+-0.30, W 2.50+-0.20; G/K/M L 3.20+-0.40, W 2.50+-0.30 (M: 3.20+-0.60 / 2.50+-0.50 for 100 V Cap>1uF, footnote #4). The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "0603",
+   "mfrSizeCode": "18",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.35,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "thickness": [
+    {
+     "code": "8",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      35,
+      50,
+      200,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 1.6,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "notes": "Catalog T max 0.9. 50 V from sheets GRM188R71H102KA01 / H103KA01, 16 V from GRM188R71C104KA01: L 1.6+-0.1, W 0.8+-0.1, T 0.8+-0.1, e 0.2 to 0.5."
+    }
+   ],
+   "land": {
+    "padX": 0.65,
+    "padY": 0.7,
+    "gap": 0.7,
+    "notes": "Murata Table 2 reflow, 1.6x0.8 within +-0.10: a (gap) 0.6-0.8, b (pad length) 0.6-0.7, c (pad width) 0.6-0.8; midpoints stored. For +-0.15/+-0.20 chips: a 0.7-0.9, b 0.7-0.8, c 0.8-1.0."
+   },
+   "landSource": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Notice: Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "C02E.pdf Dec.7,2016",
+    "page": 173,
+    "retrieved": "2026-11-27"
+   },
+   "source": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E (GRM series)",
+    "rev": "C02E.pdf Dec.7,2016 (distributor mirror of murata.com catalog)",
+    "page": 104,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Dimensions and tolerances read on Murata per-part Reference Sheets (pim.murata.com/asset/pim4/ceramicCapacitorSMD/<PN>-01-EN_PDF_CERAMICCAPACITORSMD, sheets dated Feb-Mar 2016). BW = e 0.2 to 0.5 (nom +- half range). NP0/C0G is temperature code 5C (not mapped here). Voltage lists come from the X7R (temperature code R7) rows of the catalog Part Number List (printed pp.87-91); the catalog states \"This catalog contains only a portion of the product lineup\", so the lists are NOT the complete lineup (e.g. the common 0603/0805 50 V X7R parts are missing from the catalog list). Where a 50 V X7R sheet was read separately it is added and named in the class notes. Murata gives land a, b, c as ranges; land here is the midpoint of the matching row (ranges in land.notes)."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "0805",
+   "mfrSizeCode": "21",
+   "L": {
+    "nom": 2,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.45,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "9",
+     "T": {
+      "nom": 0.95,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      10,
+      16,
+      25
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 0.95 (code 9 = 0.85 mm nominal); tolerance not read on a sheet."
+    },
+    {
+     "code": "A",
+     "T": {
+      "nom": 1,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      200,
+      250,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.0 (code A = 1.0 mm nominal)."
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      16,
+      50
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "notes": "Catalog T max 1.35 group (16 V). 50 V read on sheets GRM21BR71H104KA01 and H105KA12: L 2.0+-0.1, W 1.25+-0.1, T 1.25+-0.1, e 0.2 to 0.7."
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "notes": "Catalog T max 1.4 group. 25 V read on sheets GRM21BR71E105KA99 / E225KA73: L 2.0+-0.15, W 1.25+-0.15, T 1.25+-0.15."
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 1.45,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      200,
+      250,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.45 group (200-500 V). Tolerance not read on a sheet; Murata land-table row \"2.0x1.25 (+-0.20)\" hints at +-0.20 but it is not stated per part."
+    }
+   ],
+   "land": {
+    "padX": 0.6,
+    "padY": 1.25,
+    "gap": 1.2,
+    "notes": "Murata Table 2 reflow, 2.0x1.25 within +-0.10: a 1.2, b 0.6, c 1.25. For +-0.15: a 1.2, b 0.6-0.8, c 1.2-1.4. For +-0.20: a 1.0-1.4, b 0.6-0.8, c 1.2-1.4."
+   },
+   "landSource": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Notice: Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "C02E.pdf Dec.7,2016",
+    "page": 173,
+    "retrieved": "2026-11-27"
+   },
+   "source": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E (GRM series)",
+    "rev": "C02E.pdf Dec.7,2016 (distributor mirror of murata.com catalog)",
+    "page": 106,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Dimensions and tolerances read on Murata per-part Reference Sheets (pim.murata.com/asset/pim4/ceramicCapacitorSMD/<PN>-01-EN_PDF_CERAMICCAPACITORSMD, sheets dated Feb-Mar 2016). BW = e 0.2 to 0.7. Three tolerance classes share code B and are listed separately (T max column of the catalog). Top-level L/W = the +-0.10 class. Voltage lists come from the X7R (temperature code R7) rows of the catalog Part Number List (printed pp.87-91); the catalog states \"This catalog contains only a portion of the product lineup\", so the lists are NOT the complete lineup (e.g. the common 0603/0805 50 V X7R parts are missing from the catalog list). Where a 50 V X7R sheet was read separately it is added and named in the class notes. Murata gives land a, b, c as ranges; land here is the midpoint of the matching row (ranges in land.notes)."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "1206",
+   "mfrSizeCode": "31",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "BW": {
+    "nom": 0.55,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "A",
+     "T": {
+      "nom": 1,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      630
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.0 (code A = 1.0 mm nominal)."
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 1.25,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.25 (code B = 1.25 mm nominal); tolerance not read on a sheet."
+    },
+    {
+     "code": "M",
+     "T": {
+      "nom": 1.15,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "notes": "Sheet GRM31MR71H105KA88: L 3.2+-0.15, W 1.6+-0.15, T 1.15+-0.1, e 0.3 to 0.8 (catalog T max 1.25)."
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": "Catalog T max 1.8 group. 50 V read on sheet GRM31CR71H225KA88: L 3.2+-0.2, W 1.6+-0.2, T 1.6+-0.2."
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "voltages": [
+      100
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "notes": "Catalog T max 1.9 group. Sheet GRM31CR72A225KA73 (100 V): L 3.2+-0.3, W 1.6+-0.3, T 1.6+-0.3."
+    }
+   ],
+   "land": {
+    "padX": 1.05,
+    "padY": 1.6,
+    "gap": 1.9,
+    "notes": "Murata Table 2 reflow, 3.2x1.6 within +-0.20: a 1.8-2.0, b 0.9-1.2, c 1.5-1.7; midpoints stored. For +-0.30: a 1.9-2.1, b 1.0-1.3, c 1.7-1.9."
+   },
+   "landSource": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Notice: Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "C02E.pdf Dec.7,2016",
+    "page": 173,
+    "retrieved": "2026-11-27"
+   },
+   "source": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E (GRM series)",
+    "rev": "C02E.pdf Dec.7,2016 (distributor mirror of murata.com catalog)",
+    "page": 107,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Dimensions and tolerances read on Murata per-part Reference Sheets (pim.murata.com/asset/pim4/ceramicCapacitorSMD/<PN>-01-EN_PDF_CERAMICCAPACITORSMD, sheets dated Feb-Mar 2016). BW = e 0.3 to 0.8. Top-level L/W = the code M (+-0.15) class; code C classes carry +-0.2/+-0.3 overrides. The catalog also lists X7R 1206 part numbers with thickness code K (6.3/10 V) that its code table does not define; omitted. Voltage lists come from the X7R (temperature code R7) rows of the catalog Part Number List (printed pp.87-91); the catalog states \"This catalog contains only a portion of the product lineup\", so the lists are NOT the complete lineup (e.g. the common 0603/0805 50 V X7R parts are missing from the catalog list). Where a 50 V X7R sheet was read separately it is added and named in the class notes. Murata gives land a, b, c as ranges; land here is the midpoint of the matching row (ranges in land.notes)."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "1210",
+   "mfrSizeCode": "32",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": null,
+   "thickness": [
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.8 (code C = 1.6 mm nominal)."
+    },
+    {
+     "code": "Q",
+     "T": {
+      "nom": 1.5,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 1.5 (code Q = 1.5 mm nominal)."
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 2,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 2.0 (code D = 2.0 mm nominal)."
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 2.2,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 2.2."
+    },
+    {
+     "code": "E",
+     "T": {
+      "nom": 2.7,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      35,
+      50,
+      63,
+      80,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Catalog T max 2.7 (code E = 2.5 mm nominal)."
+    }
+   ],
+   "land": {
+    "padX": 1.1,
+    "padY": 2.05,
+    "gap": 2.2,
+    "notes": "Murata Table 2 reflow, 3.2x2.5: a 2.0-2.4, b 1.0-1.2, c 1.8-2.3; midpoints stored."
+   },
+   "landSource": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Notice: Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "C02E.pdf Dec.7,2016",
+    "page": 173,
+    "retrieved": "2026-11-27"
+   },
+   "source": {
+    "url": "https://media.digikey.com/pdf/Data%20Sheets/Murata%20PDFs/Chip_Mono_Cer_Caps_C02e_Rev_Dec2016.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E (GRM series)",
+    "rev": "C02E.pdf Dec.7,2016 (distributor mirror of murata.com catalog)",
+    "page": 107,
+    "retrieved": "2026-11-27"
+   },
+   "verified": false,
+   "notes": "No per-part sheet for a 1210 X7R part could be retrieved. L/W tolerances are from the sheet of a different 1210 part, GRM329B11H433KA01 (JIS B, 0.85 mm; L 3.2+-0.3, W 2.5+-0.2, T 0.85+0.15/-0.05, e 0.3 min, g 1.0 min), so they are unverified for X7R. BW is null because only a minimum (e 0.3 min) is printed. Thickness values are the catalog \"T max\" column only. Voltage lists come from the X7R (temperature code R7) rows of the catalog Part Number List (printed pp.87-91); the catalog states \"This catalog contains only a portion of the product lineup\", so the lists are NOT the complete lineup (e.g. the common 0603/0805 50 V X7R parts are missing from the catalog list). Where a 50 V X7R sheet was read separately it is added and named in the class notes. Murata gives land a, b, c as ranges; land here is the midpoint of the matching row (ranges in land.notes)."
+  },
+  {
+   "mfr": "Samsung",
+   "series": "CL (Normal Capacitors_Standard, X7R)",
+   "size": "0603",
+   "mfrSizeCode": "10",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.3,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "thickness": [
+    {
+     "code": "8",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 1.6,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/MLCC.pdf",
+    "doc": "Samsung Electro-Mechanics MLCC catalog (Normal Capacitors_Standard)",
+    "rev": "January 2024 (distributor mirror)",
+    "page": 11,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Dimension table printed p.11, thickness codes p.7, PN p.6. 0603 code 5 (0.50+0/-0.1) does not occur in the X7R list. Thickness code and rated voltage are decoded from the X7R (dielectric code B) part numbers in the catalog lists (CLxxB<cap><tol><volt><thick>...), so the voltage lists are what the catalog lineup shows. Codes missing from the catalog thickness-code table were omitted. The catalog gives no recommended land pattern, so land is null. Per-class L/W = the dimension-table row that pairs with that thickness; the size control code (PN field 9) can select another L/W tolerance, so it is an envelope. C0G (dielectric code C) not mapped here."
+  },
+  {
+   "mfr": "Samsung",
+   "series": "CL (Normal Capacitors_Standard, X7R)",
+   "size": "0805",
+   "mfrSizeCode": "21",
+   "L": {
+    "nom": 2,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.3
+   },
+   "thickness": [
+    {
+     "code": "A",
+     "T": {
+      "nom": 0.65,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "notes": ""
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 0.85,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100,
+      200,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": "Dimension table pairs T 0.85+-0.10 with L/W +-0.10, +-0.15 and +-0.20; envelope +-0.20 stored. Example CL21B104KBCNNNC = 50 V, code C."
+    },
+    {
+     "code": "F",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "notes": ""
+    },
+    {
+     "code": "Q",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      6.3,
+      10,
+      16
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "notes": ""
+    },
+    {
+     "code": "Y",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/MLCC.pdf",
+    "doc": "Samsung Electro-Mechanics MLCC catalog (Normal Capacitors_Standard)",
+    "rev": "January 2024 (distributor mirror)",
+    "page": 11,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW 0.5+0.2/-0.3. The catalog lists one X7R part with thickness code 6 (100 V) that the code table does not define; omitted. Thickness code and rated voltage are decoded from the X7R (dielectric code B) part numbers in the catalog lists (CLxxB<cap><tol><volt><thick>...), so the voltage lists are what the catalog lineup shows. Codes missing from the catalog thickness-code table were omitted. The catalog gives no recommended land pattern, so land is null. Per-class L/W = the dimension-table row that pairs with that thickness; the size control code (PN field 9) can select another L/W tolerance, so it is an envelope. C0G (dielectric code C) not mapped here."
+  },
+  {
+   "mfr": "Samsung",
+   "series": "CL (Normal Capacitors_Standard, X7R)",
+   "size": "1206",
+   "mfrSizeCode": "31",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "thickness": [
+    {
+     "code": "C",
+     "T": {
+      "nom": 0.85,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100,
+      200
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "notes": "Code table also prints 0.85+-0.10* (star = only for 12th code L/Y/F)."
+    },
+    {
+     "code": "E",
+     "T": {
+      "nom": 1.1,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      350
+     ],
+     "dielectric": "X7R",
+     "notes": "No matching dimension-table row, so no L/W override."
+    },
+    {
+     "code": "P",
+     "T": {
+      "nom": 1.15,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      25
+     ],
+     "dielectric": "X7R",
+     "notes": "Code table marks +-0.10 with * (only for 12th code L/Y/F). No L/W override."
+    },
+    {
+     "code": "F",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100,
+      200,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "notes": ""
+    },
+    {
+     "code": "H",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      35,
+      50,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      2000
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/MLCC.pdf",
+    "doc": "Samsung Electro-Mechanics MLCC catalog (Normal Capacitors_Standard)",
+    "rev": "January 2024 (distributor mirror)",
+    "page": 11,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW 0.50+-0.30. The catalog lists X7R 1206 part numbers with thickness code K (6.3/10 V) that the code table does not define; omitted. Thickness code and rated voltage are decoded from the X7R (dielectric code B) part numbers in the catalog lists (CLxxB<cap><tol><volt><thick>...), so the voltage lists are what the catalog lineup shows. Codes missing from the catalog thickness-code table were omitted. The catalog gives no recommended land pattern, so land is null. Per-class L/W = the dimension-table row that pairs with that thickness; the size control code (PN field 9) can select another L/W tolerance, so it is an envelope. C0G (dielectric code C) not mapped here."
+  },
+  {
+   "mfr": "Samsung",
+   "series": "CL (Normal Capacitors_Standard, X7R)",
+   "size": "1210",
+   "mfrSizeCode": "32",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.6,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "thickness": [
+    {
+     "code": "F",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      25,
+      50,
+      500
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": ""
+    },
+    {
+     "code": "H",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": ""
+    },
+    {
+     "code": "U",
+     "T": {
+      "nom": 1.8,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      16,
+      25,
+      35,
+      50,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": "Code table marks +-0.20 with * (only for 12th code L/Y/F)."
+    },
+    {
+     "code": "I",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      10,
+      25,
+      100,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": ""
+    },
+    {
+     "code": "J",
+     "T": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      35,
+      50,
+      100,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": "Dimension table also has a 3.2+-0.4 x 2.5+-0.3 row with T 2.5+-0.2."
+    },
+    {
+     "code": "V",
+     "T": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "voltages": [
+      10,
+      16,
+      50
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "notes": "Dimension row 3.2+-0.4 x 2.5+-0.3 x 2.5+-0.3."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7133/MLCC.pdf",
+    "doc": "Samsung Electro-Mechanics MLCC catalog (Normal Capacitors_Standard)",
+    "rev": "January 2024 (distributor mirror)",
+    "page": 11,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW 0.60+-0.30. The catalog lists one X7R part with thickness code D (100 V) that the 1210 code table does not define; omitted. Thickness code and rated voltage are decoded from the X7R (dielectric code B) part numbers in the catalog lists (CLxxB<cap><tol><volt><thick>...), so the voltage lists are what the catalog lineup shows. Codes missing from the catalog thickness-code table were omitted. The catalog gives no recommended land pattern, so land is null. Per-class L/W = the dimension-table row that pairs with that thickness; the size control code (PN field 9) can select another L/W tolerance, so it is an envelope. C0G (dielectric code C) not mapped here."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "0603",
+   "mfrSizeCode": "0603",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "BW": {
+    "nom": 0.3,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 0.9,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 0.9."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Novacap and the C0G datasheet were not read."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "0805",
+   "mfrSizeCode": "0805",
+   "L": {
+    "nom": 2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 1.3,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 1.3."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Novacap and the C0G datasheet were not read."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "1206",
+   "mfrSizeCode": "1206",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 1.9,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 1.9."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Novacap and the C0G datasheet were not read."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "1210",
+   "mfrSizeCode": "1210",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 2.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 2.8."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Novacap and the C0G datasheet were not read."
   }
  ]
 }

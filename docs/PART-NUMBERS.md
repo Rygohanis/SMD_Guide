@@ -231,3 +231,50 @@ Source: KEMET KPS X7R commercial datasheet C1020 (8/11/2016), p.2. Machine-reada
 Source: Knowles X7R MLCC datasheet Issue 1 (07/05/2025), p.4. Machine-readable: `data/partnumbers/knowles-leaded-x7r.json`. Pattern: size (`1812 2220 2225`) + `B` + voltage (`016`...`630`, `1K0`...`6K0`) + 4-digit capacitance (`0` + `pf-3`, E12) + tolerance + `X` + packaging (`T`, `R`, `B`) + `U` (leaded assembly) + optional suffix (`W031`). The joined example is constructed from printed cells.
 
 Self-check for all of the above, plus cross-checks against `data/mlcc.metalframe.json`: `node tests/pn-selfcheck-metalframe.mjs`.
+
+## MLCC - Murata GRM (`GRM21BR71H104KA01L` style)
+
+Sources: Murata Chip Monolithic Ceramic Capacitors catalog C02E (Dec.7,2016, printed pp.5-7) and per-part Reference Sheets (Feb-Mar 2016, section 2). Machine-readable: `data/partnumbers/murata-grm.json`. The joined examples are constructed from the printed cells (title has a packaging placeholder).
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Series | `GRM` general purpose |
+| 2 | L/W | `18` 0603, `21` 0805, `31` 1206, `32` 1210 |
+| 3 | Thickness T | `8` 0.8, `9` 0.85, `A` 1.0, `B` 1.25, `C` 1.6, `D` 2.0, `E` 2.5, `M` 1.15, `Q` 1.5, `S` 2.8 mm (nominal) |
+| 4 | Temperature | `R7` X7R, `5C` C0G (others in JSON notes) |
+| 5 | Rated voltage | `0J` 6.3, `1A` 10, `1C` 16, `1E` 25, `YA` 35, `1H` 50, `1J` 63, `1K` 80, `2A` 100, `2D` 200, `2E` 250, `2H` 500, `2J` 630, `3A` 1 kV |
+| 6 | Capacitance (pF, `pf-3`) | `104` = 100 nF |
+| 7 | Tolerance | `K` 10 %, `M` 20 %, `J` 5 %, ... |
+| 8 | Individual spec code | 3 characters, e.g. `A01` |
+| 9 | Packaging | `L` 180 mm embossed, `D` 180 mm paper, `K` 330 mm embossed, `J` 330 mm paper, `B` bulk |
+
+Thickness IS in the number, so part number -> nominal T is direct. The tolerance of T (and of L/W) still depends on the part: GRM21B is T 1.25+-0.10 on the 50 V sheets read and +-0.15 on the 25 V sheets read; look it up in `data/mlcc.json` by size + code + voltage. The catalog lists only part of the lineup, so the size-to-thickness constraints are the codes seen on X7R part numbers, not a complete rule.
+
+Decoded example: `GRM21BR71H104KA01L` = 0805, T 1.25 mm, X7R, 50 V, 100 nF, +-10 %, 180 mm embossed reel.
+
+## MLCC - Samsung Electro-Mechanics CL (`CL21B104KBCNNNC` style)
+
+Source: Samsung Electro-Mechanics MLCC catalog, January 2024 (Part Numbering, printed pp.06-08; distributor mirror). Machine-readable: `data/partnumbers/samsung-cl.json`. `CL10A106MQ8NNNC` is printed verbatim in the catalog; `CL21B104KBCNNNC` is a catalog list entry with the packaging code added.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1-2 | Series, size | `CL` + `10` 0603, `21` 0805, `31` 1206, `32` 1210 |
+| 3 | Dielectric | `C` C0G, `A` X5R, `X` X6S, `B` X7R, `K` X7R(S), `Y` X7S, `F` Y5V, ... |
+| 4 | Capacitance (pF, `pf-3`) | `104` = 100 nF |
+| 5 | Tolerance | `J` 5 %, `K` 10 %, `M` 20 %, `Z` -20/+80 %, ... |
+| 6 | Voltage | `Q` 6.3, `P` 10, `O` 16, `A` 25, `L` 35, `B` 50, `C` 100, `D` 200, `E` 250, `G` 500, `H` 630, `I` 1 kV |
+| 7 | Thickness | size dependent: 0603 `8` 0.80; 0805 `A` 0.65, `C` 0.85, `M` 1.15, `F` 1.25 (+-0.10), `Q` 1.25 (+-0.15), `Y` 1.25 (+-0.20); 1206 `C` 0.85, `E` 1.10, `M` 1.15, `F` 1.25, `H` 1.6; 1210 `F` 1.25, `H` 1.6, `U` 1.8, `I` 2.0, `J` 2.5, `V` 2.5 (+-0.30) |
+| 8-10 | Electrode/termination, product code, control | `N`, `N`, `N` for standard parts |
+| 11 | Packaging | `C`/`8`/`H` 7" paper, `D`/`L`/`3` 13" paper, `E`/`G` 7" embossed, `F` 13" embossed |
+
+Thickness IS in the number; the code is a letter whose meaning depends on the size (the JSON holds the full table with tolerances). Decoded example: `CL21B104KBCNNNC` = 0805, X7R, 100 nF, +-10 %, 50 V, T 0.85+-0.10 mm.
+
+## MLCC - Knowles Syfer Standard X7R (`1210Y1000103JXT` style)
+
+Source: Knowles Syfer Standard X7R MLCC datasheet, Issue 1 (07/05/2025), p.2. Machine-readable: `data/partnumbers/knowles-syfer-x7r.json`. The example is constructed from the printed template row.
+
+Layout: size (`0603` ...), termination (`Y` FlexiCap Sn, `J` silver/Ni/Sn, `F` AgPd, `H`/`A`/`6`/`7` tin-lead), voltage (`016` 16 V, `050` 50 V, `100` 100 V, `1K0` 1 kV ...), capacitance (4 digits: `0`, two significant digits, number of zeros; `0103` = 10 nF), tolerance (`J` 5 %, `K` 10 %, `M` 20 %), dielectric (`X` X7R), packaging (`T` 7", `R` 13", `B` bulk). Thickness is NOT in the number: the datasheet gives one maximum per size (0603 0.9, 0805 1.3, 1206 1.9, 1210 2.8 mm).
+
+Decoded example: `1210Y1000103JXT` = 1210, FlexiCap, 100 V, 10 nF, +-5 %, X7R, 7" reel.
+
+Self-check for these three: `node tests/pn-selfcheck-msk.mjs` (also checks the Murata/Samsung thickness codes against `data/mlcc.json`).
