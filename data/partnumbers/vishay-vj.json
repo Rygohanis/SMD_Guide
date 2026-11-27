@@ -1,0 +1,1752 @@
+{
+ "schema": 1,
+ "mfr": "Vishay",
+ "series": "VJ Commercial",
+ "datasetId": "mlcc",
+ "example": "VJ0805Y102KXAAT",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "VJ0805Y102KXAAT"
+ ],
+ "constructedExampleNote": "The datasheet ordering figure (page 3) prints the template 'VJ0805 Y 102 K X A A T ###' as separate labelled fields; the string above is those fields concatenated. The datasheet prints no single complete part number.",
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "VJ"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Case size (EIA inch)",
+   "length": 4,
+   "options": [
+    {
+     "code": "0402",
+     "value": "0402",
+     "label": "0402"
+    },
+    {
+     "code": "0603",
+     "value": "0603",
+     "label": "0603"
+    },
+    {
+     "code": "0805",
+     "value": "0805",
+     "label": "0805"
+    },
+    {
+     "code": "1206",
+     "value": "1206",
+     "label": "1206"
+    },
+    {
+     "code": "1210",
+     "value": "1210",
+     "label": "1210"
+    },
+    {
+     "code": "1808",
+     "value": "1808",
+     "label": "1808"
+    },
+    {
+     "code": "1812",
+     "value": "1812",
+     "label": "1812"
+    },
+    {
+     "code": "1825",
+     "value": "1825",
+     "label": "1825"
+    },
+    {
+     "code": "2220",
+     "value": "2220",
+     "label": "2220"
+    },
+    {
+     "code": "2225",
+     "value": "2225",
+     "label": "2225"
+    },
+    {
+     "code": "3640",
+     "value": "3640",
+     "label": "3640"
+    }
+   ]
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Dielectric",
+   "options": [
+    {
+     "code": "A",
+     "value": "C0G (NP0)",
+     "label": "C0G (NP0)"
+    },
+    {
+     "code": "Y",
+     "value": "X7R",
+     "label": "X7R"
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": "First two digits significant, third is a multiplier (number of zeros). R is the decimal point for values below 10 pF (1R8 = 1.8 pF; 102 = 1000 pF). Both examples are from the datasheet."
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Capacitance tolerance",
+   "options": [
+    {
+     "code": "B",
+     "value": "±0.10 pF",
+     "label": "±0.10 pF"
+    },
+    {
+     "code": "C",
+     "value": "±0.25 pF",
+     "label": "±0.25 pF"
+    },
+    {
+     "code": "D",
+     "value": "±0.5 pF",
+     "label": "±0.5 pF"
+    },
+    {
+     "code": "F",
+     "value": "±1 %",
+     "label": "±1 %"
+    },
+    {
+     "code": "G",
+     "value": "±2 %",
+     "label": "±2 %"
+    },
+    {
+     "code": "J",
+     "value": "±5 %",
+     "label": "±5 %"
+    },
+    {
+     "code": "K",
+     "value": "±10 %",
+     "label": "±10 %"
+    },
+    {
+     "code": "M",
+     "value": "±20 %",
+     "label": "±20 %"
+    }
+   ]
+  },
+  {
+   "id": "term",
+   "type": "enum",
+   "label": "Termination",
+   "options": [
+    {
+     "code": "X",
+     "value": "Ni barrier, 100 % tin plated matte finish",
+     "label": "Ni barrier, 100 % tin plated matte finish"
+    },
+    {
+     "code": "F",
+     "value": "AgPd",
+     "label": "AgPd"
+    },
+    {
+     "code": "E",
+     "value": "AgPd for conductive-epoxy assembly",
+     "label": "AgPd for conductive-epoxy assembly"
+    },
+    {
+     "code": "B",
+     "value": "Polymer termination, 100 % tin plated matte finish",
+     "label": "Polymer termination, 100 % tin plated matte finish"
+    }
+   ]
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "DC voltage rating",
+   "options": [
+    {
+     "code": "J",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "X",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "A",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "B",
+     "value": "100 V",
+     "label": "100 V"
+    },
+    {
+     "code": "C",
+     "value": "200 V",
+     "label": "200 V"
+    },
+    {
+     "code": "P",
+     "value": "250 V",
+     "label": "250 V"
+    },
+    {
+     "code": "E",
+     "value": "500 V",
+     "label": "500 V"
+    },
+    {
+     "code": "L",
+     "value": "630 V",
+     "label": "630 V"
+    },
+    {
+     "code": "G",
+     "value": "1000 V",
+     "label": "1000 V"
+    }
+   ]
+  },
+  {
+   "id": "marking",
+   "type": "enum",
+   "label": "Marking",
+   "options": [
+    {
+     "code": "A",
+     "value": "unmarked",
+     "label": "unmarked"
+    },
+    {
+     "code": "M",
+     "value": "marked",
+     "label": "marked"
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging",
+   "options": [
+    {
+     "code": "C",
+     "value": "7\" reel, paper tape",
+     "label": "7\" reel, paper tape"
+    },
+    {
+     "code": "T",
+     "value": "7\" reel, plastic tape",
+     "label": "7\" reel, plastic tape"
+    },
+    {
+     "code": "P",
+     "value": "11 1/4\" / 13\" reel, paper tape",
+     "label": "11 1/4\" / 13\" reel, paper tape"
+    },
+    {
+     "code": "R",
+     "value": "11 1/4\" / 13\" reel, plastic tape",
+     "label": "11 1/4\" / 13\" reel, plastic tape"
+    },
+    {
+     "code": "O",
+     "value": "7\" reel, flamed paper tape",
+     "label": "7\" reel, flamed paper tape"
+    },
+    {
+     "code": "I",
+     "value": "11 1/4\" / 13\" reel, flamed paper tape",
+     "label": "11 1/4\" / 13\" reel, flamed paper tape"
+    }
+   ]
+  },
+  {
+   "id": "process",
+   "type": "literal",
+   "optional": true,
+   "code": "###",
+   "notes": "Optional process code, up to three characters, for non-standard products / special requirements (datasheet note 3). Free-form; not decodable."
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0402",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 220,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0402",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 220,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0402",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 120,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0603",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 820,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0603",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 390,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0603",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 270,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0603",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 22,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0805",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 4700,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0805",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 1500,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0805",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 1000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "0805",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 470,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1206",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1206",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1206",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 3300,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1206",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 1000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1206",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 1.0,
+    "value.max": 1000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1210",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 12000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1210",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 12000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1210",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 8200,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1210",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 56,
+    "value.max": 1800,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1210",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 56,
+    "value.max": 1800,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1808",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 220,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1808",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 220,
+    "value.max": 8200,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1808",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 27,
+    "value.max": 6800,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1808",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 1800,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1808",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 27,
+    "value.max": 1000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1812",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 39,
+    "value.max": 22000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1812",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 39,
+    "value.max": 15000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1812",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 39,
+    "value.max": 12000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1812",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 39,
+    "value.max": 8200,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1812",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 27,
+    "value.max": 2200,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1825",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 39000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1825",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 33000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1825",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 27000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "1825",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 100,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 47000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 33000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 15000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 5600,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 5600,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2220",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 4700,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2225",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 1200,
+    "value.max": 56000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2225",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 1200,
+    "value.max": 47000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2225",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 39000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2225",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 12000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A",
+    "size": "2225",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 270,
+    "value.max": 3900,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0402",
+    "voltage": "J"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 47000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0402",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 18000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0402",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0402",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 120,
+    "value.max": 4700,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0603",
+    "voltage": "J"
+   },
+   "then": {
+    "value.min": 390,
+    "value.max": 150000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0603",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 390,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0603",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0603",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 39000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0603",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 4700,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "J"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 470000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 330000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 150000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 27000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "0805",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 22000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "J"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 470000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 270000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 18000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1206",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 330,
+    "value.max": 18000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "J"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 470000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 3300,
+    "value.max": 180000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 47000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1210",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 390,
+    "value.max": 47000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1808",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 270000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1808",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 180000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1808",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 4700,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1808",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 27000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1808",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 470,
+    "value.max": 10000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 22000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 22000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 22000,
+    "value.max": 820000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 470000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 100000,
+    "value.max": 330000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "L"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1812",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 1000,
+    "value.max": 27000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 2700000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1800000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1500000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "P"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 180000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "1825",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 10000,
+    "value.max": 56000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2220",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 270000,
+    "value.max": 2200000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2220",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 220000,
+    "value.max": 1200000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2220",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 100000,
+    "value.max": 1000000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2220",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 15000,
+    "value.max": 220000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 4700000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 2700000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 1800000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 1200000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 330000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "2225",
+    "voltage": "G"
+   },
+   "then": {
+    "value.min": 33000,
+    "value.max": 100000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "3640",
+    "voltage": "X"
+   },
+   "then": {
+    "value.min": 180000,
+    "value.max": 6800000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "3640",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 180000,
+    "value.max": 4700000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "3640",
+    "voltage": "B"
+   },
+   "then": {
+    "value.min": 180000,
+    "value.max": 3900000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "3640",
+    "voltage": "C"
+   },
+   "then": {
+    "value.min": 27000,
+    "value.max": 1800000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "Y",
+    "size": "3640",
+    "voltage": "E"
+   },
+   "then": {
+    "value.min": 27000,
+    "value.max": 680000,
+    "unit": "pF"
+   }
+  },
+  {
+   "if": {
+    "dielectric": "A"
+   },
+   "then": {
+    "tol": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "J",
+     "K"
+    ]
+   },
+   "text": "C0G: B, C, D only for values below 10 pF; F, G, J, K only for values of 10 pF and above."
+  },
+  {
+   "if": {
+    "dielectric": "Y"
+   },
+   "then": {
+    "tol": [
+     "J",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "marking": "M"
+   },
+   "then": {
+    "size": [
+     "0805",
+     "1206"
+    ],
+    "term": [
+     "X",
+     "B"
+    ]
+   },
+   "text": "Marking is only available for 0805 and 1206 with termination code X or B."
+  },
+  {
+   "if": {
+    "term": "B"
+   },
+   "then": {
+    "size": [
+     "0603",
+     "0805",
+     "1206",
+     "1210",
+     "1808",
+     "1812",
+     "1825",
+     "2220",
+     "2225"
+    ],
+    "pack": [
+     "T",
+     "R"
+    ]
+   },
+   "text": "Polymer termination B: case sizes 0603 thru 2225 only; plastic tape T / R only."
+  },
+  {
+   "text": "Termination E is for conductive epoxy assembly."
+  },
+  {
+   "text": "Packaging I and O (flamed paper tape) are used with F and E (AgPd) terminations, sizes 0402 / 0603 / 0805."
+  },
+  {
+   "text": "Paper vs plastic tape (and therefore the valid packaging code) varies with part thickness: see the Selection Charts, marker per capacitance/voltage cell. Packaging C/P/O/I and T/R or lower quantities can depend on product thickness (datasheet note 4)."
+  },
+  {
+   "text": "The value.min / value.max entries are the smallest and largest capacitance (pF) that have a marker in the Selection Chart for that dielectric, size and voltage. Not every value in between is offered (gaps exist)."
+  },
+  {
+   "text": "The case size designator may be replaced by a four-digit drawing number for non-standard products (datasheet note 1)."
+  }
+ ],
+ "notInPartNumber": [
+  "thickness"
+ ],
+ "thicknessMap": {
+  "note": "Thickness is NOT part of the VJ part number. The datasheet gives only a maximum thickness per case size (Dimensions table, page 4) and, per capacitance/voltage cell, whether it ships in paper or plastic tape (Selection Chart markers; paper tape implies the thinner parts).",
+  "maxThicknessMmBySize": {
+   "0402": 0.6,
+   "0603": 0.97,
+   "0805": 1.45,
+   "1206": 1.7,
+   "1210": 1.7,
+   "1808": 2.18,
+   "1812": 2.18,
+   "1825": 2.18,
+   "2220": 2.18,
+   "2225": 2.18,
+   "3640": 2.18
+  }
+ },
+ "source": {
+  "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+  "doc": "Vishay VJ Commercial Series, Document 45199",
+  "rev": "Revision 08-May-2026",
+  "page": 3,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Ordering figure on page 3; selection charts on pages 5-13. Capacitance min/max per dielectric/size/voltage were extracted programmatically from the Selection Chart marker positions and cross-checked against the Quick Reference Data on page 2 (every size/dielectric min and max matched). Voltage code letters are the datasheet's DC VOLTAGE RATING key."
+}

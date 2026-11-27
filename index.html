@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMD Guide: chip component outlines compared across makers</title>
+<meta name="description" content="Compare SMD chip resistor and MLCC dimensions, tolerance envelopes and land patterns from five manufacturers, with IPC-7351B pads.">
+<script>
+/* set the theme before first paint: the saved choice, else light (the OS preference is ignored on purpose) */
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('smdguide.theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the drawing</a>
+<div class="sheet">
+  <div class="zx t" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+  <div class="zx b" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+  <div class="zy l" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+  <div class="zy r" aria-hidden="true"><span>D</span><span>C</span><span>B</span><span>A</span></div>
+
+  <div class="frame">
+    <header class="head">
+      <div class="title">
+        <h1>SMD Guide</h1>
+        <p>Chip component outlines from five manufacturers, drawn to the same scale.</p>
+      </div>
+      <div class="find" id="find">
+        <label class="k" for="q">Find a sheet</label>
+        <div class="q-wrap">
+          <svg class="q-ico" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.8 11.8L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" aria-haspopup="listbox"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="Search size, maker, type… e.g. 0805 yageo 50v">
+          <kbd class="q-kbd" aria-hidden="true">/</kbd>
+          <div id="dd" role="listbox" aria-label="Matching sheets" hidden></div>
+        </div>
+        <div class="chips" id="chips" aria-live="polite"></div>
+        <div class="dsw" id="dsw" role="group" aria-label="Dataset"></div>
+      </div>
+    </header>
+
+    <section class="dial-sec" aria-label="EIA size tuning dial">
+      <div class="dial-cap">
+        <span class="d">EIA size dial. Each size sits at its body length.</span>
+        <span class="dz" role="group" aria-label="Dial zoom">
+          <button type="button" id="dz-out" aria-label="Zoom out the dial" title="Zoom out (-)">&minus;</button>
+          <button type="button" id="dz-in" aria-label="Zoom in the dial" title="Zoom in (+)">+</button>
+          <button type="button" id="dz-fit" aria-label="Fit the whole dial" title="Fit">Fit</button>
+          <span class="num" id="dz-read" aria-hidden="true">1&times;</span>
+        </span>
+        <span class="s num" id="dial-read" aria-live="polite"></span>
+      </div>
+      <div class="dial" id="dial" tabindex="0" role="group" aria-label="EIA size dial. Plus and minus zoom, arrow keys pan, Ctrl and wheel zoom, drag to pan when zoomed."></div>
+    </section>
+
+    <div class="body" id="main">
+      <div class="views">
+        <div class="cap"><span class="v">View A</span><span class="d" id="va-d">Isometric, typical part (average nominal of selected makers)</span><span class="s">Drag to rotate, scroll to zoom</span></div>
+        <div id="vp" role="img" aria-label="3D view of the selected part"></div>
+        <div class="views-bar" role="group" aria-label="Preset views in View A">
+          <button type="button" class="key vkey" data-view="iso" aria-pressed="true"><span class="lamp"></span>Iso</button>
+          <button type="button" class="key vkey" data-view="top" aria-pressed="false"><span class="lamp"></span>Top</button>
+          <button type="button" class="key vkey" data-view="bottom" aria-pressed="false"><span class="lamp"></span>Bottom</button>
+          <button type="button" class="key vkey" data-view="front" aria-pressed="false"><span class="lamp"></span>Front</button>
+          <button type="button" class="key vkey" data-view="side" aria-pressed="false"><span class="lamp"></span>Side</button>
+        </div>
+        <div class="keys" role="group" aria-label="Layers in View A">
+          <button type="button" class="key" data-layer="body" aria-pressed="true"><span class="lamp"></span>Body and terminations</button>
+          <button type="button" class="key" data-layer="tol" aria-pressed="true"><span class="lamp"></span>Tolerance envelope</button>
+          <button type="button" class="key" data-layer="land" aria-pressed="true"><span class="lamp"></span>Land pattern</button>
+          <button type="button" class="key" data-layer="mfr" aria-pressed="false"><span class="lamp"></span>Manufacturer outlines</button>
+          <button type="button" class="key" data-layer="dims2" aria-pressed="false"><span class="lamp"></span>Terminal dims</button>
+          <button type="button" class="key reset" id="reset-view"><span class="rst" aria-hidden="true">&#8634;</span>Reset view</button>
+        </div>
+
+        <div class="row2">
+          <section id="land" aria-labelledby="land-h">
+            <div class="cap"><span class="v" id="land-h">Detail B</span><span class="d">Land pattern, top view</span><span class="s num" id="land-scale">50 : 1</span></div>
+            <div class="ipc-bar">
+              <span class="k" id="ipc-k">IPC-7351B density level</span>
+              <div class="seg lv" role="group" aria-labelledby="ipc-k" id="ipc-seg"></div>
+            </div>
+            <div id="land-svg"></div>
+            <div class="land-key">
+              <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" fill="url(#hatchKey)" style="stroke:var(--blue)" stroke-dasharray="3 2"/><defs><pattern id="hatchKey" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--blue)" stroke-width=".8"/></pattern></defs></svg>IPC-7351B computed</span>
+              <span><svg width="22" height="12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" fill="none" style="stroke:var(--ink)"/></svg>Maker recommended, in the maker's color</span>
+            </div>
+            <div class="pdt"><table class="landt" id="landt"></table></div>
+          </section>
+          <section aria-labelledby="sch-h">
+            <div class="cap"><span class="v" id="sch-h">Dimension schedule</span><span class="d">Selected makers only</span><span class="s num">mm</span></div>
+            <table class="sched" id="sched">
+              <thead><tr><th scope="col">Dim.</th><th scope="col">Avg. nominal</th><th scope="col">Min of mins</th><th scope="col">Max of maxes</th><th scope="col">Envelope width</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="sched-note" id="sched-note"></p>
+          </section>
+        </div>
+
+        <div class="cap"><span class="v">Tolerance zones</span><span class="d">Each maker's min, nominal and max per dimension. The red band spans the selected makers.</span></div>
+        <div class="zones">
+          <figure><figcaption><b>L</b>length</figcaption><div id="z-L"></div></figure>
+          <figure><figcaption><b>W</b>width</figcaption><div id="z-W"></div></figure>
+          <figure><figcaption><b>H</b>height</figcaption><div id="z-H"></div></figure>
+        </div>
+      </div>
+
+      <aside class="tb" aria-label="Title block and controls">
+        <div class="tb-split">
+          <div><span class="k">Drawing no.</span><span class="drawno" id="drawno"></span></div>
+          <div><span class="k">Units</span><span class="drawno">mm</span></div>
+        </div>
+        <div class="tb-cell">
+          <span class="k">Dataset</span>
+          <span class="prod" id="prod"></span>
+          <small class="sd" id="prod-sub"></small>
+        </div>
+        <div class="tb-cell" id="volt-cell">
+          <label class="k" for="volt">Rated voltage</label>
+          <select id="volt"></select>
+          <p class="volt-note" id="volt-note"></p>
+          <div id="thick"></div>
+        </div>
+        <div class="tb-cell">
+          <span class="k">Parts list, manufacturers shown</span>
+          <ul class="plist" id="plist"></ul>
+        </div>
+        <div class="tb-cell">
+          <span class="k">Data generated</span>
+          <span class="num gen" id="gen"></span>
+          <small class="sd">Values are read from the cited datasheet pages. See the table below for revision and page.</small>
+        </div>
+        <div class="tb-cell">
+          <span class="k" id="theme-k">Theme</span>
+          <div class="seg" role="group" aria-labelledby="theme-k">
+            <button type="button" data-theme-set="light" aria-pressed="true">Drafting film</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false">Night drafting</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="pd" aria-labelledby="pd-h">
+      <div class="cap"><span class="v" id="pd-h">Datasheet dimensions</span><span class="d">As published by each maker, nominal with tolerance</span><span class="s num">mm</span></div>
+      <div class="pdt"><table id="pdt">
+        <thead></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+
+    <footer class="notes">
+      <div>
+        <h2>Notes</h2>
+        <ol>
+          <li><b>Method.</b> IPC-7351B pads use the chip-component formula at density level A, B or C (default B). Fabrication tolerance F = 0.10 mm and placement tolerance P = 0.05 mm. The inner distance S uses the RMS tolerance. Z is rounded up and G down to 0.05 mm. The computed pad uses the envelope of the selected makers (min of mins, max of maxes), so it fits every part shown.</li>
+          <li><b>Data caveats.</b> Yageo and ASJ datasheets were taken from distributor mirrors. Vishay and KYOCERA AVX MLCC thickness is a maximum only, marked "&le;", so no minimum height and no IPC value that needs one. The ASJ 1210 resistor is unverified. There is no KYOCERA AVX thick-film resistor line in this data, and KOA makes no MLCC. Where a maker publishes no land pattern it is listed as "not published".</li>
+          <li><b>Verification.</b> A part is marked verified only after its numbers were read from the cited page. Follow the datasheet link to check them.</li>
+          <li><b>Phase II.</b> <span id="p2-list"></span></li>
+        </ol>
+      </div>
+      <div class="rev">
+        <table>
+          <tr><td>Sources</td><td>KOA, Vishay, Yageo, KYOCERA AVX, ASJ datasheets; IPC-7351B</td></tr>
+          <tr><td>Data generated</td><td class="num" id="gen2"></td></tr>
+          <tr><td>Source code</td><td><a href="https://github.com/Rygohanis/SMD_Guide" rel="noopener">github.com/Rygohanis/SMD_Guide</a></td></tr>
+        </table>
+        <div class="p2t"><b>Coming in Phase II</b><span id="p2-box"></span></div>
+      </div>
+    </footer>
+  </div>
+</div>
+<noscript><p class="nojs">SMD Guide needs JavaScript to load its data.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+// Self-check for MLCC part-number patterns: rebuild each example from segment codes, assert equality.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'partnumbers');
+const load = f => JSON.parse(readFileSync(join(dir, f), 'utf8'));
+
+// pf-3 encode: 2 significant digits + zeros; R decimal point below 10 pF.
+function pf3(pf) {
+  if (pf < 10) return String(pf).replace('.', 'R');
+  const e = String(Math.round(pf)).length - 2;
+  return String(Math.round(pf / 10 ** e)) + e;
+}
+function pf3decode(s) {
+  if (s.includes('R')) return parseFloat(s.replace('R', '.'));
+  return parseInt(s.slice(0, 2), 10) * 10 ** parseInt(s[2], 10);
+}
+
+function build(def, values) {
+  let out = '';
+  for (const seg of def.segments) {
+    if (seg.type === 'literal') { if (!seg.optional) out += seg.code; continue; }
+    if (seg.type === 'enum') {
+      const v = values[seg.id];
+      assert.ok(v !== undefined, `${def.mfr}: missing value for ${seg.id}`);
+      assert.ok(seg.options.some(o => o.code === v), `${def.mfr}: code ${v} not an option of ${seg.id}`);
+      out += v;
+    } else if (seg.type === 'value') {
+      assert.equal(seg.encoding, 'pf-3');
+      out += pf3(values[seg.id]);
+    }
+  }
+  return out;
+}
+function constraintFor(def, ctx) {
+  return def.constraints.find(c => c.if && Object.entries(ctx).every(([k, v]) => c.if[k] === v) && Object.keys(c.if).length === Object.keys(ctx).length && c.then && 'value.min' in c.then);
+}
+function checkRange(def, ctx, pf) {
+  const c = constraintFor(def, ctx);
+  assert.ok(c, `${def.mfr}: no range constraint for ${JSON.stringify(ctx)}`);
+  assert.ok(pf >= c.then['value.min'] && pf <= c.then['value.max'], `${def.mfr}: ${pf} pF outside ${c.then['value.min']}..${c.then['value.max']} for ${JSON.stringify(ctx)}`);
+}
+
+let n = 0;
+const eq = (def, expected, values, rangeCtx) => {
+  assert.equal(build(def, values), expected);
+  if (rangeCtx) checkRange(def, rangeCtx, values.value);
+  n++;
+};
+
+// encoding unit tests (examples printed in the datasheets)
+assert.equal(pf3(1.8), '1R8'); assert.equal(pf3(1000), '102'); assert.equal(pf3(10000), '103');
+assert.equal(pf3(120), '121'); assert.equal(pf3(10), '100'); assert.equal(pf3(220000), '224'); assert.equal(pf3(9.1), '9R1');
+assert.equal(pf3decode('1R8'), 1.8); assert.equal(pf3decode('224'), 220000);
+
+// ---- Vishay VJ ----
+const vj = load('vishay-vj.json');
+assert.equal(vj.example, 'VJ0805Y102KXAAT');
+eq(vj, 'VJ0805Y102KXAAT', { size: '0805', dielectric: 'Y', value: 1000, tol: 'K', term: 'X', voltage: 'A', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '0805', voltage: 'A' });
+eq(vj, 'VJ0603A1R8BXAAC', { size: '0603', dielectric: 'A', value: 1.8, tol: 'B', term: 'X', voltage: 'A', marking: 'A', pack: 'C' }, { dielectric: 'A', size: '0603', voltage: 'A' });
+
+// ---- Yageo CC ----
+const yg = load('yageo-cc.json');
+assert.equal(yg.example, 'CC0603KRX7R9BB103');
+eq(yg, 'CC0603KRX7R9BB103', { size: '0603', tol: 'K', pack: 'R', tc: 'X7R', voltage: '9', procterm: 'BB', value: 10000 }, { tc: 'X7R', size: '0603', voltage: '9' });
+eq(yg, 'CC0603KRNPO9BN121', { size: '0603', tol: 'K', pack: 'R', tc: 'NPO', voltage: '9', procterm: 'BN', value: 120 }, { tc: 'NPO', size: '0603', voltage: '9' });
+
+// ---- KYOCERA AVX ----
+const ax = load('kyocera-avx-x7r.json');
+assert.equal(ax.example, '08055A101JAT2A');
+eq(ax, '08055A101JAT2A', { size: '0805', voltage: '5', dielectric: 'A', value: 100, tol: 'J', fr: 'A', term: 'T', pack: '2', special: 'A' }, { dielectric: 'A', size: '0805', voltage: '5' });
+for (const e of ax.constructedExamples) {
+  if (e === '08055C104KAT2A') eq(ax, e, { size: '0805', voltage: '5', dielectric: 'C', value: 100000, tol: 'K', fr: 'A', term: 'T', pack: '2', special: 'A' }, { dielectric: 'C', size: '0805', voltage: '5' });
+  if (e === '08055C103MAT2A') eq(ax, e, { size: '0805', voltage: '5', dielectric: 'C', value: 10000, tol: 'M', fr: 'A', term: 'T', pack: '2', special: 'A' }, { dielectric: 'C', size: '0805', voltage: '5' });
+}
+
+// every listed example must be among the cases above
+for (const [d, ex] of [[vj, vj.examples], [yg, yg.examples], [ax, ax.examples.concat(ax.constructedExamples)]]) {
+  for (const e of ex) assert.ok(['VJ0805Y102KXAAT','CC0603KRNPO9BN121','CC0603KRX7R9BB103','08055A101JAT2A','08055C104KAT2A','08055C103MAT2A'].includes(e), `untested example ${e}`);
+}
+console.log(`pn-selfcheck-mlcc: OK (${n} part numbers rebuilt)`);

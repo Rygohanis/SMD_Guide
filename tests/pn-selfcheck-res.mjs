@@ -1,0 +1,129 @@
+// Self-check for thick-film resistor part-number files.
+// Rebuilds every verbatim datasheet example from segment codes and asserts equality.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data', 'partnumbers');
+const load = (f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+
+// --- value encoders -------------------------------------------------------
+// Yageo style r-notation: letter R/K/M is decimal point; trailing zeros dropped.
+function rNotation(ohms) {
+  let unit = 'R', div = 1;
+  if (ohms >= 1e6) { unit = 'M'; div = 1e6; } else if (ohms >= 1e3) { unit = 'K'; div = 1e3; }
+  const s = (Math.round(ohms / div * 1e6) / 1e6).toString();
+  const [i, f = ''] = s.split('.');
+  return i + unit + f;
+}
+function eiaMul(ohms, sig) { // sig significant digits + multiplier digit  (e.g. 3 -> 2 sig digits + 1 mult)
+  const nd = sig - 1;
+  if (ohms < Math.pow(10, nd - 1)) { // below 10 ohm for 2 digits: R notation
+    const [i, f = ''] = ohms.toString().split('.');
+    return (i + 'R' + f).padEnd(sig, '0');
+  }
+  let exp = 0, m = ohms;
+  while (m >= Math.pow(10, nd)) { m /= 10; exp++; }
+  assert.equal(Math.round(m), m, `value ${ohms} not representable with ${nd} digits`);
+  return String(m) + String(exp);
+}
+
+// --- generic builder ------------------------------------------------------
+function build(j, sel) {
+  let out = '';
+  for (const seg of j.segments) {
+    if (seg.type === 'literal') { out += seg.code; continue; }
+    const v = sel[seg.id];
+    if (seg.type === 'enum') {
+      if (v === undefined && seg.optional) continue;
+      const o = seg.options.find((x) => x.code === v);
+      assert.ok(o, `${j.series}: code "${v}" not an option of segment ${seg.id}`);
+      out += o.code;
+    } else if (seg.type === 'value') {
+      assert.ok(typeof v === 'string' && v.length > 0, `${j.series}: missing value`);
+      out += v;
+    }
+  }
+  return out;
+}
+function checkConstraintAllows(j, sel, label) {
+  // enforce simple "then" lists: pack/tcr/reel/term/size enumerations
+  for (const c of j.constraints) {
+    if (!c.if || !c.then) continue;
+    const match = Object.entries(c.if).every(([k, want]) =>
+      Array.isArray(want) ? want.includes(sel[k]) : sel[k] === want);
+    if (!match) continue;
+    for (const [k, allowed] of Object.entries(c.then)) {
+      if (k.includes('.') || k === 'power') continue;
+      if (Array.isArray(allowed) && sel[k] !== undefined)
+        assert.ok(allowed.includes(sel[k]), `${label}: ${k}=${sel[k]} violates constraint ${JSON.stringify(c)}`);
+    }
+  }
+}
+let n = 0;
+function expectPn(j, sel, expected, { stripSpaces = false } = {}) {
+  const got = build(j, sel);
+  const exp = stripSpaces ? expected.replace(/ /g, '') : expected;
+  assert.equal(got, exp, `${j.series}: rebuilt ${got} != ${exp}`);
+  checkConstraintAllows(j, sel, expected);
+  n++;
+}
+
+// --- common schema sanity ---------------------------------------------------
+for (const f of ['koa-rk73b.json', 'vishay-crcw.json', 'yageo-rc.json', 'asj-cr.json']) {
+  const j = load(f);
+  assert.equal(j.schema, 1); assert.equal(j.datasetId, 'res-thickfilm');
+  assert.ok(j.example && j.source.url && Array.isArray(j.segments) && Array.isArray(j.constraints), f);
+  const ids = j.segments.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, `${f}: duplicate segment ids`);
+}
+
+// --- KOA RK73B ---------------------------------------------------------------
+{
+  const j = load('koa-rk73b.json');
+  const sel = { size: '2B', term: 'T', pack: 'TD', value: eiaMul(1000, 3), tol: 'J' };
+  assert.equal(sel.value, '102');
+  // datasheet prints the segments separated by spaces
+  expectPn(j, sel, j.example, { stripSpaces: true });
+  expectPn(j, sel, j.examples[0]);
+  assert.equal(eiaMul(4.7, 3), '4R7');
+  assert.equal(eiaMul(10, 3), '100');
+  assert.equal(eiaMul(10000, 3), '103');
+}
+
+// --- Vishay CRCW e3 ----------------------------------------------------------
+{
+  const j = load('vishay-crcw.json');
+  expectPn(j, { size: '0603', value: '562R', tol: 'F', tcr: 'K', pack: 'EA' }, j.example);
+  expectPn(j, { size: '0603', value: '0000', tol: 'Z', tcr: '0', pack: 'EA' }, j.examples[0]);
+  assert.match('562R', /^[0-9RKM]{4}$/);
+}
+
+// --- Yageo RC_L --------------------------------------------------------------
+{
+  const j = load('yageo-rc.json');
+  const base = { size: '0603', tol: 'F', pack: 'R', reel: '07' };
+  const vals = { 'RC0603FR-07105KL': 105e3, 'RC0603FR-0710K2L': 10.2e3, 'RC0603FR-07113RL': 113,
+    'RC0603FR-0711KL': 11e3, 'RC0603FR-0712R1L': 12.1, 'RC0603FR-0712RL': 12,
+    'RC0603FR-071K07L': 1070, 'RC0603FR-071M21L': 1.21e6, 'RC0603FR-071ML': 1e6,
+    'RC0603FR-071RL': 1, 'RC0603FR-0710ML': 10e6 };
+  expectPn(j, { size: '0402', tol: 'J', pack: 'R', reel: '07', value: rNotation(100e3) }, j.example);
+  for (const ex of j.examples) {
+    assert.ok(ex in vals, `no value mapping for ${ex}`);
+    expectPn(j, { ...base, value: rNotation(vals[ex]) }, ex);
+  }
+  assert.equal(rNotation(97.6), '97R6'); assert.equal(rNotation(9760), '9K76'); assert.equal(rNotation(1e6), '1M');
+}
+
+// --- ASJ CR ----------------------------------------------------------------
+{
+  const j = load('asj-cr.json');
+  expectPn(j, { size: '10', value: '000', tol: 'Z', pack: 'K' }, j.example);
+  // diagram-stated value encodings (not printed as full part numbers)
+  assert.equal(eiaMul(2.2, 3), '2R2'); assert.equal(eiaMul(100, 3), '101');
+  assert.equal(eia4(10.2), '10R2'); assert.equal(eia4(10000), '1002');
+  function eia4(o) { return o < 100 ? (o.toString().replace('.', 'R')) : eiaMul4(o); }
+  function eiaMul4(o) { let e = 0, m = o; while (m >= 1000) { m /= 10; e++; } return String(m) + e; }
+}
+console.log(`pn-selfcheck-res: OK (${n} part numbers rebuilt)`);

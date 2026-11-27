@@ -1,0 +1,1633 @@
+{
+ "schema": 1,
+ "mfr": "Yageo",
+ "series": "CC",
+ "datasetId": "mlcc",
+ "example": "CC0603KRX7R9BB103",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "CC0603KRX7R9BB103",
+  "CC0603KRNPO9BN121"
+ ],
+ "constructedExampleNote": "The datasheets print the template 'CC XXXX X X X7R X BB XXX' / 'CC XXXX X X NPO X BN XXX' and the capacitance examples '103 = 10 nF' (X7R) and '121 = 120 pF' (NP0); they print no complete part number. The examples above are the template filled with those capacitance examples.",
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "CC"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Size, inch (metric)",
+   "length": 4,
+   "options": [
+    {
+     "code": "0201",
+     "value": "0201",
+     "label": "0201 (0603)"
+    },
+    {
+     "code": "0402",
+     "value": "0402",
+     "label": "0402 (1005)"
+    },
+    {
+     "code": "0603",
+     "value": "0603",
+     "label": "0603 (1608)"
+    },
+    {
+     "code": "0805",
+     "value": "0805",
+     "label": "0805 (2012)"
+    },
+    {
+     "code": "1206",
+     "value": "1206",
+     "label": "1206 (3216)"
+    },
+    {
+     "code": "1210",
+     "value": "1210",
+     "label": "1210 (3225)"
+    },
+    {
+     "code": "1812",
+     "value": "1812",
+     "label": "1812 (4532)"
+    },
+    {
+     "code": "2220",
+     "value": "2220",
+     "label": "2220 (5750)"
+    }
+   ]
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Tolerance",
+   "options": [
+    {
+     "code": "B",
+     "value": "±0.1 pF",
+     "label": "±0.1 pF"
+    },
+    {
+     "code": "C",
+     "value": "±0.25 pF",
+     "label": "±0.25 pF"
+    },
+    {
+     "code": "D",
+     "value": "±0.5 pF",
+     "label": "±0.5 pF"
+    },
+    {
+     "code": "F",
+     "value": "±1 %",
+     "label": "±1 %"
+    },
+    {
+     "code": "G",
+     "value": "±2 %",
+     "label": "±2 %"
+    },
+    {
+     "code": "J",
+     "value": "±5 %",
+     "label": "±5 %"
+    },
+    {
+     "code": "K",
+     "value": "±10 %",
+     "label": "±10 %"
+    },
+    {
+     "code": "M",
+     "value": "±20 %",
+     "label": "±20 %"
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packing style",
+   "options": [
+    {
+     "code": "R",
+     "value": "Paper/PE taping reel, 7\"",
+     "label": "Paper/PE taping reel, 7\""
+    },
+    {
+     "code": "K",
+     "value": "Blister taping reel, 7\"",
+     "label": "Blister taping reel, 7\""
+    },
+    {
+     "code": "P",
+     "value": "Paper/PE taping reel, 13\"",
+     "label": "Paper/PE taping reel, 13\""
+    },
+    {
+     "code": "F",
+     "value": "Blister taping reel, 13\"",
+     "label": "Blister taping reel, 13\""
+    },
+    {
+     "code": "C",
+     "value": "Bulk case (NP0 only)",
+     "label": "Bulk case (NP0 only)"
+    }
+   ]
+  },
+  {
+   "id": "tc",
+   "type": "enum",
+   "label": "TC material",
+   "options": [
+    {
+     "code": "X7R",
+     "value": "X7R",
+     "label": "X7R"
+    },
+    {
+     "code": "NPO",
+     "value": "NP0",
+     "label": "NP0 (written NPO, letter O, in the ordering code)"
+    }
+   ]
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "options": [
+    {
+     "code": "5",
+     "value": "6.3 V",
+     "label": "6.3 V"
+    },
+    {
+     "code": "6",
+     "value": "10 V",
+     "label": "10 V"
+    },
+    {
+     "code": "7",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "8",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "9",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "0",
+     "value": "100 V",
+     "label": "100 V"
+    },
+    {
+     "code": "A",
+     "value": "200 V",
+     "label": "200 V"
+    },
+    {
+     "code": "Y",
+     "value": "250 V",
+     "label": "250 V"
+    }
+   ]
+  },
+  {
+   "id": "procterm",
+   "type": "enum",
+   "label": "Process code + termination",
+   "options": [
+    {
+     "code": "BB",
+     "value": "X7R series fixed code",
+     "label": "X7R series fixed code"
+    },
+    {
+     "code": "BN",
+     "value": "NP0 series fixed code",
+     "label": "NP0 series fixed code"
+    }
+   ],
+   "notes": "Datasheet says part numbers identify 'process code, termination'; the figure shows the fixed letters BB (X7R) and BN (NP0) without a per-letter legend. Termination is NiSn (Ni barrier, plated tin) per the construction section."
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": "2 significant digits + number of zeros; the 3rd digit is the multiplying factor and the letter R is the decimal point. Printed examples: 103 = 10 nF (X7R sheet), 121 = 120 pF (NP0 sheet). NP0 goes down to 0.22 pF, so R is needed below 10 pF (e.g. 0R5); that form follows the stated rule, but no sub-10 pF string is printed in the datasheet."
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0201",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "BA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0201",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "BA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0201",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "BA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0201",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "BA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0201",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "BA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA",
+     "CD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 1000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0402",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "CA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA",
+     "DC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA",
+     "DC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 1000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA",
+     "DB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 22000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0603",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 22000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "DA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 4700000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 2200000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 1000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "E0",
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "0805",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 100.0,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "EA",
+     "EB"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 22000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FA",
+     "FC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 22000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FA",
+     "FC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 22000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FA",
+     "FC",
+     "FD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FA",
+     "FC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "F1",
+     "FA",
+     "FC",
+     "FD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 4700000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FB",
+     "FC",
+     "FD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FB",
+     "FC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1206",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 220.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "F0",
+     "FB",
+     "FC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "5"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 47000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GB",
+     "GC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "6"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 47000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GB",
+     "GC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 22000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GB",
+     "GC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 22000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GB",
+     "GC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 10000000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 4700000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "G3",
+     "GA",
+     "GD"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "GA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1210",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 2200.0,
+    "value.max": 220000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "G0",
+     "GA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1812",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 4700.0,
+    "value.max": 680000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "JA",
+     "JB",
+     "JC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1812",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 4700.0,
+    "value.max": 680000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "JA",
+     "JB",
+     "JC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1812",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 4700.0,
+    "value.max": 470000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "JA",
+     "JB",
+     "JC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "1812",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 4700.0,
+    "value.max": 470000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "JA",
+     "JB",
+     "JC"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R",
+    "size": "2220",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 470000.0,
+    "value.max": 470000.0,
+    "unit": "pF",
+    "thicknessClass": [
+     "KA"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0201",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 0.22,
+    "value.max": 100.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.3±0.03"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0201",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 0.22,
+    "value.max": 100.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.3±0.03"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0201",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 100.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.3±0.03"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0402",
+    "voltage": "7"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.5±0.05"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0402",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.5±0.05"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0402",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.5±0.05"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0402",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.5±0.05"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0603",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.8±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0603",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.8±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0603",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.8±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0603",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 680.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.8±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0603",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 680.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.8±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0805",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 1000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0805",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0805",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 10000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0805",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 4700.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "0805",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 4700.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1206",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1206",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1206",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 100000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1206",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 3900.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1206",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 0.47,
+    "value.max": 3900.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "0.6±0.1",
+     "0.85±0.1",
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1210",
+    "voltage": "8"
+   },
+   "then": {
+    "value.min": 47.0,
+    "value.max": 47000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1210",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 47.0,
+    "value.max": 47000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1210",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 47.0,
+    "value.max": 22000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2",
+     "1.60±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1210",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 47.0,
+    "value.max": 4700.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1210",
+    "voltage": "Y"
+   },
+   "then": {
+    "value.min": 47.0,
+    "value.max": 4700.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1812",
+    "voltage": "9"
+   },
+   "then": {
+    "value.min": 56.0,
+    "value.max": 33000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1812",
+    "voltage": "0"
+   },
+   "then": {
+    "value.min": 330.0,
+    "value.max": 22000.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "NPO",
+    "size": "1812",
+    "voltage": "A"
+   },
+   "then": {
+    "value.min": 330.0,
+    "value.max": 5600.0,
+    "unit": "pF",
+    "thicknessMm": [
+     "1.25±0.2"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tc": "X7R"
+   },
+   "then": {
+    "tol": [
+     "J",
+     "K",
+     "M"
+    ],
+    "procterm": [
+     "BB"
+    ],
+    "voltage": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "0",
+     "A",
+     "Y"
+    ],
+    "pack": [
+     "R",
+     "K",
+     "P",
+     "F"
+    ]
+   },
+   "text": "X7R: tolerance J (5 %) is not available for the full range; contact local sales (datasheet note)."
+  },
+  {
+   "if": {
+    "tc": "NPO"
+   },
+   "then": {
+    "tol": [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "J",
+     "K"
+    ],
+    "procterm": [
+     "BN"
+    ],
+    "voltage": [
+     "7",
+     "8",
+     "9",
+     "0",
+     "A",
+     "Y"
+    ],
+    "pack": [
+     "R",
+     "K",
+     "P",
+     "F",
+     "C"
+    ],
+    "size": [
+     "0201",
+     "0402",
+     "0603",
+     "0805",
+     "1206",
+     "1210",
+     "1812"
+    ]
+   },
+   "text": "NP0 datasheet covers 0201 thru 1812 (no 2220); X7R datasheet covers 0201 thru 2220."
+  },
+  {
+   "text": "B, C, D tolerances are in pF and F, G are percentages (NP0); the datasheet does not state a 10 pF split."
+  },
+  {
+   "text": "value.min / value.max are the smallest / largest capacitance in pF that has a filled cell in the Capacitance Range tables for that TC, size and rated voltage (X7R tables 2-7, NP0 tables 2-10). X7R: capacitance values outside the E6 series are on request."
+  },
+  {
+   "text": "X7R table cells hold a dimension code that is the thickness class (see thicknessMap.dimensionCodes). NP0 table cells hold the chip thickness in mm directly."
+  }
+ ],
+ "notInPartNumber": [
+  "thickness",
+  "dimension code"
+ ],
+ "thicknessMap": {
+  "note": "Thickness is NOT part of the Yageo part number, but the datasheet capacitance tables give a thickness class for every size/voltage/capacitance cell: X7R as a two-character dimension code, NP0 as mm. Per-combination classes are in constraints[].then.thicknessClass (X7R) / thicknessMm (NP0).",
+  "dimensionCodes": {
+   "BA": "0201, T 0.3 +-0.03 mm",
+   "CA": "0402, T 0.5 +-0.05 mm",
+   "CD": "0402, T 0.5 +-0.2 mm",
+   "DA": "0603, T 0.8 +-0.1 mm",
+   "DB": "0603, T 0.8 +-0.15 mm",
+   "DC": "0603, T 0.8 +-0.2 mm",
+   "E0": "0805, T 0.6 +-0.1 mm",
+   "EA": "0805, T 0.85 +-0.1 mm",
+   "EB": "0805, T 1.25 +-0.2 mm",
+   "F0": "1206, T 0.85 +-0.1 mm",
+   "F1": "1206, T 1.0 +-0.1 mm",
+   "FA": "1206, T 1.15 +-0.1 mm",
+   "FB": "1206, T 1.25 +-0.2 mm",
+   "FC": "1206, T 1.6 +-0.2 mm",
+   "FD": "1206, T 1.6 +-0.3 mm",
+   "G0": "1210, T 0.85 +-0.1 mm",
+   "GA": "1210, T 1.25 +-0.2 mm",
+   "G2": "1210, T 1.6 +-0.2 mm",
+   "GB": "1210, T 1.9 +-0.2 mm",
+   "G3": "1210, T 2.0 +-0.2 mm",
+   "GC": "1210, T 2.5 +-0.2 mm",
+   "GD": "1210, T 2.5 +-0.3 mm",
+   "JA": "1812, T 0.85 +-0.1 mm",
+   "JB": "1812, T 1.25 +-0.2 mm",
+   "JC": "1812, T 1.6 +-0.2 mm",
+   "KA": "2220, T 1.15 +-0.1 mm"
+  }
+ },
+ "source": {
+  "url": "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V",
+  "doc": "Yageo X7R datasheet (Class 2, X7R 6.3-250 V); NP0 datasheet read from https://yageogroup.com/content/datasheet/asset/file/UPY-GP_NP0_16V-TO-250V",
+  "rev": "X7R: Product Specification Nov. 6, 2026 V.29; NP0: Product Specification Nov. 25, 2025 V.22",
+  "page": 2,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Two datasheets: X7R (page 2 ordering information, tables 2-7) and NP0 (page 2, tables 2-10). Capacitance/thickness ranges were extracted programmatically from table cell positions. X7R 5 % tolerance restricted per datasheet note."
+}

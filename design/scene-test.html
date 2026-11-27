@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>scene.js harness</title>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+body{margin:0;font:14px sans-serif;background:#DDE3E4;color:#22272B}
+body.dark{background:#0d1114;color:#D8DEE1}
+#bar{padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#vp{height:640px;margin:0 8px;position:relative;overflow:hidden;background:#F4F6F5}
+body.dark #vp{background:#14191C}
+#info{padding:6px 10px;font-family:monospace}
+</style></head><body>
+<div id="bar"></div><div id="vp"></div><div id="info"></div>
+<script type="module">
+import { createViewer } from '../js/scene.js';
+import { loadData, select, stats, ipc7351 } from '../js/core.js';
+
+const COL = { light: { KOA:'#1F5FA8', Vishay:'#C2571A', Yageo:'#2E7D4F', 'KYOCERA AVX':'#7A4FB0', ASJ:'#A2216B' },
+              dark:  { KOA:'#5B9BE6', Vishay:'#F08A4B', Yageo:'#5FC48A', 'KYOCERA AVX':'#B58CF0', ASJ:'#F06BB0' } };
+const data = await loadData('../data/');
+const sizes = ['0603', '0805', '1206', '1210'], sets = ['res-thickfilm', 'mlcc'];
+const st = { ds: 'res-thickfilm', size: '0805', theme: 'light', layers: { body:true, tol:true, land:true, mfr:false } };
+const vp = document.getElementById('vp');
+const viewer = createViewer(vp, { theme: st.theme });
+window.viewer = viewer;
+const avg = (a) => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+
+function model() {
+  const recs = select(data, st.ds, st.size, st.ds === 'mlcc' ? { voltage: 50 } : {}).filter(r => !r.unavailable);
+  const S = stats(recs);
+  const H = st.ds === 'mlcc' ? avg(recs.map(r => r.Htypical?.T.nom ?? r.H.nom)) : S.H.avgNom;
+  const m = {
+    shape: recs[0].shape,
+    typical: { L: S.L.avgNom, W: S.W.avgNom, H, term: avg(recs.map(r => r.term?.nom ?? 0.3)), termTop: avg(recs.map(r => r.termTop?.nom ?? r.term?.nom ?? 0.3)) },
+    envelope: ['L','W','H'].reduce((o, k) => (o[k] = { min: S[k].someMaxOnly ? null : S[k].minOfMins, max: S[k].maxOfMaxes }, o), {}),
+    outlines: recs.map(r => ({ mfr: r.mfr, color: COL[st.theme][r.mfr], L: r.L.nom, W: r.W.nom, H: r.Htypical?.T.nom ?? r.H.nom })),
+    pads: { mfr: recs.filter(r => r.land).map(r => ({ mfr: r.mfr, color: COL[st.theme][r.mfr], padX: r.land.padX, padY: r.land.padY, gap: r.land.gap })),
+            ipc: (() => { const p = ipc7351(recs[0], { level: 'B' }); return p ? { padX: p.padX, padY: p.padY, gap: p.gap } : null; })() },
+    labels: true,
+  };
+  return m;
+}
+function apply() {
+  document.body.classList.toggle('dark', st.theme === 'dark');
+  viewer.setTheme(st.theme);
+  viewer.update(model());
+  viewer.setLayers(st.layers);
+  document.getElementById('info').textContent = `${st.ds} ${st.size} ${st.theme} layers=${Object.keys(st.layers).filter(k => st.layers[k])}`;
+}
+const bar = document.getElementById('bar');
+const btn = (txt, fn) => { const b = document.createElement('button'); b.textContent = txt; b.onclick = () => { fn(); apply(); }; bar.append(b); return b; };
+btn('next size', () => { const i = sizes.indexOf(st.size); st.size = sizes[(i + 1) % 4]; });
+btn('next dataset', () => { st.ds = sets[(sets.indexOf(st.ds) + 1) % 2]; });
+btn('theme', () => { st.theme = st.theme === 'light' ? 'dark' : 'light'; });
+for (const k of ['body', 'tol', 'land', 'mfr']) btn('toggle ' + k, () => { st.layers[k] = !st.layers[k]; });
+btn('reset view', () => viewer.resetView());
+btn('stress x200', () => { for (let i = 0; i < 200; i++) { st.size = sizes[i % 4]; st.ds = sets[i % 2]; viewer.update(model()); } });
+const q = new URLSearchParams(location.search);
+if (q.get('ds')) st.ds = q.get('ds');
+if (q.get('size')) st.size = q.get('size');
+if (q.get('theme')) st.theme = q.get('theme');
+if (q.get('layers')) { for (const k in st.layers) st.layers[k] = q.get('layers').split(',').includes(k); }
+window.onerror=(m)=>{document.title='ERR '+m};
+if (q.get('stress')) { for (let i = 0; i < 200; i++) { st.size = sizes[i % 4]; st.ds = sets[i % 2]; viewer.update(model()); } document.title='STRESS OK'; }
+apply();
+window.__ready = true;
+</script></body></html>

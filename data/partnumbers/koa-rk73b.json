@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "mfr": "KOA Speer",
+  "series": "RK73B",
+  "datasetId": "res-thickfilm",
+  "example": "RK73B 2B T TD 102 J",
+  "examples": [
+    "RK73B2BTTD102J"
+  ],
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "RK73B"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Type/Size (KOA code; EIA inch size in parentheses)",
+      "options": [
+        {
+          "code": "1E",
+          "value": "0402",
+          "label": "1E (0402)"
+        },
+        {
+          "code": "1J",
+          "value": "0603",
+          "label": "1J (0603)"
+        },
+        {
+          "code": "2A",
+          "value": "0805",
+          "label": "2A (0805)"
+        },
+        {
+          "code": "2B",
+          "value": "1206",
+          "label": "2B (1206)"
+        },
+        {
+          "code": "2E",
+          "value": "1210",
+          "label": "2E (1210)"
+        },
+        {
+          "code": "2H",
+          "value": "2010",
+          "label": "2H (2010), older construction (d = 0.4 +0.2/-0.1 mm)"
+        },
+        {
+          "code": "W2H",
+          "value": "2010",
+          "label": "W2H (2010)"
+        },
+        {
+          "code": "3A",
+          "value": "2512",
+          "label": "3A (2512), older construction (d = 0.4 +0.2/-0.1 mm)"
+        },
+        {
+          "code": "W3A",
+          "value": "2512",
+          "label": "W3A (2512), 1 W"
+        },
+        {
+          "code": "W3A2",
+          "value": "2512",
+          "label": "W3A2 (2512), 2 W"
+        }
+      ]
+    },
+    {
+      "id": "char",
+      "type": "enum",
+      "label": "Characteristics",
+      "optional": true,
+      "options": [
+        {
+          "code": "",
+          "value": "standard",
+          "label": "Nil: Standard (segment omitted)"
+        },
+        {
+          "code": "A",
+          "value": "heat-shock",
+          "label": "A: Heat shock resistance (only T termination available)"
+        }
+      ]
+    },
+    {
+      "id": "term",
+      "type": "enum",
+      "label": "Termination material",
+      "options": [
+        {
+          "code": "T",
+          "value": "Sn",
+          "label": "T: Sn (lead-free, standard)"
+        },
+        {
+          "code": "G",
+          "value": "Au",
+          "label": "G: Au plating (only 1E, 1J, 2A, 10 ohm to 1 Mohm, consult factory)"
+        },
+        {
+          "code": "L",
+          "value": "Sn/Pb",
+          "label": "L: Sn/Pb (not for 1F, 1H, W2H, W3A, W3A2)"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging",
+      "options": [
+        {
+          "code": "TX",
+          "value": "TX",
+          "label": "TX: 4 mm width, 1 mm pitch plastic embossed"
+        },
+        {
+          "code": "TBL",
+          "value": "TBL",
+          "label": "TBL: 2 mm pitch press paper"
+        },
+        {
+          "code": "TCM",
+          "value": "TCM",
+          "label": "TCM: 2 mm pitch press paper"
+        },
+        {
+          "code": "TPL",
+          "value": "TPL",
+          "label": "TPL: 2 mm pitch punch paper"
+        },
+        {
+          "code": "TP",
+          "value": "TP",
+          "label": "TP: 2 mm pitch punch paper"
+        },
+        {
+          "code": "TD",
+          "value": "TD",
+          "label": "TD: 4 mm pitch punch paper"
+        },
+        {
+          "code": "TE",
+          "value": "TE",
+          "label": "TE: 4 mm pitch plastic embossed"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Nominal resistance",
+      "unit": "ohm",
+      "encoding": "eia-3",
+      "length": 3,
+      "notes": "2 significant figures + 1 multiplier digit; R marks the decimal point for values < 10 ohm (e.g. 4R7). 102 = 1 kohm."
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Tolerance",
+      "options": [
+        {
+          "code": "G",
+          "value": "2%",
+          "label": "G: +/-2 %"
+        },
+        {
+          "code": "J",
+          "value": "5%",
+          "label": "J: +/-5 %"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "text": "Value encoding is eia-3 (2 significant digits + multiplier, R = decimal point) for both G and J; E-24 series only."
+    },
+    {
+      "if": {
+        "size": "1E"
+      },
+      "then": {
+        "power": [
+          "0.1W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1J"
+      },
+      "then": {
+        "power": [
+          "0.1W",
+          "0.125W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2A"
+      },
+      "then": {
+        "power": [
+          "0.25W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2B"
+      },
+      "then": {
+        "power": [
+          "0.25W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2E"
+      },
+      "then": {
+        "power": [
+          "0.5W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "2H",
+          "W2H"
+        ]
+      },
+      "then": {
+        "power": [
+          "0.75W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "W3A"
+      },
+      "then": {
+        "power": [
+          "1.0W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "W3A2"
+      },
+      "then": {
+        "power": [
+          "2.0W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1E",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 10000000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1E",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 10000000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1J",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 1000000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1J",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 10000000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 11000000,
+            "max": 22000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2A",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 1000000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 1100000,
+            "max": 10000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2A",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 1000000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 1100000,
+            "max": 10000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2B",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 5600000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 6200000,
+            "max": 10000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2B",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 5600000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 6200000,
+            "max": 22000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2E",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 5600000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "2E",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 5600000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 6200000,
+            "max": 10000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "2H",
+          "W2H",
+          "3A",
+          "W3A",
+          "W3A2"
+        ],
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 5600000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "2H",
+          "W2H",
+          "3A",
+          "W3A",
+          "W3A2"
+        ],
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 5600000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 6200000,
+            "max": 22000000,
+            "tcr": "+/-400"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "char": "A"
+      },
+      "then": {
+        "term": [
+          "T"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "W2H",
+          "W3A",
+          "W3A2"
+        ]
+      },
+      "then": {
+        "term": [
+          "T"
+        ]
+      }
+    },
+    {
+      "text": "Tolerance letters on this page are only G (+/-2 %) and J (+/-5 %). Tighter tolerances (D, F) are other KOA series (e.g. RN73) and are not on this page."
+    },
+    {
+      "text": "Resistance range depends on TCR class (+/-200 or +/-400 ppm/K); TCR is not a part-number segment, it follows from the value range."
+    },
+    {
+      "text": "Packaging codes are not tied to sizes on this page; see KOA Appendix A. Standard taping for 1H is TCM; TC (10,000 pcs) is not recommended for new designs."
+    },
+    {
+      "text": "Jumper (0 ohm) is a different KOA series (RK73Z), not on this page. RK73H is not on this ordering page."
+    },
+    {
+      "text": "AEC-Q200: 0402 (1E), 0603 (1J), 0805 (2A), 1206 (2B), 1210 (2E), 2010 (2H/W2H), 2512 (3A/W3A/W3A2)."
+    }
+  ],
+  "notInPartNumber": [
+    "TCR",
+    "power"
+  ],
+  "source": {
+    "url": "https://www.koaspeer.com/pdfs/RK73B.pdf",
+    "doc": "KOA Speer RK73B general purpose thick film chip resistor",
+    "rev": "ordering info dated 10/26/25, ratings 4/26/22",
+    "page": 21,
+    "retrieved": "2026-11-27"
+  },
+  "verified": true,
+  "notes": "Datasheet prints the example segment-by-segment with spaces (RK73B 2B T TD 102 J); the concatenated form RK73B2BTTD102J is the orderable string (concatenation is inferred, not printed). Page 2 of the PDF (catalog p.22) holds the ratings table used for ranges. Sizes 01005 (1F) and 0201 (1H) exist on the page but are out of scope here. Characteristics 'Nil' means the segment is simply absent."
+}

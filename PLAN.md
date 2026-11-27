@@ -1,0 +1,77 @@
+# SMD_Guide: plan
+
+Public reference site that compares SMD component body sizes, tolerances and land patterns across manufacturers.
+Repo: https://github.com/Rygohanis/SMD_Guide → GitHub Pages: https://rygohanis.github.io/SMD_Guide/
+
+## Decisions (interview 2026-11-27)
+| Topic | Decision |
+|---|---|
+| Stack | Static HTML + ES modules + Three.js (CDN), JSON data, no build step |
+| 3D layers (each toggleable) | Body + terminations · Tolerance envelope (min/max) · PCB land pattern (mfr vs IPC-7351B) · Mfr overlay compare |
+| Visual style | Design agent proposes 3 directions → user picks |
+| Manufacturers | KOA, Vishay, Yageo, KYOCERA AVX, ASJ |
+| Resistors | Thick film first; thin film, anti-sulfur and current sense later |
+| MLCC height | User inputs **size + rated voltage** → possible thickness classes (H) |
+| Sourcing | Per-record datasheet citation + `verified` flag; schema built for a later AI refresh job |
+| Phase I sizes | 0603, 0805, 1206, 1210 (EIA reference strip shows 0402 → 2512) |
+| Storage | **JSON first** (`data/*.json` is the source of truth: git-diffable, AI refresh changes reviewable as PRs). SQLite is a Phase II option: (a) a working/history DB for the AI refresh job that exports to JSON, (b) a `smd_guide.sqlite` download built from the JSON by a GitHub Action |
+
+## Work packages
+
+```mermaid
+flowchart LR
+  subgraph P1["Phase I: today"]
+    WP0[WP0 Repo + schema ✅] --> WP2[WP2 Resistor data<br/>agent]
+    WP0 --> WP3[WP3 MLCC data<br/>+ V→H map · agent]
+    WP0 --> WP1[WP1 EIA reference ✅]
+    WPD[WP4 Design directions<br/>agent] --> PICK{User picks<br/>direction}
+    PICK --> WP5[WP5 3D engine<br/>body · envelope · pads · overlay]
+    PICK --> WP6[WP6 UI shell<br/>selectors · table · range chart]
+    WP2 --> WP7[WP7 Stats<br/>avg nom · min/max]
+    WP3 --> WP7
+    WP5 --> WP8[WP8 Review + publish<br/>GitHub Pages]
+    WP6 --> WP8
+    WP7 --> WP8
+  end
+  subgraph P2["Phase II"]
+    Q1[0402 · 1812 · 2010 · 2512 detail]
+    Q2[2010 shunts <7 mΩ<br/>Isabellenhütte / KOA pads]
+    Q3[Murata metal-frame caps<br/>L-type / J-type leads]
+    Q4[Thin film · anti-sulfur · current sense]
+    Q5[AI datasheet refresh job]
+    Q6[SQLite: refresh history DB<br/>+ .sqlite download]
+  end
+  WP8 --> P2
+```
+
+| WP | What | Owner | Done when |
+|---|---|---|---|
+| WP0 | git repo, remote, `data/SCHEMA.md` | main | ✅ |
+| WP1 | `data/eia-sizes.json` reference 0402–2512 | main | ✅ |
+| WP2 | `data/resistors.thickfilm.json`: 5 mfrs × 4 sizes, L/W/H/a/b/land + citations | research agent | JSON valid, every cell verified/unverified/missing |
+| WP3 | `data/mlcc.json`: L/W/BW, thickness codes, voltage→thickness map, land | research agent | same |
+| WP4 | 3 UI directions in `design/sketches/` | design agent | user picks one |
+| WP5 | `js/scene.js`: Three.js resistor + MLCC models, dimension callouts, min/max envelope, pads (mfr + IPC-7351B computed), mfr outline overlay, layer toggles | coder | all 4 layers toggle, 4 sizes render |
+| WP6 | `index.html` + `css/` + `js/ui.js`: category, size, voltage, mfr toggles, data table, dumbbell range chart, sources | coder | works on desktop + mobile |
+| WP7 | `js/stats.js`: avg nominal, min-of-mins, max-of-maxes per L/W/H | coder | numbers match data by hand check |
+| WP8 | reviewer pass, README, LICENSE, `.nojekyll`, push, enable Pages | main | public URL loads |
+| WP8b | UI round 2: light default + dark option (saved in localStorage), ruler/tuner zoom + pan, 3D preset views (Top/Bottom/Front/Side/Iso), extra datasheet dims (a/b electrodes, BW, pads) in table + 3D callout | coder | user OK on preview |
+| WP9 | Part-number patterns: `data/partnumbers/*.json` (schema in `data/partnumbers/SCHEMA.md`) + `docs/PART-NUMBERS.md`, self-check rebuilds datasheet examples | research agents | self-checks pass |
+| WP11 | **Distributor cross-check** (Mouser Search API + DigiKey Product Info v4): `scripts/crosscheck.mjs` runs locally (`.env`) or as a scheduled GitHub Action (repo secrets). Checks engine-generated PNs exist, lifecycle, latest datasheet URL, DigiKey size/thickness vs our L/W/H → `data/crosscheck.json` (flags + dates only, no republished distributor data). Keys NEVER in the public site. Needs: user creates keys | coder | every sheet has a cross-check status |
+| WP10 | **Part number engine**: pick parameters → valid ordering code (with constraint checks); paste a part number → decoded parameters → opens the matching sheet (size + voltage → thickness class) | coder | round-trips all datasheet examples |
+
+## IPC-7351B land pattern (computed, Level B "nominal")
+Rectangular chip ≥ 0603: toe J_T = 0.35, heel J_H = 0.00, side J_S = 0.00 mm. Fabrication F and placement P tolerances are stated on the page.
+Z = L_min + 2J_T + √(C_L² + F² + P²), G = S_max − 2J_H − √(C_S² + F² + P²), X = W_min + 2J_S + √(C_W² + F² + P²).
+
+## Status (2026-11-27)
+WP0–WP9 done, first public push. Next: WP10 PN engine → WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`).
+
+## Known data items to resolve
+- KYOCERA AVX MLCC: dimensions in `mlcc.json` come from the **KGM** series datasheet, but `partnumbers/kyocera-avx-x7r.json` is the classic X7R (`08055C104KAT2A`) scheme. Align: re-read the dimensions from X7RDielectric.pdf, or add the KGM PN scheme.
+- Several PN examples are constructed from templates, not printed (Vishay VJ, Yageo CC, AVX `08055C104KAT2A`, KOA no-space form). WP11 distributor check must confirm them.
+- ASJ CR: 3- vs 4-digit value code for E24 at ±1 % is unclear. ASJ 1210 resistor dims are unverified (dropped from the current datasheet).
+
+## Open questions for Phase II
+- "PSA L-type / J-type" = **Passive System Alliance (PSA)**, confirmed by the user 2026-11-27. A quick web search found no public PSA spec, so get a PSA document or datasheet link from the user before Phase II research.
+- Shunt data: which Isabellenhütte series (e.g. SMx/PMx/BVx in 2010) and which KOA series (e.g. TLR/PSL…).

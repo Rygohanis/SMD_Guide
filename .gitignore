@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+design/screens/
+.claude/settings.local.json
+shots/
+.env
+.env.*
+!.env.example
+design/shots/

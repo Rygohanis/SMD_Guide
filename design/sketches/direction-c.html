@@ -1,0 +1,601 @@
+<!doctype html>
+<!--
+  SMD Guide - design sketch
+  DIRECTION C: "Computation Pad"
+
+  Type pairing : Newsreader (headline, body, figures; optical sizes, lining tabular numerals,
+                 italic for dimension labels written "by hand" on the figure)
+                 Schibsted Grotesk (controls, captions, table heads; a sturdy news grotesk)
+  Palette      : pad green   #E9EEDB  (engineering computation paper)
+                 grid        #CCD8B6  (5 mm squares, heavier every 25 mm)
+                 ink         #1E2B3A  (blue-black fountain-pen ink: text, dimension lines)
+                 pencil      #66705F  (secondary text)
+                 red pencil  #B8322A  (tolerance limits)
+                 copper      #C98F55  (land pads)
+  Reasoning    : This is the engineer explaining the answer to a colleague on green computation
+                 paper. The question is asked as a sentence you fill in ("Compare thick-film
+                 resistors in size 0805 made by ..."), and the headline is the computed answer, set
+                 large in a serif so the numbers are the hero type. The 3D part sits directly on the
+                 grid paper with a soft shadow, dimensioned with architectural tick marks in ink.
+                 Below, the stats read as short paragraphs with margin notes, then a figure and a
+                 table numbered like a technical article. Calm, readable, and the least "app-like"
+                 of the three.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMD Guide, sketch C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --pad:#E9EEDB; --grid:#CCD8B6; --grid2:#B7C89C; --ink:#1E2B3A; --text:#24302A; --pencil:#66705F;
+  --red:#B8322A; --red-wash:rgba(184,50,42,.09); --copper:#C98F55; --paper-hi:#F3F6EA;
+  --koa:#2456A6; --vishay:#D2651C; --yageo:#0E7368; --avx:#8A6A12; --asj:#7B3F8F;
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'Schibsted Grotesk', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--pad)}
+body{margin:0;color:var(--text);font:400 19px/1.6 var(--serif);font-optical-sizing:auto;font-variant-numeric:lining-nums;
+  background-color:var(--pad);
+  background-image:
+    linear-gradient(var(--grid2) 1px, transparent 1px), linear-gradient(90deg, var(--grid2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tn{font-variant-numeric:lining-nums tabular-nums}
+
+.page{max-width:1240px;margin:0 auto;padding:0 40px 60px}
+.col{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:56px}
+.main{max-width:68ch}
+.side{font:400 14px/1.5 var(--sans);color:var(--pencil)}
+
+/* ---------- pad header ---------- */
+.padhead{display:grid;grid-template-columns:auto 1fr auto auto;gap:0;border-bottom:2px solid var(--ink);margin:0 -40px;padding:0 40px;background:var(--paper-hi)}
+.padhead div{padding:10px 18px 8px;border-left:1px solid var(--grid2);font:400 13px/1.3 var(--sans);color:var(--pencil)}
+.padhead div:first-child{border-left:0;padding-left:0}
+.padhead b{display:block;font:600 14px/1.3 var(--sans);color:var(--ink)}
+.wordmark{font:italic 500 26px/1 var(--serif)!important;color:var(--ink)!important;letter-spacing:-.01em}
+
+/* ---------- the question ---------- */
+.ask{margin:44px 0 0;font:400 22px/2.1 var(--serif);color:var(--ink);max-width:none}
+.pick{display:inline-flex;flex-wrap:wrap;gap:2px 4px;vertical-align:baseline}
+.ask button{border:0;background:none;padding:0 4px;cursor:pointer;font:inherit;color:var(--pencil);border-bottom:1.5px dotted var(--grid2);line-height:1.3}
+.ask button[aria-pressed="true"]{color:var(--ink);border-bottom:2px solid var(--ink);font-weight:500}
+.ask button:hover{color:var(--ink)}
+.ask .or{color:var(--pencil);font-style:italic}
+.ask select{border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 2px;font:500 22px/1.3 var(--serif);cursor:pointer}
+.mk{display:inline-flex;align-items:center;gap:5px}
+.mk svg{flex:none}
+.ask .mk[aria-pressed="false"]{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+
+/* ---------- headline ---------- */
+.answer{margin:26px 0 8px;font:500 66px/1.04 var(--serif);font-variation-settings:'opsz' 72;letter-spacing:-.022em;color:var(--ink);max-width:19ch;text-wrap:balance}
+.answer .x{color:var(--pencil);font-weight:400}
+.answer-sub{margin:14px 0 0;font:400 24px/1.4 var(--serif);color:var(--text);max-width:40ch}
+.sd{font:500 12px/1 var(--sans);color:var(--pencil);border:1px solid var(--grid2);padding:3px 6px;border-radius:2px;background:var(--paper-hi)}
+
+/* ---------- figure 1 (3D) ---------- */
+.fig1{margin:34px 0 0}
+#vp{position:relative;height:540px;overflow:hidden;cursor:grab;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#vp:active{cursor:grabbing}
+#vp canvas{display:block;width:100%;height:100%}
+#vp.no-gl::after{content:"The 3D figure needs WebGL. The numbers below don't.";position:absolute;left:0;bottom:16px;font-style:italic;color:var(--pencil)}
+#labels{position:absolute;inset:0;pointer-events:none}
+.dl{position:absolute;left:0;top:0;font:italic 500 19px/1 var(--serif);color:var(--ink);white-space:nowrap;text-shadow:0 0 4px var(--pad),0 0 4px var(--pad),0 0 8px var(--pad)}
+.figcap{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:56px;padding-top:12px}
+.figcap p{margin:0;font:400 15px/1.5 var(--sans);color:var(--text);max-width:68ch}
+.figcap p b{font-weight:600;color:var(--ink)}
+.layers{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font:400 15px/1.4 var(--sans)}
+.layers label{display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.layers input{width:15px;height:15px;accent-color:var(--ink);margin:0}
+
+/* ---------- EIA plate ---------- */
+.plate{margin:46px 0 0}
+.plate h2,.sect h2{font:600 30px/1.15 var(--serif);color:var(--ink);margin:0 0 6px;letter-spacing:-.01em}
+.plate .row{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-top:14px}
+.chip{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.chip .s{display:block;border:1.6px solid var(--ink);background:var(--paper-hi);border-radius:1px;position:relative}
+.chip .s::before,.chip .s::after{content:"";position:absolute;top:-1.6px;bottom:-1.6px;width:16%;background:#C9CECD;border:1.6px solid var(--ink)}
+.chip .s::before{left:-1.6px}.chip .s::after{right:-1.6px}
+.chip b{font:600 16px/1 var(--serif)}
+.chip small{font:400 12px/1 var(--sans);color:var(--pencil)}
+.chip[aria-pressed="true"] .s{background:var(--ink)}
+.chip[aria-pressed="true"] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.chip.p2{cursor:default;opacity:.5}
+.chip.p2 .s{border-style:dashed;background:transparent}
+.chip.p2 .s::before,.chip.p2 .s::after{border-style:dashed;background:transparent}
+.chip.p2 small{font-style:italic}
+
+/* ---------- numbers ---------- */
+.sect{margin:56px 0 0}
+.dimp{margin:18px 0 0}
+.dimp p{margin:0 0 14px}
+.dimp p strong{font-weight:600;color:var(--ink)}
+.dimp .lim{color:var(--red);font-weight:500}
+.kv{display:grid;grid-template-columns:auto auto auto;gap:2px 22px;justify-content:start;margin:10px 0 0;font:400 14px/1.4 var(--sans);color:var(--pencil)}
+.kv b{display:block;font:500 34px/1.1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.kv b.r{color:var(--red)}
+.note{margin:22px 0 0;padding-left:12px;border-left:2px solid var(--grid2)}
+.note b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+.fig2{margin:26px 0 0}
+.fig2 svg{display:block;width:100%;height:auto;overflow:visible}
+.fig2 .figcap{padding-top:6px}
+
+table{border-collapse:collapse;width:100%}
+.t1{margin-top:16px;overflow-x:auto}
+.t1 th{font:600 13px/1.3 var(--sans);color:var(--pencil);text-align:left;padding:8px 14px 8px 0;border-bottom:1.5px solid var(--ink)}
+.t1 th.n,.t1 td.n{text-align:right}
+.t1 td{padding:11px 14px 11px 0;border-bottom:1px solid var(--grid2);vertical-align:baseline;white-space:nowrap;font-size:17px}
+.t1 td.n{font-variant-numeric:lining-nums tabular-nums}
+.t1 .pm{display:inline-flex;flex-direction:column;font:400 11px/1.15 var(--sans);color:var(--pencil);vertical-align:-3px;margin-left:3px;text-align:left}
+.t1 tr.off td{opacity:.35}
+.t1 a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.t1 .rev{font:400 13px/1 var(--sans);color:var(--pencil)}
+.who{display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.chk{font:500 13px/1 var(--sans);color:var(--yageo)}
+.chk.no{color:var(--pencil);font-style:italic;font-weight:400}
+
+/* ---------- footer ---------- */
+footer{margin-top:70px;padding-top:18px;border-top:2px solid var(--ink)}
+footer h2{font:600 22px/1.2 var(--serif);color:var(--ink);margin:0 0 6px}
+footer p{margin:0 0 12px;font-size:17px;max-width:62ch}
+footer .side p{font-size:14px}
+
+@media (max-width:980px){
+  .col,.figcap{grid-template-columns:1fr}
+  .side{margin-top:18px}
+  .answer{font-size:48px}
+}
+@media (max-width:620px){
+  .page{padding:0 16px 40px}
+  .padhead{margin:0 -16px;padding:0 16px;grid-template-columns:1fr 1fr}
+  .padhead div{border-left:0;padding-left:0}
+  .ask{font-size:19px;line-height:2}
+  .ask select{font-size:19px}
+  .answer{font-size:38px}
+  .answer-sub{font-size:20px}
+  #vp{height:360px}
+  .kv b{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="padhead">
+    <div><span class="wordmark">SMD Guide</span></div>
+    <div><b>Subject</b>Chip outlines across five manufacturers</div>
+    <div><b>Data refreshed</b><span class="tn">27 Nov 2026, 04:00 UTC</span></div>
+    <div><b>Sheet</b>1 of 1</div>
+  </header>
+
+  <p class="ask" id="ask">
+    Compare
+    <span class="pick"><button type="button" data-cat="res" aria-pressed="true">thick-film resistors</button><span class="or">or</span><button type="button" data-cat="mlcc" aria-pressed="false">MLCCs</button></span>
+    in size
+    <span class="pick">
+      <button type="button" data-size="0603" aria-pressed="false">0603</button>
+      <button type="button" data-size="0805" aria-pressed="true">0805</button>
+      <button type="button" data-size="1206" aria-pressed="false">1206</button>
+      <button type="button" data-size="1210" aria-pressed="false">1210</button>
+    </span><span id="vwrap" hidden> rated
+      <select id="volt" aria-label="Rated voltage">
+        <option>6.3 V</option><option>10 V</option><option>16 V</option><option>25 V</option><option selected>50 V</option><option>100 V</option><option>200 V</option>
+      </select></span>,
+    made by <span class="pick" id="makers"></span>.
+  </p>
+
+  <h1 class="answer" id="answer">An 0805 resistor is 2.00 <span class="x">by</span> 1.25 <span class="x">by</span> 0.50 mm.</h1>
+  <p class="answer-sub" id="answer-sub">Leave 0.21 mm of room in length and a part from any of these five makers will fit.</p>
+  <p style="margin:14px 0 0"><span class="sd">Sample data</span> <span style="font:400 13px var(--sans);color:var(--pencil)" id="metric">Metric 2012. Values shown are placeholders for layout review.</span></p>
+
+  <figure class="fig1" style="margin-left:0;margin-right:0">
+    <div id="vp" aria-label="Figure 1: 3D view of a typical 0805 thick-film resistor. Drag to rotate.">
+      <div id="labels"></div>
+    </div>
+    <div class="figcap">
+      <div>
+        <p><b>Figure 1.</b> A typical 0805 thick-film resistor, built from the average nominal of the makers you picked. Drag to turn it, scroll to zoom.</p>
+        <div class="layers" role="group" aria-label="Show on figure 1">
+          <label><input type="checkbox" data-layer="body" checked>Body and end caps</label>
+          <label><input type="checkbox" data-layer="tol" checked>Tolerance envelope</label>
+          <label><input type="checkbox" data-layer="land" checked>Land pattern</label>
+          <label><input type="checkbox" data-layer="mfr">One outline per maker</label>
+        </div>
+      </div>
+      <p class="side">The red boxes are the smallest and largest part any of these makers allows. Pads in copper are the first maker's recommendation; the dashed pads are IPC-7351 nominal.</p>
+    </div>
+  </figure>
+
+  <section class="plate col">
+    <div>
+      <h2>Where 0805 sits</h2>
+      <p class="main" style="margin:0">The common chip sizes, drawn at their true relative size. Names are inch codes; the metric code is underneath.</p>
+      <div class="row" id="eia"></div>
+    </div>
+    <aside class="side" style="align-self:end">Faded sizes (0402, 1812, 2010, 2512) are coming in Phase II.</aside>
+  </section>
+
+  <section class="sect col">
+    <div class="main">
+      <h2>What the datasheets say</h2>
+      <div class="dimp" id="dimp"></div>
+    </div>
+    <aside class="side" id="side-notes">
+      <div class="note"><b>Why min of mins matters</b>Your pad and courtyard have to clear the largest part, and your pick-and-place nozzle has to grip the smallest one.</div>
+      <div class="note"><b>Asymmetric tolerances</b>KOA and Vishay publish different plus and minus limits. We keep both instead of rounding to a single &plusmn; value.</div>
+    </aside>
+  </section>
+
+  <section class="fig2 col">
+    <div>
+      <div id="fig2"></div>
+      <p style="margin:6px 0 0;font:400 15px/1.5 var(--sans);max-width:68ch"><b style="color:var(--ink)">Figure 2.</b> Each maker's range from minimum to maximum, with its nominal marked. The red band is the combined range of the makers you picked; the dotted line is their average nominal.</p>
+    </div>
+    <aside class="side" style="align-self:end">Height spreads the most relative to its size: Vishay's 0.45 mm is the thinnest nominal, ASJ's 0.55 mm the thickest.</aside>
+  </section>
+
+  <section class="sect">
+    <h2>Table 1. Dimensions as published</h2>
+    <div class="t1"><table id="t1">
+      <thead><tr><th>Maker</th><th>Series</th><th class="n">Length</th><th class="n">Width</th><th class="n">Height</th><th>Datasheet</th><th>Checked</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <footer class="col">
+    <div>
+      <h2>Sources and method</h2>
+      <p>Every number comes from the manufacturer's own datasheet; Table 1 lists the document, revision and page. An automated job re-reads those datasheets each week and updates this page. A value is marked checked only when it was read from the cited page.</p>
+      <h2 style="margin-top:22px">Next in this guide</h2>
+      <p>Phase II covers parts that don't fit the simple box: 2010 current-sense shunts from Isabellenhütte and KOA with their split low-ohm pads, Murata's metal-frame leaded capacitors, and J-lead and L-lead packages.</p>
+    </div>
+    <div class="side">
+      <p>Last refresh <span class="tn">27 Nov 2026, 04:00 UTC</span>. Next refresh <span class="tn">4 Dec 2026</span>.</p>
+      <p>Land patterns compared with IPC-7351B, nominal density.</p>
+      <p><span class="sd">Sample data</span> on this sketch is invented for layout review.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var S = window.SMD = {
+    size:'0805', cat:'res',
+    ipc:{padX:1.05,padY:1.45,gap:0.85},
+    mfrs:[
+      {id:'koa',    name:'KOA',         series:'RK73B2A',     shape:'circle',   L:[2.00,.10,.10], W:[1.25,.15,.10], H:[0.50,.10,.10], land:{padX:1.00,padY:1.25,gap:0.90}, doc:'RK73B', rev:'2024-03 Rev.F', page:2, ok:true},
+      {id:'vishay', name:'Vishay',      series:'CRCW0805 e3', shape:'square',   L:[2.00,.20,.10], W:[1.25,.15,.15], H:[0.45,.05,.05], land:{padX:1.15,padY:1.50,gap:0.70}, doc:'Doc 20035', rev:'Rev.1.4 2025-02', page:5, ok:true},
+      {id:'yageo',  name:'Yageo',       series:'RC0805',      shape:'triangle', L:[2.00,.10,.10], W:[1.25,.10,.10], H:[0.50,.10,.10], land:{padX:0.90,padY:1.30,gap:1.00}, doc:'RC_L', rev:'v.17 2024-11', page:4, ok:true},
+      {id:'avx',    name:'KYOCERA AVX', series:'CR21',        shape:'diamond',  L:[2.01,.20,.20], W:[1.25,.20,.20], H:[0.50,.10,.10], land:{padX:1.00,padY:1.40,gap:0.80}, doc:'CR series', rev:'2023-06', page:3, ok:false},
+      {id:'asj',    name:'ASJ',         series:'CR21',        shape:'cross',    L:[2.00,.10,.10], W:[1.25,.10,.10], H:[0.55,.10,.10], land:{padX:0.95,padY:1.30,gap:0.90}, doc:'CR series', rev:'R3 2023-08', page:2, ok:true}
+    ],
+    active:{koa:true,vishay:true,yageo:true,avx:true,asj:true}
+  };
+  var EIA = [['0402','1005',1.0,0.5,0],['0603','1608',1.6,0.8,1],['0805','2012',2.0,1.25,1],['1206','3216',3.2,1.6,1],
+             ['1210','3225',3.2,2.5,1],['1812','4532',4.5,3.2,0],['2010','5025',5.0,2.5,0],['2512','6332',6.3,3.2,0]];
+  var HCLASS = {
+    '0603':{'6.3 V':[0.80],'10 V':[0.80],'16 V':[0.80],'25 V':[0.80],'50 V':[0.80],'100 V':[0.80],'200 V':[]},
+    '0805':{'6.3 V':[0.60,0.85,1.25],'10 V':[0.60,0.85,1.25],'16 V':[0.60,0.85,1.25],'25 V':[0.85,1.25],'50 V':[0.60,0.85,1.25],'100 V':[0.85,1.25],'200 V':[1.25]},
+    '1206':{'6.3 V':[0.85,1.15,1.60],'10 V':[0.85,1.15,1.60],'16 V':[0.85,1.15,1.60],'25 V':[1.15,1.60],'50 V':[0.85,1.15,1.60],'100 V':[1.15,1.60],'200 V':[1.60]},
+    '1210':{'6.3 V':[1.60,2.00,2.50],'10 V':[1.60,2.00,2.50],'16 V':[1.60,2.50],'25 V':[1.60,2.50],'50 V':[1.60,2.00,2.50],'100 V':[2.00,2.50],'200 V':[2.50]}
+  };
+  var WORD = {L:'Length',W:'Width',H:'Height'};
+  function $(s){return document.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  function f2(v){return v.toFixed(2)}
+  function lim(d){return {min:d[0]-d[2], nom:d[0], max:d[0]+d[1]}}
+  function act(){return S.mfrs.filter(function(m){return S.active[m.id]})}
+  function list(a){ return a.length<2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
+  S.stats = function(){
+    var a = act(), out = {};
+    ['L','W','H'].forEach(function(k){
+      if(!a.length){out[k]=null;return}
+      var ls = a.map(function(m){return lim(m[k])});
+      out[k] = {avg: ls.reduce(function(s,x){return s+x.nom},0)/ls.length,
+                min: Math.min.apply(null, ls.map(function(x){return x.min})),
+                max: Math.max.apply(null, ls.map(function(x){return x.max}))};
+    });
+    return out;
+  };
+  function col(m){return 'var(--'+m.id+')'}
+  function mark(shape,x,y,r,color){
+    var st = ' style="fill:'+color+';stroke:'+color+'"';
+    switch(shape){
+      case 'circle':   return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+st+'/>';
+      case 'square':   return '<rect x="'+(x-r*.85)+'" y="'+(y-r*.85)+'" width="'+(r*1.7)+'" height="'+(r*1.7)+'"'+st+'/>';
+      case 'triangle': return '<polygon points="'+x+','+(y-r*1.1)+' '+(x+r)+','+(y+r*.75)+' '+(x-r)+','+(y+r*.75)+'"'+st+'/>';
+      case 'diamond':  return '<polygon points="'+x+','+(y-r*1.15)+' '+(x+r*1.15)+','+y+' '+x+','+(y+r*1.15)+' '+(x-r*1.15)+','+y+'"'+st+'/>';
+      default:         return '<path d="M'+(x-r)+' '+(y-r)+'L'+(x+r)+' '+(y+r)+'M'+(x+r)+' '+(y-r)+'L'+(x-r)+' '+(y+r)+'" style="stroke:'+color+';stroke-width:2.2;fill:none"/>';
+    }
+  }
+
+  /* makers as inline toggles in the question sentence */
+  $('#makers').innerHTML = S.mfrs.map(function(m,i){
+    var sep = i===S.mfrs.length-1 ? '<span class="or">and</span>' : '';
+    return sep+'<button type="button" class="mk" data-mfr="'+m.id+'" aria-pressed="true"><svg width="12" height="12" aria-hidden="true">'+mark(m.shape,6,6,4,col(m))+'</svg>'+m.name+'</button>';
+  }).join('');
+
+  /* EIA plate, 14 px per mm */
+  $('#eia').innerHTML = EIA.map(function(e){
+    var s = '<span class="s" style="width:'+Math.round(e[2]*14)+'px;height:'+Math.round(e[3]*14)+'px"></span>';
+    if(!e[4]) return '<span class="chip p2">'+s+'<b>'+e[0]+'</b><small>'+e[1]+', Phase II</small></span>';
+    return '<button type="button" class="chip" data-size="'+e[0]+'" aria-pressed="'+(e[0]===S.size)+'">'+s+'<b>'+e[0]+'</b><small>'+e[1]+' metric</small></button>';
+  }).join('');
+
+  function headline(){
+    var st = S.stats(), a = act();
+    var n = a.length, word = ['no','one','two','three','four','five'][n];
+    var art = S.size.charAt(0)==='0' ? 'An' : 'A';  /* "an oh-eight-oh-five", "a twelve-oh-six" */
+    if(S.cat==='mlcc'){
+      var v = $('#volt').value, h = (HCLASS[S.size]||{})[v] || [];
+      $('#answer').innerHTML = h.length ? art+' '+S.size+' MLCC rated '+v+' can be '+list(h.map(f2))+' mm tall.' : 'Nobody here makes '+art.toLowerCase()+' '+S.size+' MLCC rated '+v+'.';
+      $('#answer-sub').textContent = h.length ? 'Length and width stay close to the resistor numbers below; height depends on capacitance and voltage, so check the class before you set your keep-out.' : 'Pick a lower voltage or a larger size.';
+      return;
+    }
+    if(!n){ $('#answer').textContent = 'Pick at least one maker.'; $('#answer-sub').textContent = 'Tap a maker name in the sentence above to bring it back.'; return; }
+    $('#answer').innerHTML = art+' '+S.size+' resistor is '+f2(st.L.avg)+' <span class="x">by</span> '+f2(st.W.avg)+' <span class="x">by</span> '+f2(st.H.avg)+' mm.';
+    var best = {d:0,k:'L'};
+    ['L','W','H'].forEach(function(k){ var d = Math.max(st[k].max-st[k].avg, st[k].avg-st[k].min); if(d>best.d+1e-9) best={d:d,k:k}; });
+    $('#answer-sub').textContent = 'Leave '+f2(best.d)+' mm of room in '+WORD[best.k].toLowerCase()+' and a part from '+(n===1?'this maker':'any of these '+word+' makers')+' will fit.';
+  }
+
+  function dimProse(){
+    var st = S.stats(), a = act(), html = '';
+    if(!a.length){ $('#dimp').innerHTML = '<p>Pick at least one maker in the sentence at the top.</p>'; return; }
+    ['L','W','H'].forEach(function(k){
+      var s = st[k];
+      var noms = a.map(function(m){return m[k][0]}), same = noms.every(function(v){return Math.abs(v-noms[0])<1e-9});
+      var wide = a.slice().sort(function(x,y){return (y[k][1]+y[k][2])-(x[k][1]+x[k][2])})[0];
+      var odd = a.filter(function(m){return Math.abs(m[k][0]-noms[0])>1e-9 || false});
+      var t = '<strong>'+WORD[k]+'.</strong> ';
+      if(same) t += (a.length>1?'All '+['','one','two','three','four','five'][a.length]+' makers give ':'The nominal is ')+f2(noms[0])+' mm. ';
+      else {
+        var lo = a.reduce(function(p,m){return m[k][0]<p[k][0]?m:p}), hi = a.reduce(function(p,m){return m[k][0]>p[k][0]?m:p});
+        t += 'Nominals run from '+f2(lo[k][0])+' mm ('+lo.name+') to '+f2(hi[k][0])+' mm ('+hi.name+'). ';
+      }
+      t += 'The loosest tolerance is '+wide.name+"'s +"+f2(wide[k][1])+'/&minus;'+f2(wide[k][2])+', so a real part can be anything from <span class="lim">'+f2(s.min)+'</span> to <span class="lim">'+f2(s.max)+'</span> mm.';
+      html += '<p>'+t+'</p>';
+      html += '<div class="kv" style="margin:-4px 0 20px"><div>Average nominal<b class="tn">'+f2(s.avg)+'</b></div><div>Min of mins<b class="tn r">'+f2(s.min)+'</b></div><div>Max of maxes<b class="tn r">'+f2(s.max)+'</b></div></div>';
+    });
+    $('#dimp').innerHTML = html;
+  }
+
+  /* figure 2: small multiples, one row per dimension, each on its own scale */
+  function fig2(){
+    var st = S.stats(), W = 760, left = 120, right = 16, rowH = 20, gapY = 34, y0 = 0, s = '';
+    var totalH = 3*(S.mfrs.length*rowH + 30 + 28) + 2*gapY;
+    s += '<svg viewBox="0 0 '+W+' '+totalH+'" role="img" aria-label="Min, nominal and max per maker for length, width and height">';
+    ['L','W','H'].forEach(function(k){
+      var all = S.mfrs.map(function(m){return lim(m[k])});
+      var lo = Math.min.apply(null, all.map(function(x){return x.min})), hi = Math.max.apply(null, all.map(function(x){return x.max}));
+      var pad = (hi-lo)*.08; lo -= pad; hi += pad;
+      var x = function(v){return left + (v-lo)/(hi-lo)*(W-left-right)};
+      var bodyH = S.mfrs.length*rowH;
+      s += '<text x="0" y="'+(y0+16)+'" font-family="Newsreader" font-size="22" font-weight="600" fill="#1E2B3A">'+WORD[k]+'</text>';
+      y0 += 28;
+      if(st[k]){
+        s += '<rect x="'+x(st[k].min)+'" y="'+y0+'" width="'+(x(st[k].max)-x(st[k].min))+'" height="'+bodyH+'" fill="rgba(184,50,42,.09)"/>';
+        s += '<line x1="'+x(st[k].avg)+'" x2="'+x(st[k].avg)+'" y1="'+y0+'" y2="'+(y0+bodyH)+'" stroke="#1E2B3A" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>';
+      }
+      S.mfrs.forEach(function(m,i){
+        var r = lim(m[k]), y = y0 + i*rowH + rowH/2, on = S.active[m.id];
+        s += '<g opacity="'+(on?1:.22)+'">';
+        s += '<text x="'+(left-12)+'" y="'+(y+4.5)+'" text-anchor="end" font-family="Schibsted Grotesk" font-size="12.5" fill="#66705F">'+m.name+'</text>';
+        s += '<line x1="'+x(r.min)+'" x2="'+x(r.max)+'" y1="'+y+'" y2="'+y+'" style="stroke:'+col(m)+'" stroke-width="2"/>';
+        s += '<line x1="'+x(r.min)+'" x2="'+x(r.min)+'" y1="'+(y-4)+'" y2="'+(y+4)+'" style="stroke:'+col(m)+'" stroke-width="2"/>';
+        s += '<line x1="'+x(r.max)+'" x2="'+x(r.max)+'" y1="'+(y-4)+'" y2="'+(y+4)+'" style="stroke:'+col(m)+'" stroke-width="2"/>';
+        s += mark(m.shape, x(r.nom), y, 4.6, col(m)) + '</g>';
+      });
+      var ay = y0 + bodyH + 6, step = (hi-lo) > .35 ? .1 : .05;
+      s += '<line x1="'+left+'" x2="'+(W-right)+'" y1="'+ay+'" y2="'+ay+'" stroke="#1E2B3A"/>';
+      for(var t=Math.ceil(lo/step)*step; t<=hi+1e-9; t+=step){
+        s += '<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+ay+'" y2="'+(ay+4)+'" stroke="#1E2B3A"/>';
+        s += '<text x="'+x(t)+'" y="'+(ay+18)+'" text-anchor="middle" font-family="Newsreader" font-style="italic" font-size="13" fill="#24302A">'+t.toFixed(2)+'</text>';
+      }
+      y0 += bodyH + 30 + gapY;
+    });
+    s += '</svg>';
+    $('#fig2').innerHTML = s;
+  }
+
+  function pm(d){return '<span class="tn">'+f2(d[0])+'</span><span class="pm"><span>+'+f2(d[1])+'</span><span>&minus;'+f2(d[2])+'</span></span>'}
+  function table(){
+    $('#t1 tbody').innerHTML = S.mfrs.map(function(m){
+      return '<tr class="'+(S.active[m.id]?'':'off')+'"><td><span class="who"><svg width="13" height="13" aria-hidden="true">'+mark(m.shape,6.5,6.5,4.3,col(m))+'</svg>'+m.name+'</span></td>'+
+        '<td>'+m.series+'</td><td class="n">'+pm(m.L)+'</td><td class="n">'+pm(m.W)+'</td><td class="n">'+pm(m.H)+'</td>'+
+        '<td><a href="#" onclick="return false">'+m.doc+'</a> <span class="rev">'+m.rev+', p. '+m.page+'</span></td>'+
+        '<td>'+(m.ok?'<span class="chk">&#10003; against p. '+m.page+'</span>':'<span class="chk no">not yet</span>')+'</td></tr>';
+    }).join('');
+  }
+
+  function renderAll(){
+    headline(); dimProse(); fig2(); table();
+    $$('.mk').forEach(function(b){ b.setAttribute('aria-pressed', String(!!S.active[b.getAttribute('data-mfr')])) });
+    document.dispatchEvent(new CustomEvent('smd:change'));
+  }
+  function setSize(sz){
+    S.size = sz;
+    $$('[data-size]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-size')===sz)) });
+    var e = EIA.filter(function(x){return x[0]===sz})[0];
+    $('#metric').textContent = 'Metric '+e[1]+'. '+(sz==='0805' ? 'Values shown are placeholders for layout review.' : 'This sketch only has sample numbers for 0805, so they repeat here.');
+    headline();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-size]'); if(b){ setSize(b.getAttribute('data-size')); return; }
+    var c = e.target.closest('[data-cat]');
+    if(c){
+      S.cat = c.getAttribute('data-cat');
+      $$('[data-cat]').forEach(function(x){ x.setAttribute('aria-pressed', String(x===c)) });
+      $('#vwrap').hidden = S.cat!=='mlcc';
+      headline(); return;
+    }
+    var m = e.target.closest('[data-mfr]');
+    if(m){ var id = m.getAttribute('data-mfr'); S.active[id] = !S.active[id]; renderAll(); }
+  });
+  $('#volt').addEventListener('change', headline);
+  renderAll();
+})();
+</script>
+
+<script type="module">
+/* ---------- figure 1: the part resting on the computation pad, soft shadow ---------- */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+function init(){
+  const S = window.SMD;
+  const host = document.getElementById('vp');
+  const labelHost = document.getElementById('labels');
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.insertBefore(renderer.domElement, labelHost);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 100);
+  camera.position.set(3.0, 2.7, 4.3);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.15, 0);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 2.5; controls.maxDistance = 11;
+  controls.maxPolarAngle = Math.PI * 0.47;
+  controls.enableZoom = true;
+  controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotateSpeed = 0.45;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe6cf, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.7);
+  sun.position.set(-2.2, 5, 2.4); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:0.5, far:12 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.0004;
+  scene.add(sun);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ color:0x1e2b3a, opacity:0.17 }));
+  ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+  const st = S.stats();
+  const L = st.L.avg, W = st.W.avg, H = st.H.avg;
+  const part = new THREE.Group(); part.position.y = 0.02; scene.add(part);
+  const layers = { body:new THREE.Group(), tol:new THREE.Group(), land:new THREE.Group(), mfr:new THREE.Group() };
+  part.add(layers.body, layers.tol, layers.mfr); scene.add(layers.land);
+
+  const mSub  = new THREE.MeshStandardMaterial({ color:0xf3f1e8, roughness:0.85 });
+  const mTerm = new THREE.MeshStandardMaterial({ color:0xc7cdcc, roughness:0.38, metalness:0.15 });
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+  const g2 = cv.getContext('2d'); g2.fillStyle = '#26343c'; g2.fillRect(0, 0, 512, 256);
+  g2.fillStyle = '#dfe3d8'; g2.font = '500 118px Georgia, serif'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('1001', 256, 136);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const mCoat = new THREE.MeshStandardMaterial({ color:0x26343c, roughness:0.6 });
+  const mCoatTop = new THREE.MeshStandardMaterial({ map:tex, roughness:0.6 });
+
+  function box(w, h, d, x, y, z, mat, parent, shadow){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = shadow !== false; m.receiveShadow = true; parent.add(m); return m;
+  }
+  const e = 0.024, t = 0.03, a = 0.36;
+  box(L-2*t, H-2*e, W, 0, H/2, 0, mSub, layers.body);
+  box(L-2*a-0.06, 0.014, W*0.84, 0, H-e+0.007, 0, [mCoat, mCoat, mCoatTop, mCoat, mCoat, mCoat], layers.body);
+  for (const s of [-1, 1]){
+    box(a-t, e, W+0.004, s*(L/2 - t - (a-t)/2), H - e/2, 0, mTerm, layers.body);
+    box(a-t, e, W+0.004, s*(L/2 - t - (a-t)/2), e/2,     0, mTerm, layers.body);
+    box(t, H, W+0.004,   s*(L/2 - t/2),         H/2,     0, mTerm, layers.body);
+  }
+
+  const RED = 0xb8322a, INK = 0x1e2b3a;
+  function envelope(){
+    layers.tol.clear();
+    const s = S.stats(); if (!s.L) return;
+    const g1 = new THREE.BoxGeometry(s.L.max, s.H.max, s.W.max), g0 = new THREE.BoxGeometry(s.L.min, s.H.min, s.W.min);
+    const outer = new THREE.Mesh(g1, new THREE.MeshBasicMaterial({ color:RED, transparent:true, opacity:0.07, depthWrite:false }));
+    outer.position.y = s.H.max/2; layers.tol.add(outer);
+    const oe = new THREE.LineSegments(new THREE.EdgesGeometry(g1), new THREE.LineBasicMaterial({ color:RED }));
+    oe.position.copy(outer.position); layers.tol.add(oe);
+    const ie = new THREE.LineSegments(new THREE.EdgesGeometry(g0), new THREE.LineDashedMaterial({ color:RED, dashSize:0.05, gapSize:0.035 }));
+    ie.computeLineDistances(); ie.position.y = s.H.min/2; layers.tol.add(ie);
+  }
+  function land(){
+    layers.land.clear();
+    const copper = new THREE.MeshStandardMaterial({ color:0xc98f55, roughness:0.45, metalness:0.25 });
+    const first = S.mfrs.find(m => S.active[m.id]);
+    if (first){ const l = first.land; for (const s of [-1, 1]) box(l.padX, 0.02, l.padY, s*(l.gap/2 + l.padX/2), 0.01, 0, copper, layers.land, false); }
+    const ipc = S.ipc;
+    for (const s of [-1, 1]){
+      const ls = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(ipc.padX, 0.001, ipc.padY)),
+                                        new THREE.LineDashedMaterial({ color:INK, dashSize:0.07, gapSize:0.05 }));
+      ls.computeLineDistances(); ls.position.set(s*(ipc.gap/2 + ipc.padX/2), 0.024, 0); layers.land.add(ls);
+    }
+  }
+  const outlines = {}, css = getComputedStyle(document.documentElement);
+  for (const m of S.mfrs){
+    const g = new THREE.BoxGeometry(m.L[0], m.H[0], m.W[0]);
+    const ls = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color:new THREE.Color(css.getPropertyValue('--'+m.id).trim() || '#000') }));
+    ls.position.y = m.H[0]/2; layers.mfr.add(ls); outlines[m.id] = ls;
+  }
+
+  /* dimension lines with architectural tick marks */
+  const labels = [], inkMat = new THREE.LineBasicMaterial({ color:INK });
+  function dim(name, p1, p2, off){
+    const n = off.clone().normalize(), A = p1.clone().add(off), B = p2.clone().add(off), pts = [];
+    pts.push(p1.clone().addScaledVector(n, 0.05), A.clone().addScaledVector(n, 0.09));
+    pts.push(p2.clone().addScaledVector(n, 0.05), B.clone().addScaledVector(n, 0.09));
+    const dir = B.clone().sub(A).normalize();
+    pts.push(A.clone().addScaledVector(dir, -0.08), B.clone().addScaledVector(dir, 0.08));
+    const tick = dir.clone().add(n).normalize().multiplyScalar(0.06);
+    for (const P of [A, B]) pts.push(P.clone().sub(tick), P.clone().add(tick));
+    part.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), inkMat));
+    const el = document.createElement('div'); el.className = 'dl'; labelHost.appendChild(el);
+    labels.push({ name, el, pos: A.clone().lerp(B, 0.5).addScaledVector(n, 0.17) });
+  }
+  dim('L', new THREE.Vector3(-L/2, 0, W/2), new THREE.Vector3(L/2, 0, W/2), new THREE.Vector3(0, 0, 0.62));
+  dim('W', new THREE.Vector3(L/2, 0, -W/2), new THREE.Vector3(L/2, 0, W/2), new THREE.Vector3(0.72, 0, 0));
+  dim('H', new THREE.Vector3(-L/2, 0, W/2), new THREE.Vector3(-L/2, H, W/2), new THREE.Vector3(-0.42, 0, 0.42));
+
+  function sync(){
+    const s = S.stats();
+    for (const id in outlines) outlines[id].visible = !!S.active[id];
+    for (const l of labels) l.el.textContent = l.name + ' = ' + (s[l.name] ? s[l.name].avg.toFixed(2) : '?') + ' mm';
+    envelope(); land();
+  }
+  document.addEventListener('smd:change', sync); sync();
+  document.querySelectorAll('[data-layer]').forEach(inp => {
+    const apply = () => { layers[inp.dataset.layer].visible = inp.checked; };
+    inp.addEventListener('change', apply); apply();
+  });
+
+  let w = 1, h = 1;
+  function resize(){
+    w = host.clientWidth || 1; h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = 24 * Math.min(2.2, Math.max(1, (h * 1.6) / w)); camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const v = new THREE.Vector3();
+  (function frame(){
+    controls.update(); renderer.render(scene, camera);
+    for (const l of labels){
+      part.localToWorld(v.copy(l.pos)); v.project(camera);
+      l.el.style.transform = 'translate(' + ((v.x+1)/2*w).toFixed(1) + 'px,' + ((1-v.y)/2*h).toFixed(1) + 'px) translate(-50%,-50%)';
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+try { init(); } catch (err) { document.getElementById('vp').classList.add('no-gl'); console.error(err); }
+</script>
+</body>
+</html>

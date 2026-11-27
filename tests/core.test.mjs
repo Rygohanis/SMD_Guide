@@ -1,0 +1,50 @@
+// node tests/core.test.mjs  → prints stats tables for hand-checking and asserts basics.
+import assert from 'node:assert/strict';
+import { loadData, select, stats, ipc7351, PHASE1_SIZES, buildIndex, parseQuery, searchSheets } from '../js/core.js';
+
+const data = await loadData();
+let fails = 0;
+const check = (name, fn) => { try { fn(); } catch (e) { fails++; console.error('FAIL', name, e.message); } };
+
+for (const cat of ['res-thickfilm', 'mlcc']) {
+  for (const size of PHASE1_SIZES) {
+    for (const v of cat === 'mlcc' ? [null, 16, 50] : [null]) {
+      const recs = select(data, cat, size, { voltage: v });
+      const s = stats(recs);
+      console.log(`\n${cat} ${size}${v ? ' @' + v + 'V' : ''}  (${recs.length} mfrs)`);
+      for (const r of recs) {
+        const ipc = ipc7351(r);
+        console.log(`  ${r.mfr.padEnd(12)} L ${fmt(r.L)}  W ${fmt(r.W)}  H ${fmt(r.H)}  ipcB ${ipc ? `${ipc.padX}x${ipc.padY} g${ipc.gap}` : '-'}`);
+      }
+      for (const d of ['L', 'W', 'H']) if (s[d]) console.log(`  ${d}: avg ${s[d].avgNom}  min ${s[d].minOfMins}  max ${s[d].maxOfMaxes}`);
+      check(`${cat} ${size} has data`, () => assert.ok(recs.length > 0));
+      for (const d of ['L', 'W', 'H']) if (s[d]) check(`${cat} ${size} ${d} min<=avg<=max`, () => {
+        if (s[d].minOfMins != null) assert.ok(s[d].minOfMins <= s[d].avgNom);
+        assert.ok(s[d].avgNom <= s[d].maxOfMaxes);
+      });
+    }
+  }
+}
+// Hand-checked anchor: KOA 0603 L 1.6±0.2 → min 1.4 / max 1.8
+check('KOA 0603 L range', () => {
+  const k = select(data, 'res-thickfilm', '0603').find((r) => r.mfr === 'KOA');
+  assert.equal(k.L.min, 1.4); assert.equal(k.L.max, 1.8);
+});
+// ---- search
+const sheets = buildIndex(data);
+const q = (t) => parseQuery(t, data);
+const hits = (t) => searchSheets(sheets, q(t)).map((s) => s.id);
+console.log('\nindex:', sheets.length, 'sheets');
+for (const t of ['0805', 'yageo mlcc', '2012', 'thick film 1206', 'avx 50v', 'kyocera 0603', 'koa mlcc', 'sot23', 'shunt', 'isabellenhütte', 'vishay 1210 res', '']) console.log(`  "${t}" →`, JSON.stringify(q(t).chips.map((c) => c.type + ':' + c.value)), hits(t).join(' '));
+check('0805 → 2 sheets', () => assert.deepEqual(hits('0805').sort(), ['mlcc/0805', 'res-thickfilm/0805']));
+check('metric 2012 → 0805', () => assert.deepEqual(q('2012').sizes, ['0805']));
+check('yageo mlcc', () => assert.equal(hits('yageo mlcc').length, 4));
+check('thick film 1206', () => assert.deepEqual(hits('thick film 1206'), ['res-thickfilm/1206']));
+check('koa mlcc → none', () => assert.equal(hits('koa mlcc').length, 0));
+check('sot23 → planned', () => assert.deepEqual(hits('sot23'), ['sot-23']));
+check('isabellenhütte → mfr', () => assert.deepEqual(q('isabellenhütte').mfrs, ['Isabellenhuette']));
+check('avx 50v → mlcc only', () => assert.ok(hits('avx 50v').every((h) => h.startsWith('mlcc/'))));
+check('empty → 8 live sheets', () => assert.equal(hits('').length, 8));
+console.log(fails ? `\n${fails} FAILED` : '\nall checks passed');
+process.exit(fails ? 1 : 0);
+function fmt(r) { return r ? `${r.min ?? '≤'}–${r.nom}–${r.max}` : '—'; }

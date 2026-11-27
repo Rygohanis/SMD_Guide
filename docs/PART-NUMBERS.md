@@ -1,0 +1,153 @@
+
+## Thick-film chip resistors
+
+Source files: `data/partnumbers/{koa-rk73b,vishay-crcw,yageo-rc,asj-cr}.json`. Self-check: `node tests/pn-selfcheck-res.mjs`.
+
+### KOA Speer RK73B (0402-2512)
+
+Source: https://www.koaspeer.com/pdfs/RK73B.pdf (ordering information, catalog p.21; ratings p.22). RK73H is not on this page. The datasheet prints segments space-separated; the orderable string is the concatenation.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Type | `RK73B` |
+| 2 | Size | `1E` 0402, `1J` 0603, `2A` 0805, `2B` 1206, `2E` 1210, `2H`/`W2H` 2010, `3A`/`W3A`/`W3A2` 2512 |
+| 3 | Characteristics | omitted = standard, `A` = heat shock resistance (only `T` termination) |
+| 4 | Termination | `T` Sn (standard), `G` Au (1E/1J/2A only), `L` Sn/Pb (not W2H, W3A, W3A2) |
+| 5 | Packaging | `TX` `TBL` `TCM` `TPL` `TP` `TD` `TE` (pitch/material, see datasheet) |
+| 6 | Nominal resistance | 2 significant digits + multiplier, `R` = decimal point (<10 ohm) |
+| 7 | Tolerance | `G` +/-2 %, `J` +/-5 % (E-24 only) |
+
+Examples:
+- `RK73B 2B T TD 102 J` = RK73B, 1206, Sn termination, 4 mm punch paper, 10 x 10^2 = 1 kohm, +/-5 % (`RK73B2BTTD102J`).
+- Resistance 4.7 ohm is `4R7`; 10 kohm is `103`.
+- Range example: 1206 (2B) +/-5 % covers 1 ohm to 5.6 Mohm at +/-200 ppm/K and 6.2 Mohm to 22 Mohm at +/-400 ppm/K.
+
+### Vishay CRCW e3 (0402-2512)
+
+Source: https://www.vishay.com/docs/20035/dcrcwe3.pdf (doc 20035, 14-Apr-2026, page 3).
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Type | `CRCW` |
+| 2 | Size | `0402` `0603` `0805` `1206` `1210` `1218` `2010` `2512` |
+| 3 | Resistance (4 chars) | `R` decimal, `K` thousand, `M` million; `0000` = jumper |
+| 4 | Tolerance | `F` +/-1 %, `J` +/-5 %, `Z` jumper |
+| 5 | TCR | `K` +/-100 ppm/K, `N` +/-200 ppm/K, `0` jumper |
+| 6 | Packaging | `EA` `EC` `ED` `EE` `EF` `EG` `EH` `EI` `EK` (E.. = Pb-free; e3 pure tin implied) |
+
+Examples:
+- `CRCW0603562RFKEA` = 0603, 562 ohm, +/-1 %, +/-100 ppm/K, 5000 pcs 7 in 4 mm pitch paper.
+- `CRCW06030000Z0EA` = 0603 zero-ohm jumper (max 2.0 A, <= 20 mohm).
+- +/-5 % is available only at +/-200 ppm/K (E24); +/-1 % at +/-100 ppm/K covers E24 and E96.
+
+### Yageo RC_L (0402-2512)
+
+Source: https://www.rcscomponents.kiev.ua/datasheets/Yageo_03_18_2021_PYu_RC_Group_51.pdf (V.11, "Ordering information - global part number").
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Series | `RC` |
+| 2 | Size | `0402` `0603` `0805` `1206` `1210` `1218` `2010` `2512` |
+| 3 | Tolerance | `B` 0.1 %, `D` 0.5 %, `F` 1 %, `J` 5 % (also for jumpers) |
+| 4 | Packaging type | `R` paper reel, `K` embossed reel |
+| 5 | TCR | blank (based on spec) |
+| 6 | Separator | `-` |
+| 7 | Reel and power | `07` 7 in, `10` 10 in, `13` 13 in, `7W` 7 in 2 x power, `3W` 13 in 2 x power |
+| 8 | Resistance | 2-4 chars, `R`/`K`/`M` = decimal point: `97R6`, `9K76`, `1M` |
+| 9 | Default | `L` |
+
+Value encoding is the same for 5 % and 1 %; only the series differs (5 %: E24, 1 % and tighter: E24/E96, hence up to 3 significant digits).
+
+Examples:
+- `RC0402JR-07100KL` = 0402, +/-5 %, paper reel, 7 in, 100 kohm.
+- `RC0603FR-071K07L` = 0603, +/-1 %, paper, 7 in, 1.07 kohm.
+- `RC0603FR-0712R1L` = 0603, +/-1 %, paper, 7 in, 12.1 ohm.
+
+### ASJ CR (0402-1206)
+
+Source: https://store.comet.bg/download-file.php?id=27251 (DS-ENG-001 V.21, section 2). Series covers 0402 to 1206 only.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Type | `CR` |
+| 2 | Size | `10` 0402, `16` 0603, `21` 0805, `32` 1206 |
+| 3 | Separator | `-` |
+| 4 | Nominal resistance | 3-digit E24 (`2R2`, `101`); 4-digit E96 (`10R2`, `1002`); jumper `000` |
+| 5 | Separator | `-` |
+| 6 | Tolerance | `B` 0.1 %, `D` 0.5 %, `F` 1 %, `G` 2 %, `J` 5 %, `Z` zero ohm |
+| 7 | Packaging | `L` 5k, `K` 10k, `Y` 20k, `N` 50k (CR10 only) |
+
+Examples:
+- `CR10-000-ZK` = 0402 zero-ohm jumper, 10,000 pcs (the only printed full part number).
+- `CR16-1002-FL` (decoded form, not printed in the datasheet) would be 0603, 10 kohm, +/-1 %, 5,000 pcs.
+- `CR21-2R2-JK` (decoded form, not printed) would be 0805, 2.2 ohm, +/-5 %, 10,000 pcs.
+
+## MLCC - Vishay VJ Commercial (C0G / X7R)
+
+Source: Vishay Doc 45199, rev 08-May-2026, ordering information on page 3. Machine-readable: `data/partnumbers/vishay-vj.json`.
+The datasheet prints the template `VJ0805 Y 102 K X A A T ###` field by field, not a full string; the examples below are that template concatenated.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Prefix + case | `VJ` + `0402 0603 0805 1206 1210 1808 1812 1825 2220 2225 3640` |
+| 2 | Dielectric | `A` = C0G (NP0), `Y` = X7R |
+| 3 | Capacitance (pF, `pf-3`) | 2 significant digits + multiplier, `R` = decimal point (`1R8` = 1.8 pF, `102` = 1000 pF) |
+| 4 | Tolerance | `B` 0.10 pF, `C` 0.25 pF, `D` 0.5 pF (all < 10 pF); `F` 1 %, `G` 2 %, `J` 5 %, `K` 10 % (C0G, >= 10 pF); X7R: `J` `K` `M` (20 %) |
+| 5 | Termination | `X` Ni barrier + matte tin; `F` AgPd; `E` AgPd for conductive epoxy; `B` polymer + matte tin (0603-2225, plastic tape only) |
+| 6 | Voltage | `J` 16 V, `X` 25 V, `A` 50 V, `B` 100 V, `C` 200 V, `P` 250 V, `E` 500 V, `L` 630 V, `G` 1000 V |
+| 7 | Marking | `A` unmarked, `M` marked (0805 and 1206 with termination X or B only) |
+| 8 | Packaging | `C` 7" paper, `T` 7" plastic, `P` 13" paper, `R` 13" plastic, `O` 7" flamed paper, `I` 13" flamed paper (`O`/`I` for F/E terminations, 0402-0805) |
+| 9 | Process code | optional, up to three characters, non-standard/special requirements |
+
+Voltage per size and capacitance min/max per size, voltage and dielectric are in the JSON (from the selection charts). Thickness is not in the number; the datasheet gives only a max thickness per case (0402 0.60 mm up to 2.18 mm for 1808 and larger) and paper/plastic tape per cell.
+
+Decoded examples:
+- `VJ0805Y102KXAAT`: 0805, X7R, 1000 pF, +-10 %, Ni barrier/tin, 50 V, unmarked, 7" plastic tape.
+- `VJ0603A1R8BXAAC`: 0603, C0G, 1.8 pF, +-0.10 pF, Ni barrier/tin, 50 V, unmarked, 7" paper tape.
+- `VJ1206Y104KXJAR`: 1206, X7R, 100 nF, +-10 %, Ni barrier/tin, 16 V, unmarked, 13" plastic tape.
+
+## MLCC - Yageo CC (X7R and NP0)
+
+Sources: Yageo X7R datasheet (Nov. 6, 2026 V.29) and NP0 datasheet (Nov. 25, 2025 V.22), ordering information on page 2. Machine-readable: `data/partnumbers/yageo-cc.json`.
+Templates: `CC XXXX X X X7R X BB XXX` and `CC XXXX X X NPO X BN XXX`. No complete string is printed; examples are the template with the printed capacitance examples.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Series | `CC` |
+| 2 | Size | `0201 0402 0603 0805 1206 1210 1812 2220` (NP0 sheet: up to 1812) |
+| 3 | Tolerance | X7R: `J` 5 % (limited), `K` 10 %, `M` 20 %; NP0: `B` 0.1 pF, `C` 0.25 pF, `D` 0.5 pF, `F` 1 %, `G` 2 %, `J` 5 %, `K` 10 % |
+| 4 | Packing | `R` paper 7", `K` blister 7", `P` paper 13", `F` blister 13", `C` bulk (NP0) |
+| 5 | TC material | `X7R` or `NPO` (letter O) |
+| 6 | Voltage | `5` 6.3 V, `6` 10 V, `7` 16 V, `8` 25 V, `9` 50 V, `0` 100 V, `A` 200 V, `Y` 250 V (NP0: 16 V and up) |
+| 7 | Process + termination | `BB` (X7R), `BN` (NP0); fixed, no per-letter legend in the datasheet |
+| 8 | Capacitance (pF, `pf-3`) | 2 significant digits + zeros, `R` = decimal point (`103` = 10 nF, `121` = 120 pF) |
+
+Thickness is not in the number, but the capacitance tables give a thickness class per cell (X7R: dimension code such as `DA` = 0603 0.8 +-0.1 mm; NP0: thickness in mm). Per size/voltage classes are in the JSON.
+
+Decoded examples:
+- `CC0603KRX7R9BB103`: 0603, +-10 %, 7" paper reel, X7R, 50 V, 10 nF.
+- `CC0603KRNPO9BN121`: 0603, +-10 %, 7" paper reel, NP0, 50 V, 120 pF.
+- `CC0402JRX7R7BB104`: 0402, +-5 % (limited availability), 7" paper reel, X7R, 16 V, 100 nF.
+
+## MLCC - KYOCERA AVX standard X7R / C0G (`08055C104KAT2A` style)
+
+Sources: AVX catalog v16.7 (How to Order, p.2; printed example `08055A101JAT2A`) and X7R datasheet TDS-SMDMLCC-0028 Rev 6. Machine-readable: `data/partnumbers/kyocera-avx-x7r.json`. This is not the newer KGM series (`KGM03AR71E101MN`), which uses a different scheme.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Size | `0101` (01005) `0201 0402 0603 0805 1206 1210 1812 1825 2220 2225` |
+| 2 | Voltage | `4` 4 V, `6` 6.3 V, `Z` 10 V, `Y` 16 V, `3` 25 V, `D` 35 V, `5` 50 V, `1` 100 V, `2` 200 V, `7` 500 V; special (contact factory): `V` 250 V, `F` 63 V, `E` 150 V, `9` 300 V, `X` 350 V, `8` 400 V |
+| 3 | Dielectric | `A` = C0G (NP0), `C` = X7R |
+| 4 | Capacitance (pF, `pf-3`) | 2 significant digits + zeros; `R` replaces the decimal point below 10 pF (`9R1`) |
+| 5 | Tolerance | `B` 0.1 pF, `C` 0.25 pF, `D` 0.5 pF (< 10 pF); `F` 1 %, `G` 2 % (>= 10 pF); `J` 5 %, `K` 10 %, `M` 20 %; `Z` +80/-20 %, `P` +100/-0 % |
+| 6 | Failure rate | `A` n/a (commercial), `4` automotive |
+| 7 | Termination | `T` Ni + Sn, `Z` FLEXITERM, `X` FLEXITERM 5 % lead, `7` gold, `U` conductive epoxy, `1` Pd/Ag |
+| 8 | Packaging | `2` 7" reel, `4` 13" reel |
+| 9 | Special | `A` standard; `K`/`H`/`J`/`1` reel-quantity codes (30K/18K/15K/12K) tied to thickness limits |
+
+Thickness is not a separate segment; the charts give a thickness letter per cell (`A` 0.33 mm ... `Z` 2.79 mm, `7` 3.30 mm max), stored per size/voltage in the JSON. C0G ranges were read for sizes 0101-1206 only, from the 2016 catalog.
+
+Decoded examples:
+- `08055A101JAT2A` (printed in the catalog): 0805, 50 V, C0G, 100 pF, +-5 %, commercial, Ni/Sn, 7" reel, standard.
+- `08055C104KAT2A`: 0805, 50 V, X7R, 100 nF, +-10 %, commercial, Ni/Sn, 7" reel, standard (not printed in the datasheets; follows the same fields).
+- `06033C474MAT2A`: 0603, 25 V, X7R, 470 nF, +-20 %, commercial, Ni/Sn, 7" reel, standard.

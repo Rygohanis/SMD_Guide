@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "mfr": "Yageo",
+  "series": "RC_L",
+  "datasetId": "res-thickfilm",
+  "example": "RC0402JR-07100KL",
+  "examples": [
+    "RC0603FR-07105KL",
+    "RC0603FR-0710K2L",
+    "RC0603FR-07113RL",
+    "RC0603FR-0711KL",
+    "RC0603FR-0712R1L",
+    "RC0603FR-0712RL",
+    "RC0603FR-071K07L",
+    "RC0603FR-071M21L",
+    "RC0603FR-071ML",
+    "RC0603FR-071RL",
+    "RC0603FR-0710ML"
+  ],
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "RC"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Size",
+      "length": 4,
+      "options": [
+        {
+          "code": "0402",
+          "value": "0402",
+          "label": "0402"
+        },
+        {
+          "code": "0603",
+          "value": "0603",
+          "label": "0603"
+        },
+        {
+          "code": "0805",
+          "value": "0805",
+          "label": "0805"
+        },
+        {
+          "code": "1206",
+          "value": "1206",
+          "label": "1206"
+        },
+        {
+          "code": "1210",
+          "value": "1210",
+          "label": "1210"
+        },
+        {
+          "code": "1218",
+          "value": "1218",
+          "label": "1218"
+        },
+        {
+          "code": "2010",
+          "value": "2010",
+          "label": "2010"
+        },
+        {
+          "code": "2512",
+          "value": "2512",
+          "label": "2512"
+        }
+      ]
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Tolerance",
+      "options": [
+        {
+          "code": "B",
+          "value": "0.1%",
+          "label": "B = +/-0.1 %"
+        },
+        {
+          "code": "D",
+          "value": "0.5%",
+          "label": "D = +/-0.5 %"
+        },
+        {
+          "code": "F",
+          "value": "1%",
+          "label": "F = +/-1 %"
+        },
+        {
+          "code": "J",
+          "value": "5%",
+          "label": "J = +/-5 % (also the code for jumper ordering)"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging type",
+      "options": [
+        {
+          "code": "R",
+          "value": "paper",
+          "label": "R = paper taping reel"
+        },
+        {
+          "code": "K",
+          "value": "embossed",
+          "label": "K = embossed taping reel"
+        }
+      ]
+    },
+    {
+      "id": "tcr",
+      "type": "literal",
+      "code": "",
+      "label": "Temperature coefficient: blank = based on spec (no character in the code)"
+    },
+    {
+      "id": "sep",
+      "type": "literal",
+      "code": "-"
+    },
+    {
+      "id": "reel",
+      "type": "enum",
+      "label": "Taping reel and power",
+      "options": [
+        {
+          "code": "07",
+          "value": "7in",
+          "label": "07 = 7 inch reel"
+        },
+        {
+          "code": "10",
+          "value": "10in",
+          "label": "10 = 10 inch reel"
+        },
+        {
+          "code": "13",
+          "value": "13in",
+          "label": "13 = 13 inch reel"
+        },
+        {
+          "code": "7W",
+          "value": "7in-2xpower",
+          "label": "7W = 7 inch reel, 2 x standard power"
+        },
+        {
+          "code": "3W",
+          "value": "13in-2xpower",
+          "label": "3W = 13 inch reel, 2 x standard power"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Resistance",
+      "unit": "ohm",
+      "encoding": "r-notation",
+      "length": null,
+      "notes": "2 to 4 characters; the letter R/K/M is the decimal point and unit multiplier: 97R6 = 97.6 ohm, 9K76 = 9760 ohm, 1M = 1 000 000 ohm. Same encoding for 5 % (E24) and for 1 % / 0.5 % / 0.1 % (E24/E96, up to 3 significant digits, e.g. 10K2, 105K, 1K07); only the permitted E-series and digit count differ. Trailing zeros are dropped (100K, 1K, 12R, 1M)."
+    },
+    {
+      "id": "default",
+      "type": "literal",
+      "code": "L",
+      "label": "System default code, ordering only"
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "tol": "J"
+      },
+      "then": {
+        "value.series": [
+          "E24"
+        ]
+      }
+    },
+    {
+      "if": {
+        "tol": [
+          "F",
+          "D",
+          "B"
+        ]
+      },
+      "then": {
+        "value.series": [
+          "E24",
+          "E96"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "0402",
+          "0603",
+          "0805",
+          "1206",
+          "1210"
+        ]
+      },
+      "then": {
+        "pack": [
+          "R"
+        ],
+        "reel": [
+          "07",
+          "10",
+          "13",
+          "7W",
+          "3W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": [
+          "1218",
+          "2010",
+          "2512"
+        ]
+      },
+      "then": {
+        "pack": [
+          "K"
+        ],
+        "reel": [
+          "07",
+          "7W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "0402",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 22000000
+      }
+    },
+    {
+      "if": {
+        "size": "0402",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "0402",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0402",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0603",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 22000000
+      }
+    },
+    {
+      "if": {
+        "size": "0603",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "0603",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0603",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0805",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 100000000
+      }
+    },
+    {
+      "if": {
+        "size": "0805",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "0805",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0805",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1206",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 100000000
+      }
+    },
+    {
+      "if": {
+        "size": "1206",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "1206",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1206",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1210",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 22000000
+      }
+    },
+    {
+      "if": {
+        "size": "1210",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "1210",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1210",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1218",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1218",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1218",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "1218",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "2010",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 22000000
+      }
+    },
+    {
+      "if": {
+        "size": "2010",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "2010",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "2010",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "2512",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 22000000
+      }
+    },
+    {
+      "if": {
+        "size": "2512",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "2512",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "2512",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "reel": [
+          "7W",
+          "3W"
+        ]
+      },
+      "then": {
+        "tol": [
+          "J",
+          "F"
+        ],
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "text": "Ranges are the standard-power rows of Table 2 (V.11). 2 x power rows (reel 7W/3W) exist for 0402 (1/8 W), 0603 (1/5 W), 0805 (1/4 W), 1206 (1/2 W) and 2512 (2 W), listed for 5 % and 1 % only, 1 ohm to 1 Mohm, +/-200 ppm/C. Which of 7W/3W is valid per size beyond that is not stated."
+    },
+    {
+      "text": "Standard power: 0402 1/16 W, 0603 1/10 W, 0805 1/8 W, 1206 1/4 W, 1210 1/2 W, 1218 1 W, 2010 3/4 W, 2512 1 W. Power is not in the part number except through 7W/3W."
+    },
+    {
+      "text": "Table 2 merges 0.1 % and 0.5 % into one row \"0.1 %, 0.5 % 10 ohm to 1 Mohm\" for 1210, 1218, 2010 and 2512, so the 0.5 % lower bound of 10 ohm for those sizes is as printed but looks inconsistent with the 1 ohm bound of the smaller sizes."
+    },
+    {
+      "text": "TCR (not selectable in the part number): 1 to 10 ohm +/-200 ppm/C; >10 ohm to 10 Mohm +/-100 ppm/C; >10 to 22 Mohm +/-200 ppm/C; 24 to 100 Mohm +/-300 ppm/C (0805/1206 only). 1218 has no >10 Mohm bands."
+    },
+    {
+      "text": "Jumper: order with tolerance code J (\"for jumper ordering, use code of J\"). The datasheet prints no jumper value string, so none is encoded. Jumper < 50 mohm."
+    },
+    {
+      "text": "Packaging: paper reel (R) for 0402-1210 in 7/10/13 inch; embossed reel (K) 7 inch only for 1218, 2010, 2512 (Table 3). Quantities: 0402 10k/20k/50k; 0603-1210 5k/10k/20k; 1218/2010/2512 4k."
+    },
+    {
+      "text": "Out of scope but on the datasheet: sizes 0075/0100/0201, packaging S (ESD safe reel) and reel 7N (0075/0100 only), tolerance rows 10 %/20 % (0805/1206, 24 Mohm to 100 Mohm; no tolerance code printed)."
+    }
+  ],
+  "notInPartNumber": [
+    "power (except 7W/3W)",
+    "TCR"
+  ],
+  "source": {
+    "url": "https://www.rcscomponents.kiev.ua/datasheets/Yageo_03_18_2021_PYu_RC_Group_51.pdf",
+    "doc": "Yageo RC_L series 0075 to 2512, general purpose chip resistors",
+    "rev": "Product specification May 15, 2020 V.11 (page footers Jul. 7, 2020)",
+    "page": 2,
+    "retrieved": "2026-11-27"
+  },
+  "verified": true,
+  "notes": "Source is a distributor-hosted copy of the Yageo datasheet. Only one ordering example is printed in the ordering section (RC0402JR-07100KL); the RC0603FR-07xxxxL strings are copied from the part-number list on the last page. The TCR position (4) is blank for standard parts, so the code reads size, tolerance, packaging, \"-\", reel, value, L."
+}

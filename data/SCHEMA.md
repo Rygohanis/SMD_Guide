@@ -1,0 +1,60 @@
+# SMD_Guide data schema (v1)
+
+All dimensions in **mm**. Every record cites its source so a future AI refresh job can re-check it.
+
+## Tolerance object `Dim`
+```json
+{ "nom": 1.60, "plus": 0.10, "minus": 0.10 }
+```
+- `min = nom - minus`, `max = nom + plus`.
+- If the datasheet gives min/max only, set `nom` to the midpoint and put the asymmetry into plus/minus.
+- If the datasheet gives a single-sided value (e.g. "max 0.55"), set `nom` to that value, `plus: 0`, `minus: null`, and explain it in `notes`.
+
+## Source object `Source`
+```json
+{ "url": "https://...pdf", "doc": "RK73B datasheet", "rev": "2024-03 / Rev.F", "page": 2, "retrieved": "2026-11-27" }
+```
+
+## Land pattern `Land` (manufacturer-recommended pads)
+Normalize every manufacturer's drawing to this form (X = along component length L):
+```json
+{ "padX": 1.0, "padY": 0.9, "gap": 0.6, "notes": "reflow" }
+```
+- `padX` = pad length in L direction, `padY` = pad width (perpendicular), `gap` = inner edge-to-edge distance between pads.
+- Derived: outer extent `Z = gap + 2*padX`, center-to-center `C = gap + padX`.
+- If the mfr only gives reflow AND wave, store reflow in `land`, wave in `landWave`.
+
+## Resistor record (`data/resistors.thickfilm.json` → `parts[]`)
+```json
+{
+  "mfr": "KOA", "series": "RK73B", "size": "0603", "mfrSizeCode": "1J",
+  "L": Dim, "W": Dim, "H": Dim,
+  "a": Dim,           // top-side termination length (electrode on top face), optional
+  "b": Dim,           // bottom-side termination length, optional
+  "land": Land,       // optional, null if not given in the datasheet
+  "source": Source, "landSource": Source,
+  "verified": true,   // true only if the value was read from the cited PDF/page
+  "notes": ""
+}
+```
+
+## MLCC record (`data/mlcc.json` → `parts[]`)
+```json
+{
+  "mfr": "Yageo", "series": "CC (X7R/NP0 general purpose)", "size": "0805", "mfrSizeCode": "0805",
+  "L": Dim, "W": Dim,
+  "BW": Dim,          // termination band width
+  "thickness": [
+    { "code": "C", "T": Dim, "voltages": [6.3, 10, 16, 25, 50], "dielectric": "X7R", "notes": "" }
+  ],
+  "land": Land, "landSource": Source,
+  "source": Source, "verified": true, "notes": ""
+}
+```
+- `thickness[].voltages` = the rated voltages (V) where that thickness code shows up in the mfr's X7R capacitance table for this size. This drives the "size + voltage → H" input in the UI. If you can't find the mapping, leave `voltages: []` and set a note.
+- If L/W tolerances change with the thickness code (common for thick 0805/1206), put the override inside the thickness entry as `"L": Dim, "W": Dim`.
+
+## File wrapper
+```json
+{ "schema": 1, "category": "resistor-thickfilm" | "mlcc", "generated": "2026-11-27", "parts": [ ... ] }
+```

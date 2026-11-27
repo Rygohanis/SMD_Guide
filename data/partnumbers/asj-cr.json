@@ -1,0 +1,640 @@
+{
+  "schema": 1,
+  "mfr": "ASJ",
+  "series": "CR",
+  "datasetId": "res-thickfilm",
+  "example": "CR10-000-ZK",
+  "examples": [],
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "CR"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Size (inch / mm)",
+      "length": 2,
+      "options": [
+        {
+          "code": "10",
+          "value": "0402",
+          "label": "10 = 0402 / 1005"
+        },
+        {
+          "code": "16",
+          "value": "0603",
+          "label": "16 = 0603 / 1608"
+        },
+        {
+          "code": "21",
+          "value": "0805",
+          "label": "21 = 0805 / 2012"
+        },
+        {
+          "code": "32",
+          "value": "1206",
+          "label": "32 = 1206 / 3216"
+        }
+      ]
+    },
+    {
+      "id": "sep1",
+      "type": "literal",
+      "code": "-"
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Nominal resistance",
+      "unit": "ohm",
+      "encoding": "custom",
+      "length": null,
+      "notes": "3-digit (E24): 2 significant digits + multiplier, R = decimal point (2R2 = 2.2 ohm, 101 = 100 ohm). 4-digit (E96): 3 significant digits + multiplier, R = decimal point (10R2 = 10.2 ohm, 1002 = 10 kohm). Jumper: 000."
+    },
+    {
+      "id": "sep2",
+      "type": "literal",
+      "code": "-"
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Resistance tolerance",
+      "options": [
+        {
+          "code": "B",
+          "value": "0.1%",
+          "label": "B = +/-0.1 %"
+        },
+        {
+          "code": "D",
+          "value": "0.5%",
+          "label": "D = +/-0.5 %"
+        },
+        {
+          "code": "F",
+          "value": "1%",
+          "label": "F = +/-1 %"
+        },
+        {
+          "code": "G",
+          "value": "2%",
+          "label": "G = +/-2 %"
+        },
+        {
+          "code": "J",
+          "value": "5%",
+          "label": "J = +/-5 %"
+        },
+        {
+          "code": "Z",
+          "value": "jumper",
+          "label": "Z = zero ohm (3-digit value only)"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging",
+      "options": [
+        {
+          "code": "L",
+          "value": "5000",
+          "label": "L = 5,000 pcs, lead free"
+        },
+        {
+          "code": "K",
+          "value": "10000",
+          "label": "K = 10,000 pcs, lead free"
+        },
+        {
+          "code": "Y",
+          "value": "20000",
+          "label": "Y = 20,000 pcs, lead free"
+        },
+        {
+          "code": "N",
+          "value": "50000",
+          "label": "N = 50,000 pcs, lead free (CR10 / 0402 only)"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "tol": [
+          "G",
+          "J"
+        ]
+      },
+      "then": {
+        "value.encoding": "eia-3",
+        "value.series": [
+          "E24"
+        ]
+      }
+    },
+    {
+      "if": {
+        "tol": [
+          "B",
+          "D",
+          "F"
+        ]
+      },
+      "then": {
+        "value.encoding": "eia-4",
+        "value.series": [
+          "E24",
+          "E96"
+        ]
+      }
+    },
+    {
+      "if": {
+        "tol": "Z"
+      },
+      "then": {
+        "value": [
+          "000"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "10"
+      },
+      "then": {
+        "power": [
+          "1/16W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "16"
+      },
+      "then": {
+        "power": [
+          "1/10W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21"
+      },
+      "then": {
+        "power": [
+          "1/8W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32"
+      },
+      "then": {
+        "power": [
+          "1/4W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "pack": "N"
+      },
+      "then": {
+        "size": [
+          "10"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "10",
+        "tol": "B"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 100,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "10",
+        "tol": "D"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "16",
+        "tol": "B"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 100,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "16",
+        "tol": "D"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "tol": "B"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 100,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "tol": "D"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "tol": "B"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 3,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "tol": "D"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "10",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 10000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "10",
+        "tol": [
+          "G",
+          "J"
+        ]
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 22000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "16",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 10000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "16",
+        "tol": [
+          "G",
+          "J"
+        ]
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 22000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 10000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "tol": [
+          "G",
+          "J"
+        ]
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 22000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 10000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "tol": [
+          "G",
+          "J"
+        ]
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000,
+            "tcr": "+/-100",
+            "maxInclusive": false
+          },
+          {
+            "min": 1,
+            "max": 10,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          },
+          {
+            "min": 1000000,
+            "max": 22000000,
+            "tcr": "+/-200",
+            "maxInclusive": false
+          }
+        ]
+      }
+    },
+    {
+      "text": "All range bounds are as printed: lower bound inclusive, upper bound exclusive (e.g. 100 ohm <= R < 1 Mohm); the exclusive upper bound is likely a datasheet shorthand. TCR is not part of the code; it follows from the value range."
+    },
+    {
+      "text": "Ordering diagram: 3-digit value for the E24 series (2R2 = 2.2 ohm, 101 = 100 ohm), 4-digit value for the E96 series (10R2 = 10.2 ohm, 1002 = 10 kohm). G and J are E24 only; B, D, F list both E24 and E96, so for F an E24 value may be 3-digit or 4-digit; the datasheet does not say which is required."
+    },
+    {
+      "text": "Jumper: value 000, tolerance Z (\"Z = Zero Ohm, for 3-digit only\", example CR10-000-ZK). The jumper-rating tables list both Z (+/-5 %) and F (+/-1 %) columns (< 50 mohm / < 35 mohm max; rated current 1 A / 1.5 A for CR10, 1 A / 2 A CR16, 2 A / 2.5 A CR21, 2 A / 3.5 A CR32) but the diagram shows only Z for jumpers; the F jumper code form is not given."
+    },
+    {
+      "text": "Packaging: L = 5,000 pcs, K = 10,000 pcs, Y = 20,000 pcs, N = 50,000 pcs (N only for CR10). The datasheet packaging section (7.3.2) ties reel sizes to sizes (CR10 10k 7in 2 mm pitch, 20k 7in and 50k 13in 4 mm pitch; CR16 5k 7in; CR21 10k 10in; CR32 20k 13in) in a garbled table, so per-size packaging validity is not encoded."
+    },
+    {
+      "text": "Series is sizes 0402/0603/0805/1206 only (CR40 appears in the tape dimension table but is not in the part-numbering system)."
+    }
+  ],
+  "notInPartNumber": [
+    "power",
+    "TCR"
+  ],
+  "source": {
+    "url": "https://store.comet.bg/download-file.php?id=27251",
+    "doc": "ASJ CR series general purpose thick film chip resistor, DS-ENG-001",
+    "rev": "Product Specification September 01, 2022 V.21",
+    "page": 2,
+    "retrieved": "2026-11-27"
+  },
+  "verified": true,
+  "notes": "Source is a distributor-hosted copy of the ASJ datasheet. The part numbering system (section 2) is a graphic: CR | size | - | resistance | - | tolerance | packaging. The only printed example is CR10-000-ZK (zero-ohm jumper, 10,000 pcs). The hyphens are part of the printed format. No non-jumper example is printed, so the value encodings are taken from the diagram text only."
+}

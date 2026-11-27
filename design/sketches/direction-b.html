@@ -1,0 +1,667 @@
+<!doctype html>
+<!--
+  SMD Guide - design sketch
+  DIRECTION B: "Inspection Bench"
+
+  Type pairing : Instrument Sans (panel engraving, labels, prose; width axis used for tight panel legends)
+                 Martian Mono (readouts; condensed width for big LCD figures, normal width for logs)
+  Palette      : housing   #D6D9DB  (powder-coated instrument case)
+                 recess    #C5CACD  (sunken panels)
+                 engraving #1D2226  (text, knobs)
+                 screen    #1C2226  (inspection camera screen behind the 3D view)
+                 LCD       #BFCBB1  with segment ink #1B2519
+                 signal    #E8620C  (live state, nominal needle, tolerance envelope)
+  Reasoning    : People come to this site to answer a measuring question ("will this part fit the
+                 pad I drew?"). So the page behaves like a bench instrument: a rotary range switch
+                 for size, an EIA length scale like a caliper beam, the 3D part on an inspection
+                 screen with a reticle, manufacturers as scope-style channel buttons, and L/W/H
+                 shown as caliper readouts with jaws at min-of-mins and max-of-maxes. The data
+                 refresh timestamp is a calibration sticker, and Phase II items are blanking plates
+                 for modules not yet installed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMD Guide, sketch B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,300..700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+:root{
+  --housing:#D6D9DB; --recess:#C5CACD; --edge:#A7AEB3; --hi:#EEF0F1;
+  --ink:#1D2226; --ink2:#535C62; --screen:#1C2226; --screen2:#262E33;
+  --lcd:#BFCBB1; --lcd-ink:#1B2519; --lcd-ghost:rgba(27,37,25,.13);
+  --signal:#E8620C; --signal-wash:rgba(232,98,12,.16);
+  --koa:#12A4B8; --vishay:#2D6FF0; --yageo:#2FA84F; --avx:#E5484D; --asj:#A855F7;
+  --sans:'Instrument Sans', system-ui, sans-serif;
+  --mono:'Martian Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{background:#BEC3C6}
+body{margin:0;background:#BEC3C6;color:var(--ink);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+.case{max-width:1360px;margin:20px auto;background:var(--housing);border-radius:14px;padding:18px;
+  box-shadow:inset 0 1px 0 var(--hi), inset 0 -2px 0 var(--edge), 0 18px 40px -24px rgba(20,26,30,.55)}
+.recess{background:var(--recess);border-radius:8px;box-shadow:inset 0 2px 3px rgba(20,26,30,.18), inset 0 -1px 0 var(--hi)}
+.legend{font:600 12px/1.2 var(--sans);font-stretch:85%;color:var(--ink2);letter-spacing:.01em}
+
+/* ---------- top bar ---------- */
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px;padding:4px 6px 16px}
+.brand h1{margin:0;font:700 26px/1 var(--sans);font-stretch:80%;letter-spacing:-.005em}
+.brand p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.cat{display:flex;align-items:center;gap:12px;justify-self:center}
+.cat span{font-size:14px;color:var(--ink2);cursor:pointer}
+.cat span.on{color:var(--ink);font-weight:600}
+.switch{width:64px;height:30px;border-radius:15px;border:0;padding:0;background:var(--ink);position:relative;cursor:pointer;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#f4f5f6,#b9bfc3);box-shadow:0 1px 2px rgba(0,0,0,.5);transition:left .18s}
+.switch[aria-checked="true"]::after{left:37px}
+.sticker{display:grid;grid-template-columns:auto auto;gap:2px 12px;align-items:baseline;background:#F4F1E2;border:1px solid #CFC9AE;border-radius:4px;padding:8px 12px;transform:rotate(-1.2deg);font-size:12px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.sticker b{grid-column:1/-1;font-size:12px;font-stretch:80%}
+.sticker .v{font:500 12px/1.3 var(--mono);font-stretch:85%}
+
+/* ---------- EIA length scale ---------- */
+.scale{padding:8px 14px 6px;margin-bottom:14px}
+.scale-head{display:flex;justify-content:space-between;align-items:baseline}
+#ruler svg{display:block;width:100%;height:auto;overflow:visible}
+#ruler .rk{cursor:pointer}
+#ruler .rk:focus{outline:none}
+#ruler .rk:focus-visible rect.hit{stroke:var(--signal);stroke-width:2}
+
+/* ---------- main deck ---------- */
+.deck{display:grid;grid-template-columns:232px minmax(0,1fr) 340px;gap:14px}
+.rail{display:flex;flex-direction:column;gap:14px}
+.rail .recess{padding:12px 14px 14px}
+
+.dial{position:relative;width:200px;height:200px;margin:4px auto 0}
+.dial .knob{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%,#4a5157,#1d2226 70%);box-shadow:0 4px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);transition:transform .25s cubic-bezier(.3,1.4,.6,1)}
+.dial .knob::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:28px;margin-left:-2px;border-radius:2px;background:var(--signal)}
+.dial .tick{position:absolute;left:50%;top:50%;width:2px;height:8px;margin:-4px 0 0 -1px;background:var(--ink)}
+.dial .tick.p2{background:var(--edge)}
+.dial button{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:2px 3px;cursor:pointer;text-align:center;line-height:1}
+.dial button b{display:block;font:600 12px/1 var(--mono);font-stretch:80%}
+.dial button small{display:block;font:400 9px/1.2 var(--mono);font-stretch:80%;color:var(--ink2)}
+.dial button[disabled]{cursor:default;color:var(--edge)}
+.dial button[disabled] small{color:var(--edge)}
+.dial button[aria-pressed="true"] b{color:var(--signal)}
+.dial-read{text-align:center;margin-top:6px;font-size:13px;color:var(--ink2)}
+
+.lcd{background:var(--lcd);color:var(--lcd-ink);border-radius:4px;box-shadow:inset 0 2px 4px rgba(0,0,0,.25);font-family:var(--mono);position:relative}
+.volt{display:grid;grid-template-columns:34px 1fr 34px;gap:8px;align-items:center;margin-top:8px}
+.volt button{height:34px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#4a5157,#1d2226 72%);color:#e9ecee;font-weight:700;cursor:pointer;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.volt button:disabled{opacity:.35;cursor:default}
+.volt .lcd{padding:6px 8px;text-align:right;font:500 22px/1 var(--mono);font-stretch:75%}
+.volt .lcd.off{color:var(--lcd-ghost)}
+.hcls{margin-top:8px;padding:6px 8px;font:500 12px/1.35 var(--mono);font-stretch:80%;min-height:40px}
+.hcls.off{color:rgba(27,37,25,.45)}
+.lamp{display:inline-block;width:8px;height:8px;border-radius:50%;background:#8C9296;margin-right:6px;vertical-align:1px;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.lamp.on{background:var(--signal);box-shadow:0 0 6px var(--signal)}
+
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.key{border:0;border-radius:6px;padding:9px 8px 8px;text-align:left;cursor:pointer;background:linear-gradient(#eef0f1,#d3d7da);box-shadow:0 2px 0 var(--edge), 0 3px 4px rgba(0,0,0,.18);font-size:12.5px;font-stretch:85%;font-weight:600;line-height:1.15;display:flex;gap:7px;align-items:flex-start}
+.key[aria-pressed="true"]{transform:translateY(1px);box-shadow:0 1px 0 var(--edge), inset 0 1px 2px rgba(0,0,0,.15)}
+.key .lamp{flex:none;margin-top:3px}
+.key[aria-pressed="true"] .lamp{background:var(--signal);box-shadow:0 0 6px var(--signal)}
+
+/* ---------- screen ---------- */
+.screenwrap{padding:10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.screen{position:relative;flex:1;min-height:500px;border-radius:6px;overflow:hidden;background:var(--screen);box-shadow:inset 0 0 0 1px #0f1416, inset 0 0 40px rgba(0,0,0,.6);cursor:grab}
+.screen:active{cursor:grabbing}
+.screen canvas{display:block;width:100%;height:100%}
+.screen.no-gl::after{content:"3D view needs WebGL. Readouts on the right still work.";position:absolute;left:20px;bottom:20px;color:#9fb0a4;font-size:13px}
+.reticle{position:absolute;inset:0;pointer-events:none}
+.osd{position:absolute;font:500 11px/1.4 var(--mono);font-stretch:85%;color:#9FB0A4;pointer-events:none}
+.osd.tl{left:14px;top:12px}.osd.tr{right:14px;top:12px;text-align:right}.osd.bl{left:14px;bottom:12px}.osd.br{right:14px;bottom:12px;text-align:right}
+.osd .live{color:#F3A06A}
+#labels{position:absolute;inset:0;pointer-events:none}
+.dl{position:absolute;left:0;top:0;font:600 12px/1 var(--mono);font-stretch:85%;color:#F2F4EE;background:rgba(15,20,22,.78);border:1px solid rgba(242,244,238,.35);padding:3px 6px;border-radius:3px;white-space:nowrap}
+.dl i{font-style:normal;color:#F3A06A;margin-right:5px}
+
+.channels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ch{border:0;border-radius:6px;padding:8px 10px;cursor:pointer;background:linear-gradient(#eef0f1,#d3d7da);box-shadow:0 2px 0 var(--edge), 0 3px 4px rgba(0,0,0,.18);display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;text-align:left;align-items:center}
+.ch .led{grid-row:1/3;width:14px;height:14px;border-radius:50%;background:#8C9296;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.ch b{font:700 13px/1.1 var(--sans);font-stretch:80%}
+.ch small{font:400 10px/1.2 var(--mono);font-stretch:80%;color:var(--ink2)}
+.ch[aria-pressed="true"] .led{background:var(--c);box-shadow:0 0 8px var(--c), inset 0 -1px 2px rgba(0,0,0,.25)}
+.ch[aria-pressed="false"]{opacity:.7}
+
+/* ---------- caliper readouts ---------- */
+.reads{display:flex;flex-direction:column;gap:14px}
+.read{padding:12px 14px 10px}
+.read-h{display:flex;justify-content:space-between;align-items:baseline}
+.read-h .d{font:700 22px/1 var(--sans);font-stretch:80%}
+.read-h .d small{font-size:13px;font-weight:500;color:var(--ink2);margin-left:6px}
+.read .lcd{margin-top:8px;padding:8px 12px 8px;display:grid;grid-template-columns:1fr auto;align-items:end}
+.read .big{font:600 46px/1 var(--mono);font-stretch:75%;letter-spacing:-.02em}
+.read .big .u{font-size:14px;font-weight:500;margin-left:4px}
+.read .mm{font:500 11px/1.5 var(--mono);font-stretch:80%;text-align:right}
+.read .mm span{opacity:.6;margin-right:6px}
+.read .note{font-size:11.5px;color:var(--ink2);margin:6px 0 0}
+.read svg{display:block;width:100%;height:auto;margin-top:6px}
+
+/* ---------- comparison + log ---------- */
+.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.cmp{padding:12px 14px 12px}
+.cmp .lcd{margin-top:8px;padding:8px 10px}
+.cmp svg{display:block;width:100%;height:auto}
+.log{margin-top:14px;padding:12px 14px 6px}
+.log-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.log th{font:600 12px/1.2 var(--sans);font-stretch:85%;color:var(--ink2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--edge)}
+.log td{padding:9px 10px;border-bottom:1px solid rgba(167,174,179,.6);white-space:nowrap;font-size:14px}
+.log td.n{font:500 13px/1 var(--mono);font-stretch:85%}
+.log td.n span{color:var(--ink2);font-size:11px}
+.log tr:last-child td{border-bottom:0}
+.log tr.off td{opacity:.4}
+.log a{color:var(--ink);text-decoration-color:var(--signal);text-underline-offset:3px}
+.cell-ch{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.cell-ch i{font:500 11px/1 var(--mono);font-style:normal;color:var(--ink2)}
+.vf{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.vf .lamp.ok{background:#2FA84F;box-shadow:0 0 6px #2FA84F}
+
+/* ---------- footer: sources + blanking plates ---------- */
+.foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:14px;margin-top:14px}
+.src{padding:14px 16px}
+.src p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);max-width:62ch}
+.src .sd{display:inline-block;margin-top:10px;font:500 11px/1 var(--mono);font-stretch:85%;padding:4px 6px;border:1px dashed var(--ink2);border-radius:3px}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plate{position:relative;border-radius:6px;padding:16px 18px 16px;background:linear-gradient(#cfd3d6,#c3c8cb);box-shadow:inset 0 1px 0 var(--hi), 0 1px 2px rgba(0,0,0,.15)}
+.plate::before,.plate::after{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#9aa1a6 30%,#7d858a 32%,#7d858a 38%,#b5bbbe 40%);box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.plate::before{left:8px}.plate::after{right:8px}
+.plate b{display:block;font:700 14px/1.2 var(--sans);font-stretch:85%;margin-top:6px}
+.plate p{margin:4px 0 0;font-size:12.5px;color:var(--ink2)}
+.plate .slot{font:500 10px/1 var(--mono);color:var(--ink2)}
+
+@media (max-width:1180px){
+  .deck{grid-template-columns:220px minmax(0,1fr)}
+  .reads{grid-column:1/-1;flex-direction:row}
+  .reads .read{flex:1;min-width:0}
+}
+@media (max-width:820px){
+  .case{margin:0;border-radius:0;padding:12px}
+  .top{grid-template-columns:1fr;justify-items:start;gap:12px}
+  .cat{justify-self:start}
+  .deck{grid-template-columns:1fr}
+  .rail{flex-direction:row;flex-wrap:wrap}
+  .rail .recess{flex:1 1 260px}
+  .screen{min-height:360px}
+  .osd.tr,.osd.br{display:none}
+  #ruler{overflow-x:auto}
+  #ruler svg{min-width:640px}
+  .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reads{flex-direction:column}
+  .lower,.foot,.plates{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){ .dial .knob,.switch::after{transition:none} }
+</style>
+</head>
+<body>
+<div class="case">
+  <header class="top">
+    <div class="brand">
+      <h1>SMD Guide</h1>
+      <p>Chip outline comparator for five manufacturers</p>
+    </div>
+    <div class="cat">
+      <span id="cat-res" class="on" data-cat="res">Thick-film resistor</span>
+      <button class="switch" id="catsw" role="switch" aria-checked="false" aria-label="Switch between resistor and MLCC"></button>
+      <span id="cat-mlcc" data-cat="mlcc">MLCC</span>
+    </div>
+    <div class="sticker" aria-label="Data refresh">
+      <b>Data refreshed</b>
+      <span>Last</span><span class="v">2026-11-27 04:00 UTC</span>
+      <span>Next</span><span class="v">2026-12-04</span>
+    </div>
+  </header>
+
+  <section class="scale recess" aria-label="EIA size reference">
+    <div class="scale-head"><span class="legend">EIA sizes by body length, mm. Greyed sizes arrive in Phase II.</span><span class="legend">Sample data</span></div>
+    <div id="ruler"></div>
+  </section>
+
+  <div class="deck">
+    <div class="rail">
+      <div class="recess">
+        <span class="legend">Size</span>
+        <div class="dial" id="dial"><div class="knob" id="knob"></div></div>
+        <div class="dial-read" id="dial-read">0805, metric 2012</div>
+      </div>
+      <div class="recess">
+        <span class="legend"><span class="lamp" id="vlamp"></span>Rated voltage, MLCC only</span>
+        <div class="volt">
+          <button type="button" id="vdn" aria-label="Lower voltage" disabled>&minus;</button>
+          <div class="lcd off" id="vlcd" aria-live="polite">50 V</div>
+          <button type="button" id="vup" aria-label="Higher voltage" disabled>+</button>
+        </div>
+        <div class="lcd hcls off" id="hcls">Resistors have one height per size.</div>
+      </div>
+      <div class="recess">
+        <span class="legend">Layers</span>
+        <div class="keys">
+          <button type="button" class="key" data-layer="body" aria-pressed="true"><span class="lamp"></span>Body and caps</button>
+          <button type="button" class="key" data-layer="tol" aria-pressed="true"><span class="lamp"></span>Tolerance envelope</button>
+          <button type="button" class="key" data-layer="land" aria-pressed="false"><span class="lamp"></span>Land pattern</button>
+          <button type="button" class="key" data-layer="mfr" aria-pressed="true"><span class="lamp"></span>Maker outlines</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screenwrap recess">
+      <div class="screen" id="screen" aria-label="3D inspection view of an 0805 thick-film resistor. Drag to rotate.">
+        <svg class="reticle" aria-hidden="true" width="100%" height="100%">
+          <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#9FB0A4" stroke-opacity=".14"/>
+          <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#9FB0A4" stroke-opacity=".14"/>
+          <circle cx="50%" cy="50%" r="150" fill="none" stroke="#9FB0A4" stroke-opacity=".12" stroke-dasharray="2 6"/>
+          <path d="M24 44 V24 H44" fill="none" stroke="#9FB0A4" stroke-opacity=".5"/>
+        </svg>
+        <svg class="reticle" aria-hidden="true" style="transform:scale(-1,-1)" width="100%" height="100%"><path d="M24 44 V24 H44" fill="none" stroke="#9FB0A4" stroke-opacity=".5"/></svg>
+        <div id="labels"></div>
+        <div class="osd tl"><span class="live">&#9679; Live</span> 0805 thick-film resistor<br>Typical part, average nominal</div>
+        <div class="osd tr">Auto rotate<br>Drag to turn, scroll to zoom</div>
+        <div class="osd bl" id="osd-env">Envelope 1.81&ndash;2.21 &times; 1.05&ndash;1.45 &times; 0.40&ndash;0.65</div>
+        <div class="osd br">Sample data</div>
+      </div>
+      <div class="channels" id="channels" role="group" aria-label="Manufacturers"></div>
+    </div>
+
+    <div class="reads" id="reads"></div>
+  </div>
+
+  <div class="lower" id="lower"></div>
+
+  <section class="log recess">
+    <span class="legend">Measurement log, as published in each datasheet (mm)</span>
+    <div class="log-wrap"><table id="log">
+      <thead><tr><th>Channel</th><th>Series</th><th>L</th><th>W</th><th>H</th><th>Datasheet</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <footer class="foot">
+    <div class="src recess">
+      <span class="legend">Sources</span>
+      <p>Every value is read from the manufacturer's datasheet, with revision and page cited in the log. Land patterns compare each maker's recommendation with IPC-7351B nominal pads.</p>
+      <p>A scheduled job re-reads the datasheets every week and updates the calibration sticker. Values it cannot confirm stay marked as not yet verified.</p>
+      <span class="sd">Sample data for layout review, not datasheet readings</span>
+    </div>
+    <div class="plates">
+      <div class="plate"><span class="slot">Slot 6, Phase II</span><b>2010 current-sense shunts</b><p>Isabellenhütte and KOA low-ohm parts with their split pad designs.</p></div>
+      <div class="plate"><span class="slot">Slot 7, Phase II</span><b>Metal-frame MLCCs</b><p>Murata leaded stacks on metal frames.</p></div>
+      <div class="plate"><span class="slot">Slot 8, Phase II</span><b>J-lead and L-lead parts</b><p>Molded tantalum and inductor outlines.</p></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var S = window.SMD = {
+    size:'0805', cat:'res', vIdx:4, volts:['6.3 V','10 V','16 V','25 V','50 V','100 V','200 V'],
+    ipc:{padX:1.05,padY:1.45,gap:0.85},
+    mfrs:[
+      {id:'koa',    name:'KOA',         series:'RK73B2A',     shape:'circle',   L:[2.00,.10,.10], W:[1.25,.15,.10], H:[0.50,.10,.10], land:{padX:1.00,padY:1.25,gap:0.90}, doc:'RK73B', rev:'2024-03 Rev.F', page:2, ok:true},
+      {id:'vishay', name:'Vishay',      series:'CRCW0805 e3', shape:'square',   L:[2.00,.20,.10], W:[1.25,.15,.15], H:[0.45,.05,.05], land:{padX:1.15,padY:1.50,gap:0.70}, doc:'Doc 20035', rev:'Rev.1.4 2025-02', page:5, ok:true},
+      {id:'yageo',  name:'Yageo',       series:'RC0805',      shape:'triangle', L:[2.00,.10,.10], W:[1.25,.10,.10], H:[0.50,.10,.10], land:{padX:0.90,padY:1.30,gap:1.00}, doc:'RC_L', rev:'v.17 2024-11', page:4, ok:true},
+      {id:'avx',    name:'KYOCERA AVX', series:'CR21',        shape:'diamond',  L:[2.01,.20,.20], W:[1.25,.20,.20], H:[0.50,.10,.10], land:{padX:1.00,padY:1.40,gap:0.80}, doc:'CR series', rev:'2023-06', page:3, ok:false},
+      {id:'asj',    name:'ASJ',         series:'CR21',        shape:'cross',    L:[2.00,.10,.10], W:[1.25,.10,.10], H:[0.55,.10,.10], land:{padX:0.95,padY:1.30,gap:0.90}, doc:'CR series', rev:'R3 2023-08', page:2, ok:true}
+    ],
+    active:{koa:true,vishay:true,yageo:true,avx:true,asj:true}
+  };
+  var EIA = [['0402','1005',1.0,0.5,0],['0603','1608',1.6,0.8,1],['0805','2012',2.0,1.25,1],['1206','3216',3.2,1.6,1],
+             ['1210','3225',3.2,2.5,1],['1812','4532',4.5,3.2,0],['2010','5025',5.0,2.5,0],['2512','6332',6.3,3.2,0]];
+  var HCLASS = {
+    '0603':[[0.80],[0.80],[0.80],[0.80],[0.80],[0.80],[]],
+    '0805':[[0.60,0.85,1.25],[0.60,0.85,1.25],[0.60,0.85,1.25],[0.85,1.25],[0.60,0.85,1.25],[0.85,1.25],[1.25]],
+    '1206':[[0.85,1.15,1.60],[0.85,1.15,1.60],[0.85,1.15,1.60],[1.15,1.60],[0.85,1.15,1.60],[1.15,1.60],[1.60]],
+    '1210':[[1.60,2.00,2.50],[1.60,2.00,2.50],[1.60,2.50],[1.60,2.50],[1.60,2.00,2.50],[2.00,2.50],[2.50]]
+  };
+  var DIMS = {L:'length',W:'width',H:'height'};
+  function $(s){return document.querySelector(s)}
+  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  function f2(v){return v.toFixed(2)}
+  function lim(d){return {min:d[0]-d[2], nom:d[0], max:d[0]+d[1]}}
+  function act(){return S.mfrs.filter(function(m){return S.active[m.id]})}
+  S.stats = function(){
+    var a = act(), out = {};
+    ['L','W','H'].forEach(function(k){
+      if(!a.length){out[k]=null;return}
+      var ls = a.map(function(m){return lim(m[k])});
+      out[k] = {avg: ls.reduce(function(s,x){return s+x.nom},0)/ls.length,
+                min: Math.min.apply(null, ls.map(function(x){return x.min})),
+                max: Math.max.apply(null, ls.map(function(x){return x.max}))};
+    });
+    return out;
+  };
+  function col(m){return 'var(--'+m.id+')'}
+  function mark(shape,x,y,r,color){
+    var st = ' style="fill:'+color+';stroke:#1B2519;stroke-width:.8"';
+    switch(shape){
+      case 'circle':   return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+st+'/>';
+      case 'square':   return '<rect x="'+(x-r*.85)+'" y="'+(y-r*.85)+'" width="'+(r*1.7)+'" height="'+(r*1.7)+'"'+st+'/>';
+      case 'triangle': return '<polygon points="'+x+','+(y-r*1.1)+' '+(x+r)+','+(y+r*.75)+' '+(x-r)+','+(y+r*.75)+'"'+st+'/>';
+      case 'diamond':  return '<polygon points="'+x+','+(y-r*1.15)+' '+(x+r*1.15)+','+y+' '+x+','+(y+r*1.15)+' '+(x-r*1.15)+','+y+'"'+st+'/>';
+      default:         return '<path d="M'+(x-r)+' '+(y-r)+'L'+(x+r)+' '+(y+r)+'M'+(x+r)+' '+(y-r)+'L'+(x-r)+' '+(y+r)+'" style="stroke:'+color+';stroke-width:2.4;fill:none"/>';
+    }
+  }
+
+  /* EIA length scale: each size sits on a caliper-style mm scale at its body length */
+  function renderRuler(){
+    var W = 1000, x0 = 30, k = (W-60)/7, y = 46, s = '<svg viewBox="0 0 '+W+' 92" role="group" aria-label="EIA sizes on a length scale">';
+    s += '<rect x="'+(x0-10)+'" y="'+y+'" width="'+(7*k+20)+'" height="20" rx="2" fill="#E6E9EA" stroke="#A7AEB3"/>';
+    for(var i=0;i<=70;i++){
+      var xx = x0 + i*k/10, h = i%10===0 ? 12 : (i%5===0 ? 8 : 5);
+      s += '<line x1="'+xx+'" x2="'+xx+'" y1="'+y+'" y2="'+(y+h)+'" stroke="#1D2226" stroke-width="'+(i%10===0?1.2:.7)+'"/>';
+      if(i%10===0) s += '<text x="'+(xx+3)+'" y="'+(y+18)+'" font-family="Martian Mono" font-size="9" fill="#535C62">'+(i/10)+'</text>';
+    }
+    EIA.forEach(function(e){
+      var xx = x0 + e[2]*k, below = e[0]==='1210', on = e[4], sel = e[0]===S.size;
+      var ty = below ? y+40 : y-22, fill = on ? (sel ? '#E8620C' : '#1D2226') : '#9AA1A6';
+      var g = on ? '<g class="rk" tabindex="0" role="button" data-size="'+e[0]+'" aria-pressed="'+sel+'" aria-label="Size '+e[0]+'">' : '<g opacity=".9">';
+      s += g + '<rect class="hit" x="'+(xx-26)+'" y="'+(below?y+22:y-40)+'" width="52" height="36" fill="transparent" rx="4"/>';
+      s += below ? '<path d="M'+xx+' '+(y+20)+' l-5 7 h10 z" fill="'+fill+'"/>' : '<path d="M'+xx+' '+y+' l-5 -7 h10 z" fill="'+fill+'"/>';
+      s += '<text x="'+xx+'" y="'+ty+'" text-anchor="middle" font-family="Martian Mono" font-weight="600" font-size="12" fill="'+fill+'">'+e[0]+'</text>';
+      s += '<text x="'+xx+'" y="'+(ty+(below?12:-13))+'" text-anchor="middle" font-family="Martian Mono" font-size="9" fill="'+(on?'#535C62':'#9AA1A6')+'">'+(on?e[1]+'M':'Phase II')+'</text></g>';
+    });
+    s += '</svg>';
+    $('#ruler').innerHTML = s;
+  }
+
+  /* rotary size switch */
+  function renderDial(){
+    var d = $('#dial'), html = '';
+    EIA.forEach(function(e,i){
+      var ang = -135 + i*270/7, rad = ang*Math.PI/180;
+      html += '<span class="tick'+(e[4]?'':' p2')+'" style="transform:rotate('+ang+'deg) translateY(-58px)"></span>';
+      html += '<button type="button" data-size="'+e[0]+'" '+(e[4]?'':'disabled title="Phase II" ')+'aria-pressed="'+(e[0]===S.size)+'" style="left:'+(100+84*Math.sin(rad)).toFixed(1)+'px;top:'+(100-84*Math.cos(rad)).toFixed(1)+'px"><b>'+e[0]+'</b><small>'+(e[4]?e[1]:'II')+'</small></button>';
+    });
+    d.insertAdjacentHTML('beforeend', html);
+  }
+  function setSize(sz){
+    S.size = sz;
+    var i = EIA.map(function(e){return e[0]}).indexOf(sz), e = EIA[i];
+    $('#knob').style.transform = 'rotate('+(-135 + i*270/7)+'deg)';
+    $$('#dial button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-size')===sz)) });
+    $('#dial-read').textContent = sz+', metric '+e[1]+(sz==='0805'?'':'  (sample data covers 0805)');
+    renderRuler(); voltage();
+  }
+
+  function voltage(){
+    var on = S.cat==='mlcc';
+    $('#vdn').disabled = !on || S.vIdx===0; $('#vup').disabled = !on || S.vIdx===S.volts.length-1;
+    $('#vlcd').classList.toggle('off', !on); $('#vlamp').classList.toggle('on', on);
+    $('#vlcd').textContent = S.volts[S.vIdx];
+    var h = $('#hcls'); h.classList.toggle('off', !on);
+    if(!on){ h.textContent = 'Resistors have one height per size.'; return; }
+    var list = (HCLASS[S.size]||[])[S.vIdx] || [];
+    h.innerHTML = list.length ? 'H classes for '+S.size+' at '+S.volts[S.vIdx]+'<br><b>'+list.map(f2).join('  ')+'</b> mm' : 'No '+S.size+' parts at '+S.volts[S.vIdx]+'. Try a larger size.';
+  }
+
+  function renderChannels(){
+    $('#channels').innerHTML = S.mfrs.map(function(m,i){
+      return '<button type="button" class="ch" data-mfr="'+m.id+'" aria-pressed="'+S.active[m.id]+'" style="--c:'+col(m)+'"><span class="led"></span><b>'+m.name+'</b><small>CH'+(i+1)+' '+m.series+'</small></button>';
+    }).join('');
+  }
+
+  /* caliper readouts with jaws at min-of-mins / max-of-maxes */
+  function renderReads(){
+    var st = S.stats(), html = '';
+    ['L','W','H'].forEach(function(k){
+      var s = st[k];
+      var all = S.mfrs.map(function(m){return lim(m[k])});
+      var lo = Math.min.apply(null, all.map(function(x){return x.min})), hi = Math.max.apply(null, all.map(function(x){return x.max}));
+      var pad = (hi-lo)*.3; lo -= pad; hi += pad;
+      var W = 310, xl = 8, xr = W-8, x = function(v){return xl + (v-lo)/(hi-lo)*(xr-xl)};
+      var svg = '<svg viewBox="0 0 '+W+' 88" aria-hidden="true">';
+      svg += '<rect x="0" y="8" width="'+W+'" height="18" rx="2" fill="#E6E9EA" stroke="#A7AEB3"/>';
+      var step = (hi-lo) > .6 ? .1 : .05;
+      for(var t=Math.ceil(lo/(step/5))*(step/5); t<=hi; t+=step/5){
+        var major = Math.abs(t/step - Math.round(t/step)) < 1e-6;
+        svg += '<line x1="'+x(t)+'" x2="'+x(t)+'" y1="26" y2="'+(major?16:21)+'" stroke="#1D2226" stroke-width="'+(major?1:.6)+'"/>';
+        if(major) svg += '<text x="'+x(t)+'" y="6" text-anchor="middle" font-family="Martian Mono" font-size="8" fill="#535C62">'+t.toFixed(2)+'</text>';
+      }
+      if(s){
+        var a = x(s.min), b = x(s.max), n = x(s.avg);
+        svg += '<rect x="'+a+'" y="30" width="'+(b-a)+'" height="34" fill="rgba(232,98,12,.16)"/>';
+        svg += '<polygon points="'+a+',26 '+a+',80 '+(a-6)+',80 '+(a-18)+',42 '+(a-18)+',26" fill="#2B3237"/>';
+        svg += '<polygon points="'+b+',26 '+b+',80 '+(b+6)+',80 '+(b+18)+',42 '+(b+18)+',26" fill="#2B3237"/>';
+        svg += '<line x1="'+n+'" x2="'+n+'" y1="26" y2="70" stroke="#E8620C" stroke-width="2"/>';
+        S.mfrs.forEach(function(m){ if(S.active[m.id]) svg += mark(m.shape, x(lim(m[k]).nom), 47 + 0, 3.4, col(m)); });
+      }
+      svg += '</svg>';
+      html += '<div class="read recess"><div class="read-h"><span class="d">'+k+'<small>'+DIMS[k]+'</small></span><span class="legend">Average nominal</span></div>'+
+        '<div class="lcd"><span class="big">'+(s?s.avg.toFixed(3):'-.---')+'<span class="u">mm</span></span>'+
+        '<span class="mm"><span>min of mins</span>'+(s?f2(s.min):'-')+'<br><span>max of maxes</span>'+(s?f2(s.max):'-')+'</span></div>'+svg+
+        '<p class="note">Jaws sit at the smallest and largest part any selected maker allows.</p></div>';
+    });
+    $('#reads').innerHTML = html;
+    if(st.L) $('#osd-env').innerHTML = 'Envelope '+f2(st.L.min)+'&ndash;'+f2(st.L.max)+' &times; '+f2(st.W.min)+'&ndash;'+f2(st.W.max)+' &times; '+f2(st.H.min)+'&ndash;'+f2(st.H.max);
+  }
+
+  /* per-maker comparison on LCD strips */
+  function renderLower(){
+    var st = S.stats(), html = '';
+    ['L','W','H'].forEach(function(k){
+      var all = S.mfrs.map(function(m){return lim(m[k])});
+      var lo = Math.min.apply(null, all.map(function(x){return x.min})), hi = Math.max.apply(null, all.map(function(x){return x.max}));
+      var pad = (hi-lo)*.1; lo -= pad; hi += pad;
+      var W = 320, left = 64, right = 10, rowH = 20, top = 6, H = top + S.mfrs.length*rowH + 22;
+      var x = function(v){return left + (v-lo)/(hi-lo)*(W-left-right)};
+      var s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+k+' min nominal max per maker">';
+      if(st[k]) s += '<line x1="'+x(st[k].avg)+'" x2="'+x(st[k].avg)+'" y1="'+top+'" y2="'+(top+S.mfrs.length*rowH)+'" stroke="#1B2519" stroke-dasharray="2 3"/>';
+      S.mfrs.forEach(function(m,i){
+        var r = lim(m[k]), y = top + i*rowH + rowH/2, on = S.active[m.id];
+        s += '<g opacity="'+(on?1:.25)+'"><text x="0" y="'+(y+4)+'" font-family="Martian Mono" font-size="10" fill="#1B2519">CH'+(i+1)+'</text>';
+        s += '<line x1="'+x(r.min)+'" x2="'+x(r.max)+'" y1="'+y+'" y2="'+y+'" style="stroke:'+col(m)+'" stroke-width="4" stroke-linecap="round" stroke-opacity=".55"/>';
+        s += '<circle cx="'+x(r.min)+'" cy="'+y+'" r="2.2" fill="#1B2519"/><circle cx="'+x(r.max)+'" cy="'+y+'" r="2.2" fill="#1B2519"/>';
+        s += mark(m.shape, x(r.nom), y, 4.6, col(m)) + '</g>';
+      });
+      var ay = top + S.mfrs.length*rowH + 6, step = (hi-lo) > .35 ? .1 : .05;
+      for(var t=Math.ceil(lo/step)*step; t<=hi+1e-9; t+=step){
+        s += '<line x1="'+x(t)+'" x2="'+x(t)+'" y1="'+(ay-3)+'" y2="'+ay+'" stroke="#1B2519"/>';
+        s += '<text x="'+x(t)+'" y="'+(ay+11)+'" text-anchor="middle" font-family="Martian Mono" font-size="8.5" fill="#1B2519">'+t.toFixed(2)+'</text>';
+      }
+      s += '</svg>';
+      html += '<div class="cmp recess"><span class="legend">'+k+' '+DIMS[k]+', min to max per channel, dotted line at average nominal</span><div class="lcd">'+s+'</div></div>';
+    });
+    $('#lower').innerHTML = html;
+  }
+
+  function tol(d){return d[0].toFixed(2)+' <span>+'+d[1].toFixed(2)+' / &minus;'+d[2].toFixed(2)+'</span>'}
+  function renderLog(){
+    $('#log tbody').innerHTML = S.mfrs.map(function(m,i){
+      return '<tr class="'+(S.active[m.id]?'':'off')+'"><td><span class="cell-ch"><svg width="14" height="14" aria-hidden="true">'+mark(m.shape,7,7,4.6,col(m))+'</svg>'+m.name+' <i>CH'+(i+1)+'</i></span></td>'+
+        '<td>'+m.series+'</td><td class="n">'+tol(m.L)+'</td><td class="n">'+tol(m.W)+'</td><td class="n">'+tol(m.H)+'</td>'+
+        '<td><a href="#" onclick="return false">'+m.doc+'</a> <span style="color:var(--ink2);font-size:12px">'+m.rev+', p.'+m.page+'</span></td>'+
+        '<td><span class="vf"><span class="lamp'+(m.ok?' ok':'')+'"></span>'+(m.ok?'Verified':'Not yet verified')+'</span></td></tr>';
+    }).join('');
+  }
+
+  function renderAll(){ $$('#channels .ch').forEach(function(b){ b.setAttribute('aria-pressed', String(!!S.active[b.getAttribute('data-mfr')])) }); renderReads(); renderLower(); renderLog(); document.dispatchEvent(new CustomEvent('smd:change')); }
+
+  function setCat(c){
+    S.cat = c;
+    $('#catsw').setAttribute('aria-checked', String(c==='mlcc'));
+    $('#cat-res').classList.toggle('on', c==='res'); $('#cat-mlcc').classList.toggle('on', c==='mlcc');
+    voltage();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-size]');
+    if(t && !t.disabled){ setSize(t.getAttribute('data-size')); return; }
+    var m = e.target.closest('[data-mfr]');
+    if(m){ S.active[m.getAttribute('data-mfr')] = !S.active[m.getAttribute('data-mfr')]; renderAll(); return; }
+    var c = e.target.closest('[data-cat]');
+    if(c){ setCat(c.getAttribute('data-cat')); return; }
+    var l = e.target.closest('.key');
+    if(l){ l.setAttribute('aria-pressed', String(l.getAttribute('aria-pressed')!=='true')); document.dispatchEvent(new CustomEvent('smd:layers')); }
+  });
+  document.addEventListener('keydown', function(e){
+    var t = e.target.closest && e.target.closest('.rk');
+    if(t && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); setSize(t.getAttribute('data-size')); }
+  });
+  $('#catsw').addEventListener('click', function(){ setCat(S.cat==='res'?'mlcc':'res'); });
+  $('#vdn').addEventListener('click', function(){ if(S.vIdx>0){S.vIdx--; voltage();} });
+  $('#vup').addEventListener('click', function(){ if(S.vIdx<S.volts.length-1){S.vIdx++; voltage();} });
+
+  renderDial(); renderChannels(); setSize('0805'); renderAll();
+})();
+</script>
+
+<script type="module">
+/* ---------- inspection screen: physically based 0805 resistor ---------- */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+function init(){
+  const S = window.SMD;
+  const host = document.getElementById('screen');
+  const labelHost = document.getElementById('labels');
+  const renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x1c2226, 1);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  host.insertBefore(renderer.domElement, host.firstChild);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.01, 100);
+  camera.position.set(4.7, 3.2, 5.3);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.22, 0);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 2.2; controls.maxDistance = 10;
+  controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotateSpeed = 0.5;
+
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 4, 3); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffc49a, 0.6); rim.position.set(3, 1.5, -3); scene.add(rim);
+
+  /* stage grid, 0.1 mm pitch */
+  const grid = new THREE.GridHelper(8, 80, 0x3c474d, 0x283035); grid.position.y = -0.001; scene.add(grid);
+
+  const st = S.stats();
+  const L = st.L.avg, W = st.W.avg, H = st.H.avg;
+  const part = new THREE.Group(); part.position.y = 0.02; scene.add(part);
+  const layers = { body:new THREE.Group(), tol:new THREE.Group(), land:new THREE.Group(), mfr:new THREE.Group() };
+  part.add(layers.body, layers.tol, layers.mfr); scene.add(layers.land);
+
+  /* materials */
+  const mSub  = new THREE.MeshStandardMaterial({ color:0xeeece4, roughness:0.65 });
+  const mTin  = new THREE.MeshStandardMaterial({ color:0xd8dde0, metalness:1, roughness:0.3 });
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256;
+  const cx = cv.getContext('2d'); cx.fillStyle = '#18211f'; cx.fillRect(0,0,512,256);
+  cx.fillStyle = '#c8d0c4'; cx.font = '600 120px monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('1001', 256, 136);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mCoat = new THREE.MeshStandardMaterial({ color:0x18211f, roughness:0.42 });
+  const mCoatTop = new THREE.MeshStandardMaterial({ map:tex, roughness:0.42 });
+
+  function box(w, h, d, x, y, z, mat, parent){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); parent.add(m); return m;
+  }
+  const e = 0.024, t = 0.03, a = 0.36;
+  box(L-2*t, H-2*e, W, 0, H/2, 0, mSub, layers.body);
+  box(L-2*a-0.06, 0.014, W*0.84, 0, H-e+0.007, 0, [mCoat, mCoat, mCoatTop, mCoat, mCoat, mCoat], layers.body);
+  for (const s of [-1, 1]){
+    box(a-t, e, W+0.004, s*(L/2 - t - (a-t)/2), H - e/2, 0, mTin, layers.body);
+    box(a-t, e, W+0.004, s*(L/2 - t - (a-t)/2), e/2,     0, mTin, layers.body);
+    box(t, H, W+0.004,   s*(L/2 - t/2),         H/2,     0, mTin, layers.body);
+  }
+
+  const SIG = 0xe8620c;
+  function envelope(){
+    layers.tol.clear();
+    const s = S.stats(); if (!s.L) return;
+    const g1 = new THREE.BoxGeometry(s.L.max, s.H.max, s.W.max), g0 = new THREE.BoxGeometry(s.L.min, s.H.min, s.W.min);
+    const outer = new THREE.Mesh(g1, new THREE.MeshBasicMaterial({ color:SIG, transparent:true, opacity:0.08, depthWrite:false }));
+    outer.position.y = s.H.max/2; layers.tol.add(outer);
+    const oe = new THREE.LineSegments(new THREE.EdgesGeometry(g1), new THREE.LineBasicMaterial({ color:SIG })); oe.position.copy(outer.position); layers.tol.add(oe);
+    const ie = new THREE.LineSegments(new THREE.EdgesGeometry(g0), new THREE.LineDashedMaterial({ color:SIG, dashSize:0.05, gapSize:0.04 }));
+    ie.computeLineDistances(); ie.position.y = s.H.min/2; layers.tol.add(ie);
+  }
+
+  function land(){
+    layers.land.clear();
+    const pcb = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.1, 2.8), new THREE.MeshStandardMaterial({ color:0x1f4a38, roughness:0.5 }));
+    pcb.position.y = -0.05; layers.land.add(pcb);
+    const gold = new THREE.MeshStandardMaterial({ color:0xd4ad62, metalness:1, roughness:0.28 });
+    const first = S.mfrs.find(m => S.active[m.id]);
+    if (first){ const l = first.land; for (const s of [-1, 1]) box(l.padX, 0.02, l.padY, s*(l.gap/2 + l.padX/2), 0.01, 0, gold, layers.land); }
+    const ipc = S.ipc;
+    for (const s of [-1, 1]){
+      const g = new THREE.BoxGeometry(ipc.padX, 0.001, ipc.padY);
+      const ls = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineDashedMaterial({ color:0xf2f4ee, dashSize:0.08, gapSize:0.05 }));
+      ls.computeLineDistances(); ls.position.set(s*(ipc.gap/2 + ipc.padX/2), 0.024, 0); layers.land.add(ls);
+    }
+  }
+
+  const outlines = {};
+  const css = getComputedStyle(document.documentElement);
+  for (const m of S.mfrs){
+    const g = new THREE.BoxGeometry(m.L[0], m.H[0], m.W[0]);
+    const ls = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color:new THREE.Color(css.getPropertyValue('--'+m.id).trim() || '#fff') }));
+    ls.position.y = m.H[0]/2; layers.mfr.add(ls); outlines[m.id] = ls;
+  }
+
+  /* dimension callouts: thin light lines with bar ends, labels as screen chips */
+  const labels = [];
+  const dimMat = new THREE.LineBasicMaterial({ color:0xdfe5dc, transparent:true, opacity:0.8 });
+  function dim(name, p1, p2, off){
+    const n = off.clone().normalize(), A = p1.clone().add(off), B = p2.clone().add(off), pts = [];
+    pts.push(p1.clone().addScaledVector(n, 0.04), A.clone().addScaledVector(n, 0.06));
+    pts.push(p2.clone().addScaledVector(n, 0.04), B.clone().addScaledVector(n, 0.06));
+    pts.push(A, B);
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    part.add(new THREE.LineSegments(g, dimMat));
+    const el = document.createElement('div'); el.className = 'dl'; labelHost.appendChild(el);
+    labels.push({ name, el, pos: A.clone().lerp(B, 0.5).addScaledVector(n, 0.12) });
+  }
+  dim('L', new THREE.Vector3(-L/2, 0, W/2), new THREE.Vector3(L/2, 0, W/2), new THREE.Vector3(0, 0, 0.6));
+  dim('W', new THREE.Vector3(L/2, 0, -W/2), new THREE.Vector3(L/2, 0, W/2), new THREE.Vector3(0.7, 0, 0));
+  dim('H', new THREE.Vector3(-L/2, 0, W/2), new THREE.Vector3(-L/2, H, W/2), new THREE.Vector3(-0.4, 0, 0.4));
+
+  function sync(){
+    const s = S.stats();
+    for (const id in outlines) outlines[id].visible = !!S.active[id];
+    for (const l of labels) l.el.innerHTML = '<i>' + l.name + '</i>' + (s[l.name] ? s[l.name].avg.toFixed(3) : '-.---');
+    envelope(); land();
+  }
+  function syncLayers(){
+    document.querySelectorAll('.key[data-layer]').forEach(k => { layers[k.dataset.layer].visible = k.getAttribute('aria-pressed') === 'true'; });
+  }
+  document.addEventListener('smd:change', sync);
+  document.addEventListener('smd:layers', syncLayers);
+  sync(); syncLayers();
+
+  let w = 1, h = 1;
+  function resize(){
+    w = host.clientWidth || 1; h = host.clientHeight || 1;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h * 1.3 ? 26 * Math.min(2.2, (h * 1.3) / w) : 26; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  const v = new THREE.Vector3();
+  (function frame(){
+    controls.update(); renderer.render(scene, camera);
+    for (const l of labels){
+      part.localToWorld(v.copy(l.pos)); v.project(camera);
+      l.el.style.transform = 'translate(' + ((v.x+1)/2*w).toFixed(1) + 'px,' + ((1-v.y)/2*h).toFixed(1) + 'px) translate(-50%,-50%)';
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+try { init(); } catch (err) { document.getElementById('screen').classList.add('no-gl'); console.error(err); }
+</script>
+</body>
+</html>
