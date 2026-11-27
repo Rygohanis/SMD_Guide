@@ -1,7 +1,7 @@
 // SMD_Guide core logic: data loading, tolerance math, cross-manufacturer stats, IPC-7351B pads.
 // Style-agnostic: no DOM, no Three.js. Works in the browser and in Node (for tests).
 
-export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC'];
+export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC', 'Murata', 'Samsung', 'Knowles', 'TDK', 'KEMET'];
 export const PHASE1_SIZES = ['0603', '0805', '1206', '1210'];
 export const VOLTAGES = [6.3, 10, 16, 25, 50, 100, 200, 250, 500, 630];
 
@@ -41,7 +41,8 @@ export async function loadData(base = './data/') {
   return { catalog, eia, datasets };
 }
 
-const kindOf = (meta) => (meta.shape === 'chip-mlcc' ? 'mlcc' : 'resistor');
+const kindOf = (meta) => (meta.shape === 'chip-mlcc' ? 'mlcc' : meta.shape === 'mlcc-leaded' ? 'leaded' : 'resistor');
+export { kindOf };
 
 /** Thickness classes of one MLCC record valid at the given rated voltage (null voltage = all). */
 export function mlccThicknessAt(part, voltage) {
@@ -67,6 +68,7 @@ export function normalize(part, category, voltage = null) {
       term: range(part.b ?? part.a), termTop: range(part.a), options: [],
     };
   }
+  if (category === 'leaded') return normalizeLeaded(part, base, voltage);
   // MLCC
   const opts = mlccThicknessAt(part, voltage).map((t) => ({
     code: t.code, T: range(t.T), voltages: t.voltages, notes: t.notes ?? '',
@@ -92,13 +94,51 @@ export function normalize(part, category, voltage = null) {
   };
 }
 
-/** Records for one dataset + size (+ params, e.g. {voltage: 50}), in MFR_ORDER. */
+/**
+ * Metal lead frame MLCC (shape 'mlcc-leaded'). One record = maker × size × leadType × chips.
+ * H = fixed T if published, else the span of thickness classes. Voltage filters thickness classes
+ * only when the maker publishes a voltage mapping (voltages non-empty); otherwise it is ignored.
+ * term = E (lead foot length). Extra: standoff, leadThickness, extra{}.
+ */
+function normalizeLeaded(part, base, voltage) {
+  const all = (part.thickness || []).map((t) => ({ code: t.code, T: range(t.T), voltages: t.voltages || [], chips: t.chips ?? part.chips, notes: t.notes ?? '' }));
+  const mapped = all.some((t) => t.voltages.length);
+  const opts = voltage != null && mapped ? all.filter((t) => t.voltages.includes(Number(voltage))) : all;
+  // A thickness table without size/voltage mapping (e.g. PDC FE Table I, 1.45–13.55 mm) can't give H
+  // for a given part → H unknown (null): classes are still listed in `options`, but kept out of stats.
+  let H = range(part.T);
+  const Hdeterminable = !!H || mapped || opts.length <= 1;
+  if (!H && opts.length && Hdeterminable) {
+    const mins = opts.map((o) => o.T.min).filter((v) => v != null);
+    H = { nom: round(opts.reduce((s, o) => s + o.T.nom, 0) / opts.length), min: mins.length === opts.length ? Math.min(...mins) : null, max: Math.max(...opts.map((o) => o.T.max)), maxOnly: opts.some((o) => o.T.maxOnly) };
+  }
+  const typical = opts.length ? [...opts].sort((a, b) => b.voltages.length - a.voltages.length || a.T.nom - b.T.nom)[0] : null;
+  return {
+    ...base, L: range(part.L), W: range(part.W), H, Htypical: typical,
+    term: range(part.E), termTop: null, options: opts,
+    leadType: part.leadType, chips: part.chips ?? 1,
+    standoff: range(part.standoff), leadThickness: range(part.leadThickness), extra: part.extra ?? null,
+    voltageMapped: mapped, Hunknown: !H, unavailable: false,
+  };
+}
+
+/** Lead types and chip counts available for a leaded sheet (for the UI selectors). */
+export function leadedOptions(data, datasetId, size) {
+  const parts = (data.datasets[datasetId]?.parts || []).filter((p) => p.size === size);
+  return {
+    leadTypes: [...new Set(parts.map((p) => p.leadType))].sort(),
+    chips: [...new Set(parts.map((p) => p.chips ?? 1))].sort((a, b) => a - b),
+  };
+}
+
+/** Records for one dataset + size (+ params: {voltage, leadType, chips}), in MFR_ORDER. */
 export function select(data, datasetId, size, params = {}) {
   const ds = data.datasets[datasetId];
   if (!ds) return [];
   const kind = kindOf(ds.meta);
   return ds.parts
     .filter((p) => p.size === size)
+    .filter((p) => kind !== 'leaded' || ((params.leadType == null || p.leadType === params.leadType) && (params.chips == null || (p.chips ?? 1) === Number(params.chips))))
     .map((p) => ({ ...normalize(p, kind, params.voltage ?? null), datasetId, shape: ds.meta.shape }))
     .sort((a, b) => MFR_ORDER.indexOf(a.mfr) - MFR_ORDER.indexOf(b.mfr));
 }
@@ -124,7 +164,9 @@ export function buildIndex(data) {
       sheets.push({
         id: `${meta.id}/${size}`, datasetId: meta.id, size, metric: metricOf[size] ?? null,
         mfrs: [...new Set(parts.map((p) => p.mfr))].sort((a, b) => MFR_ORDER.indexOf(a) - MFR_ORDER.indexOf(b)),
-        voltages: kindOf(meta) === 'mlcc' ? [...new Set(parts.flatMap((p) => p.thickness.flatMap((t) => t.voltages)))].sort((a, b) => a - b) : [],
+        voltages: kindOf(meta) !== 'resistor' ? [...new Set(parts.flatMap((p) => (p.thickness || []).flatMap((t) => t.voltages || [])))].sort((a, b) => a - b) : [],
+        leadTypes: kindOf(meta) === 'leaded' ? [...new Set(parts.map((p) => p.leadType))].sort() : [],
+        chips: kindOf(meta) === 'leaded' ? [...new Set(parts.map((p) => p.chips ?? 1))].sort((a, b) => a - b) : [],
         phase: meta.phase ?? 1, meta, planned: false,
       });
     }
@@ -144,8 +186,13 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').tri
  * → { sizes:[], voltage:null|number, mfrs:[], datasets:[], text:[], chips:[{type,value,label}] }
  */
 export function parseQuery(q, data) {
-  const out = { sizes: [], voltage: null, mfrs: [], datasets: [], text: [], chips: [] };
+  const out = { sizes: [], voltage: null, mfrs: [], datasets: [], text: [], chips: [], leadType: null, chipCount: null };
   let rest = ' ' + norm(q || '') + ' ';
+  // lead style (L/J) and stack count facets; they also imply the metal lead frame dataset
+  const lt = rest.match(/\s([lj])[- ]?(?:type|lead)s?(?=\s)/);
+  if (lt) { out.leadType = lt[1].toUpperCase(); out.chips.push({ type: 'leadType', value: out.leadType, label: `${out.leadType}-lead` }); }
+  const cc = rest.match(/\s([12])[- ]?(?:chips?|stack(?:ed)?)(?=\s)/);
+  if (cc) { out.chipCount = Number(cc[1]); out.chips.push({ type: 'chipCount', value: out.chipCount, label: `${cc[1]} chip${cc[1] === '1' ? '' : 's'}` }); rest = rest.replace(cc[0], ' '); }
   const add = (type, value, label) => {
     const key = type === 'size' ? 'sizes' : type === 'mfr' ? 'mfrs' : type === 'dataset' ? 'datasets' : null;
     if (type === 'voltage') out.voltage = value; else if (!out[key].includes(value)) out[key].push(value); else return;
@@ -182,6 +229,8 @@ export function searchSheets(sheets, query) {
     if (datasets.length && !datasets.includes(s.datasetId)) return false;
     if (s.planned) return datasets.length > 0 || text.some((t) => (s.meta.keywords || []).some((k) => norm(k).includes(t)));
     if (sizes.length && !sizes.includes(s.size)) return false;
+    if (query.leadType && !(s.leadTypes || []).includes(query.leadType)) return false;
+    if (query.chipCount && !(s.chips || []).includes(query.chipCount)) return false;
     if (mfrs.length && !mfrs.some((m) => s.mfrs.includes(m))) return false;
     if (voltage != null && s.voltages.length && !s.voltages.includes(voltage)) return false;
     if (voltage != null && !s.voltages.length && s.meta.params?.length === 0) return false;

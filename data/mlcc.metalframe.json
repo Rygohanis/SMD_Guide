@@ -1,0 +1,6137 @@
+{
+  "schema": 1,
+  "category": "mlcc-metalframe",
+  "generated": "2026-11-27",
+  "parts": [
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1210",
+      "mfrSizeCode": "1A",
+      "leadType": "L",
+      "chips": 1,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 2.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1A."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1210",
+      "mfrSizeCode": "2A",
+      "leadType": "L",
+      "chips": 2,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 2.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2A."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1210",
+      "mfrSizeCode": "1A",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 2.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1A."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1210",
+      "mfrSizeCode": "2A",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 2.5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2A."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1812",
+      "mfrSizeCode": "1C",
+      "leadType": "L",
+      "chips": 1,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 3.2,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1C."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1812",
+      "mfrSizeCode": "2C",
+      "leadType": "L",
+      "chips": 2,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 3.2,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2C."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1812",
+      "mfrSizeCode": "1C",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 3.2,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1C."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1812",
+      "mfrSizeCode": "2C",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 3.2,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2C."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1825",
+      "mfrSizeCode": "1G",
+      "leadType": "L",
+      "chips": 1,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1G."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1825",
+      "mfrSizeCode": "2G",
+      "leadType": "L",
+      "chips": 2,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2G."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1825",
+      "mfrSizeCode": "1G",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1G."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "1825",
+      "mfrSizeCode": "2G",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 4.8,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2G."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2220",
+      "mfrSizeCode": "1H",
+      "leadType": "L",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1H."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2220",
+      "mfrSizeCode": "2H",
+      "leadType": "L",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2H."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2220",
+      "mfrSizeCode": "1H",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1H."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2220",
+      "mfrSizeCode": "2H",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2H."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2225",
+      "mfrSizeCode": "1I",
+      "leadType": "L",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1I."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2225",
+      "mfrSizeCode": "2I",
+      "leadType": "L",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "L-type lead: the frame comes down the end faces of the stack and the foot bends OUTWARD, away from the body, flat on the pad. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2I."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2225",
+      "mfrSizeCode": "1I",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 1I."
+    },
+    {
+      "mfr": "PDC",
+      "series": "FE (Mega cap Stacked)",
+      "size": "2225",
+      "mfrSizeCode": "2I",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": null,
+      "E": {
+        "nom": 1.7,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "A",
+          "T": {
+            "nom": 3,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "B",
+          "T": {
+            "nom": 3.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "C",
+          "T": {
+            "nom": 4.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "D",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "E",
+          "T": {
+            "nom": 5.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "F",
+          "T": {
+            "nom": 6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "G",
+          "T": {
+            "nom": 6.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "H",
+          "T": {
+            "nom": 7.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "J",
+          "T": {
+            "nom": 7.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 8.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "L",
+          "T": {
+            "nom": 9,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "M",
+          "T": {
+            "nom": 9.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "N",
+          "T": {
+            "nom": 10.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "P",
+          "T": {
+            "nom": 10.8,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 11.4,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "R",
+          "T": {
+            "nom": 12,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "S",
+          "T": {
+            "nom": 12.6,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "T",
+          "T": {
+            "nom": 13.2,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "U",
+          "T": {
+            "nom": 1.7,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "V",
+          "T": {
+            "nom": 2.1,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 2.5,
+            "plus": 0.25,
+            "minus": 0.25
+          },
+          "voltages": [],
+          "notes": "Table I code"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+        "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+        "rev": "Mar 2020",
+        "page": 30,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "J-type lead: the frame comes down the end faces and the foot folds INWARD, under the body. E is dimensioned on the foot at the bottom of the drawing (lead foot length on the PCB). The catalog text does not define L; in the drawing the L arrow spans the body across the frame side plates and appears not to include the outward foot of the L-type (read from the drawing, not stated). The catalog gives one L/W/E row per size for all lead types and for 1 or 2 chips. T is not tabulated per size: it is the \"Reference Thickness Description (Table I)\" letter in the part number (PDF p.31 lists codes A-T 3.00-13.20 +-0.35 mm and U-W 1.70/2.10/2.50 +-0.25 mm; the catalog prints no mapping of code to size/voltage/chips, so voltages are empty). No land pattern in the catalog. Chip count/size code in the part number: 2I."
+    },
+    {
+      "mfr": "Murata",
+      "series": "KRM",
+      "size": "1206",
+      "mfrSizeCode": "31",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "W": {
+        "nom": 1.7,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "T": null,
+      "E": {
+        "nom": 0.8,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "extra": {
+        "unlabelled dimension at foot": {
+          "nom": 0.1,
+          "plus": 0.01,
+          "minus": 0.01
+        }
+      },
+      "thickness": [
+        {
+          "code": "F",
+          "T": {
+            "nom": 1.9,
+            "plus": 0.1,
+            "minus": 0.1
+          },
+          "voltages": [
+            25
+          ],
+          "chips": 1,
+          "notes": "X5R 10 uF 25 V"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 2.7,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            25,
+            35,
+            50,
+            100
+          ],
+          "chips": 1,
+          "notes": "X6S 25/35 V, X7R 50/100 V"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 2.7,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            50
+          ],
+          "chips": 1,
+          "L": {
+            "nom": 3.6,
+            "plus": 0.3,
+            "minus": 0.3
+          },
+          "W": {
+            "nom": 1.7,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "notes": "KRM31KR71H225 only: L 3.6"
+        },
+        {
+          "code": "K",
+          "T": {
+            "nom": 2.7,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            100
+          ],
+          "chips": 1,
+          "L": {
+            "nom": 3.7,
+            "plus": 0.3,
+            "minus": 0.3
+          },
+          "W": {
+            "nom": 1.85,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "notes": "KRM31KR72A225 only: L 3.7, W 1.85"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/KRM31_E_PDF_CERAMICCAPACITORSMD",
+        "doc": "KRM series Reference Specification (KRM31), metal terminal type MLCC",
+        "rev": "Jun.20,2025",
+        "page": 5,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Chip code 31 = 3.2 x 1.6 mm chip (EIA 1206); the finished part is larger (3.5 x 1.7). Only a 1-chip type is listed. Drawing (part number list page): feet fold INWARD under the body (J-style; Murata gives no L/J name). The frame runs down both end faces; L is the overall length across the two vertical frame plates (the inward feet lie inside it; the spec does not define L in words, this is read from the drawing). e = metal terminal width, dimensioned at the foot at the bottom of the drawing. An unlabelled 0.1+-0.01 dimension sits beside the foot (listed in extra; meaning not stated). The 2-chip drawing shows two chips stacked in the same frame. No land pattern is given in the spec. "
+    },
+    {
+      "mfr": "Murata",
+      "series": "KR3",
+      "size": "2220",
+      "mfrSizeCode": "55",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 6.1,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 5.3,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "T": null,
+      "E": {
+        "nom": 1.2,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "extra": {
+        "unlabelled dimension at foot": {
+          "nom": 0.1,
+          "plus": 0.01,
+          "minus": 0.01
+        }
+      },
+      "thickness": [
+        {
+          "code": "L",
+          "T": {
+            "nom": 2.8,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            250,
+            450,
+            630
+          ],
+          "chips": 1,
+          "notes": "X7T"
+        },
+        {
+          "code": "Q",
+          "T": {
+            "nom": 3.7,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            250,
+            450,
+            630
+          ],
+          "chips": 1,
+          "notes": "X7T"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/KR355_E_PDF_CERAMICCAPACITORSMD",
+        "doc": "KR3 series Reference Specification (KR355), metal terminal type MLCC",
+        "rev": "Jul.24,2025",
+        "page": 5,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Chip code 55 = 5.7 x 5.0 mm chip (EIA 2220); finished 6.1 x 5.3. High effective capacitance / high ripple series, X7T 250-630 V. Drawing (part number list page): feet fold INWARD under the body (J-style; Murata gives no L/J name). The frame runs down both end faces; L is the overall length across the two vertical frame plates (the inward feet lie inside it; the spec does not define L in words, this is read from the drawing). e = metal terminal width, dimensioned at the foot at the bottom of the drawing. An unlabelled 0.1+-0.01 dimension sits beside the foot (listed in extra; meaning not stated). The 2-chip drawing shows two chips stacked in the same frame. No land pattern is given in the spec. "
+    },
+    {
+      "mfr": "Murata",
+      "series": "KR3",
+      "size": "2220",
+      "mfrSizeCode": "55",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6.1,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 5.3,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "T": null,
+      "E": {
+        "nom": 1.2,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "extra": {
+        "unlabelled dimension at foot": {
+          "nom": 0.1,
+          "plus": 0.01,
+          "minus": 0.01
+        }
+      },
+      "thickness": [
+        {
+          "code": "T",
+          "T": {
+            "nom": 4.8,
+            "plus": 0.2,
+            "minus": 0.2
+          },
+          "voltages": [
+            250,
+            450
+          ],
+          "chips": 2,
+          "notes": "X7T"
+        },
+        {
+          "code": "W",
+          "T": {
+            "nom": 6.4,
+            "plus": 0.3,
+            "minus": 0.3
+          },
+          "voltages": [
+            250,
+            450,
+            630
+          ],
+          "chips": 2,
+          "notes": "X7T"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/KR355_E_PDF_CERAMICCAPACITORSMD",
+        "doc": "KR3 series Reference Specification (KR355), metal terminal type MLCC",
+        "rev": "Jul.24,2025",
+        "page": 5,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Chip code 55 = 5.7 x 5.0 mm chip (EIA 2220); finished 6.1 x 5.3, 2-chip stack. Drawing (part number list page): feet fold INWARD under the body (J-style; Murata gives no L/J name). The frame runs down both end faces; L is the overall length across the two vertical frame plates (the inward feet lie inside it; the spec does not define L in words, this is read from the drawing). e = metal terminal width, dimensioned at the foot at the bottom of the drawing. An unlabelled 0.1+-0.01 dimension sits beside the foot (listed in extra; meaning not stated). The 2-chip drawing shows two chips stacked in the same frame. No land pattern is given in the spec. "
+    },
+    {
+      "mfr": "Murata",
+      "series": "KRM",
+      "size": "2220",
+      "mfrSizeCode": "55",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6.1,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 5.3,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "T": {
+        "nom": 6.4,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "E": {
+        "nom": 1.2,
+        "plus": 0.2,
+        "minus": 0.2
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "W",
+          "T": {
+            "nom": 6.4,
+            "plus": 0.3,
+            "minus": 0.3
+          },
+          "voltages": [
+            35
+          ],
+          "chips": 2,
+          "notes": "KRM55WR7YA476MH01#, X7R 47 uF 35 V"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/2722764.pdf",
+        "doc": "Murata datasheet KRM55WR7YA476MH01#",
+        "rev": "Last updated 2019/01/24",
+        "page": 1,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Read from a single-part datasheet only (2019, no drawing); lead type J and 2 chips are inferred from the KR355 sibling with the same 6.4 mm code W (not stated on the sheet). The KRM55 reference specification could not be downloaded from pim.murata.com. Printed labels: \"L size, W size, T size, Metal terminal width e\". L definition not stated."
+    },
+    {
+      "mfr": "TDK",
+      "series": "CKG (MEGACAP)",
+      "size": "1210",
+      "mfrSizeCode": "CKG32K",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 3.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "W": {
+        "nom": 2.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "T": {
+        "nom": 3.35,
+        "plus": 0.1,
+        "minus": 0.1
+      },
+      "E": {
+        "nom": 0.8,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "335",
+          "T": {
+            "nom": 3.35,
+            "plus": 0.1,
+            "minus": 0.1
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code in the catalog number"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/3815867.pdf",
+        "doc": "TDK commercial grade MEGACAP type CKG series catalog (mlcc_commercial_megacap_en)",
+        "rev": "20221207",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Type CKG32K [3.6x2.6 mm], single type = 1 chip. The EIA size is inferred from the chip family (CKG32=1210, CKG45=1812, CKG57=2220), the catalog prints no EIA code. The catalog calls L \"Product length\", W \"Product width\", T \"Product thickness\", E \"Metal-frame width\"; it does not say whether L includes the frame. The drawing (page 3) shows a metal strip down each end face whose foot folds under the body (J-like; the catalog gives no L/J name, inferred from the picture); E is drawn on the foot at the bottom. Tolerances are stated as typical values. No land pattern or standoff in this catalog. Voltage-to-thickness mapping not extracted. No stacked type is listed for CKG32."
+    },
+    {
+      "mfr": "TDK",
+      "series": "CKG (MEGACAP)",
+      "size": "1812",
+      "mfrSizeCode": "CKG45K",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 3.5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 2.9,
+        "plus": 0.1,
+        "minus": 0.1
+      },
+      "E": {
+        "nom": 1.1,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "290",
+          "T": {
+            "nom": 2.9,
+            "plus": 0.1,
+            "minus": 0.1
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code in the catalog number"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/3815867.pdf",
+        "doc": "TDK commercial grade MEGACAP type CKG series catalog (mlcc_commercial_megacap_en)",
+        "rev": "20221207",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Type CKG45K [5.0x3.5 mm], single type = 1 chip. The EIA size is inferred from the chip family (CKG32=1210, CKG45=1812, CKG57=2220), the catalog prints no EIA code. The catalog calls L \"Product length\", W \"Product width\", T \"Product thickness\", E \"Metal-frame width\"; it does not say whether L includes the frame. The drawing (page 3) shows a metal strip down each end face whose foot folds under the body (J-like; the catalog gives no L/J name, inferred from the picture); E is drawn on the foot at the bottom. Tolerances are stated as typical values. No land pattern or standoff in this catalog. Voltage-to-thickness mapping not extracted. "
+    },
+    {
+      "mfr": "TDK",
+      "series": "CKG (MEGACAP)",
+      "size": "1812",
+      "mfrSizeCode": "CKG45N",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 3.5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "E": {
+        "nom": 1.1,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "500",
+          "T": {
+            "nom": 5,
+            "plus": 0.5,
+            "minus": 0.5
+          },
+          "voltages": [],
+          "chips": 2,
+          "notes": "thickness code in the catalog number"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/3815867.pdf",
+        "doc": "TDK commercial grade MEGACAP type CKG series catalog (mlcc_commercial_megacap_en)",
+        "rev": "20221207",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Type CKG45N [5.0x3.5 mm], stacked type = 2 chips. The EIA size is inferred from the chip family (CKG32=1210, CKG45=1812, CKG57=2220), the catalog prints no EIA code. The catalog calls L \"Product length\", W \"Product width\", T \"Product thickness\", E \"Metal-frame width\"; it does not say whether L includes the frame. The drawing (page 3) shows a metal strip down each end face whose foot folds under the body (J-like; the catalog gives no L/J name, inferred from the picture); E is drawn on the foot at the bottom. Tolerances are stated as typical values. No land pattern or standoff in this catalog. Voltage-to-thickness mapping not extracted. "
+    },
+    {
+      "mfr": "TDK",
+      "series": "CKG (MEGACAP)",
+      "size": "2220",
+      "mfrSizeCode": "CKG57K",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 3.35,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "E": {
+        "nom": 1.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "335",
+          "T": {
+            "nom": 3.35,
+            "plus": 0.15,
+            "minus": 0.15
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code in the catalog number"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/3815867.pdf",
+        "doc": "TDK commercial grade MEGACAP type CKG series catalog (mlcc_commercial_megacap_en)",
+        "rev": "20221207",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Type CKG57K [6.0x5.0 mm], single type = 1 chip. The EIA size is inferred from the chip family (CKG32=1210, CKG45=1812, CKG57=2220), the catalog prints no EIA code. The catalog calls L \"Product length\", W \"Product width\", T \"Product thickness\", E \"Metal-frame width\"; it does not say whether L includes the frame. The drawing (page 3) shows a metal strip down each end face whose foot folds under the body (J-like; the catalog gives no L/J name, inferred from the picture); E is drawn on the foot at the bottom. Tolerances are stated as typical values. No land pattern or standoff in this catalog. Voltage-to-thickness mapping not extracted. "
+    },
+    {
+      "mfr": "TDK",
+      "series": "CKG (MEGACAP)",
+      "size": "2220",
+      "mfrSizeCode": "CKG57N",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "E": {
+        "nom": 1.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "500",
+          "T": {
+            "nom": 5,
+            "plus": 0.5,
+            "minus": 0.5
+          },
+          "voltages": [],
+          "chips": 2,
+          "notes": "thickness code in the catalog number"
+        }
+      ],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.farnell.com/datasheets/3815867.pdf",
+        "doc": "TDK commercial grade MEGACAP type CKG series catalog (mlcc_commercial_megacap_en)",
+        "rev": "20221207",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Type CKG57N [6.0x5.0 mm], stacked type = 2 chips. The EIA size is inferred from the chip family (CKG32=1210, CKG45=1812, CKG57=2220), the catalog prints no EIA code. The catalog calls L \"Product length\", W \"Product width\", T \"Product thickness\", E \"Metal-frame width\"; it does not say whether L includes the frame. The drawing (page 3) shows a metal strip down each end face whose foot folds under the body (J-like; the catalog gives no L/J name, inferred from the picture); E is drawn on the foot at the bottom. Tolerances are stated as typical values. No land pattern or standoff in this catalog. Voltage-to-thickness mapping not extracted. "
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "1210",
+      "mfrSizeCode": "1210",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "W": {
+        "nom": 2.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "T": {
+        "nom": 3.35,
+        "plus": 0.1,
+        "minus": 0.1
+      },
+      "E": {
+        "nom": 0.8,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "FV",
+          "T": {
+            "nom": 3.35,
+            "plus": 0.1,
+            "minus": 0.1
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 1.14,
+        "padY": 1.75,
+        "gap": 0.36,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "1210",
+      "mfrSizeCode": "1210",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 3.5,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "W": {
+        "nom": 2.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "T": {
+        "nom": 6.15,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "E": {
+        "nom": 0.8,
+        "plus": 0.15,
+        "minus": 0.15
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "FW",
+          "T": {
+            "nom": 6.15,
+            "plus": 0.15,
+            "minus": 0.15
+          },
+          "voltages": [],
+          "chips": 2,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 1.14,
+        "padY": 1.75,
+        "gap": 0.36,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "1812",
+      "mfrSizeCode": "1812",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 3.5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 2.65,
+        "plus": 0.35,
+        "minus": 0.35
+      },
+      "E": {
+        "nom": 1.1,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "GP",
+          "T": {
+            "nom": 2.65,
+            "plus": 0.35,
+            "minus": 0.35
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 1.35,
+        "padY": 2.87,
+        "gap": 0.85,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "1812",
+      "mfrSizeCode": "1812",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 3.5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "E": {
+        "nom": 1.1,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "GR",
+          "T": {
+            "nom": 5,
+            "plus": 0.5,
+            "minus": 0.5
+          },
+          "voltages": [],
+          "chips": 2,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 1.35,
+        "padY": 2.87,
+        "gap": 0.85,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "2220",
+      "mfrSizeCode": "2220",
+      "leadType": "J",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 3.5,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "E": {
+        "nom": 1.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "JP",
+          "T": {
+            "nom": 3.5,
+            "plus": 0.3,
+            "minus": 0.3
+          },
+          "voltages": [],
+          "chips": 1,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 2.08,
+        "padY": 4.78,
+        "gap": 0.61,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "KEMET",
+      "series": "KPS (X7R commercial)",
+      "size": "2220",
+      "mfrSizeCode": "2220",
+      "leadType": "J",
+      "chips": 2,
+      "L": {
+        "nom": 6,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "T": {
+        "nom": 5,
+        "plus": 0.5,
+        "minus": 0.5
+      },
+      "E": {
+        "nom": 1.6,
+        "plus": 0.3,
+        "minus": 0.3
+      },
+      "leadThickness": null,
+      "standoff": null,
+      "thickness": [
+        {
+          "code": "JR",
+          "T": {
+            "nom": 5,
+            "plus": 0.5,
+            "minus": 0.5
+          },
+          "voltages": [],
+          "chips": 2,
+          "notes": "thickness code per datasheet Table 2; voltage mapping not extracted"
+        }
+      ],
+      "land": {
+        "padX": 2.08,
+        "padY": 4.78,
+        "gap": 0.61,
+        "notes": "Table 3 median (nominal) land protrusion: C = centre-to-centre, Y = pad length, X = pad width; gap = C - Y"
+      },
+      "landSource": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 9,
+        "retrieved": "2026-11-27"
+      },
+      "source": {
+        "url": "https://assets.rs-online.com/v1698801997/Datasheets/1741f41bf95b13d501b4e2856c361eeb.pdf",
+        "doc": "KEMET KPS Series, X7R Dielectric, 10-250 VDC (Commercial Grade), C1020_X7R_KPS_SMD",
+        "rev": "8/11/2016",
+        "page": 3,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "KEMET lead-frame stack, J lead (the datasheet speaks of the \"inner side of J lead\"). Per the profile drawing the frame runs down both ends and the foot folds INWARD under the body; \"LW Lead Width\" is dimensioned on the foot at the bottom of the profile view (reads as foot length on the PCB despite the name); L is the overall length across the frame side plates (not stated in words, read from the drawing). Height is column \"H\". Do not let solder flow to the inner side of the lead frame. The land is the generic chip-capacitor style pad (courtyard V1 x V2 on page 9). 2016 C1020 revision, may be superseded."
+    },
+    {
+      "mfr": "Knowles",
+      "series": "Syfer X7R Leaded Options",
+      "size": "1812",
+      "mfrSizeCode": "1812",
+      "leadType": "tab",
+      "chips": 1,
+      "L": {
+        "nom": 5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 3.2,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": {
+        "nom": 4.2,
+        "plus": 0,
+        "minus": null
+      },
+      "E": null,
+      "leadThickness": null,
+      "standoff": {
+        "nom": 1,
+        "plus": null,
+        "minus": null
+      },
+      "extra": {
+        "W1 (lead tab width)": {
+          "nom": 3.2,
+          "plus": 0.2,
+          "minus": 0.2
+        },
+        "Lead width L2 & L3 (typical)": {
+          "nom": 0.7,
+          "plus": null,
+          "minus": null
+        }
+      },
+      "thickness": [],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+        "doc": "Knowles Syfer X7R MLCC surface mount datasheet (Leaded Options)",
+        "rev": "Issue 1 (07/05/2025)",
+        "page": 4,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Syfer X7R chip with tab leads, an option on 1812/2220/2225, ordering mounting style code U (\"Leaded Assembly\"). The sheet labels L1 \"(including leads)\". T is \"Max. Thickness\" (single-sided, nom = max). Stand-off 1.0 mm is printed without tolerance. Drawing: a slotted metal tab drops from each end termination and a short foot goes to the board (foot direction is hard to read from the picture, treat as unverified for modelling). L2 & L3 are labelled lead width, W1 is the tab width across the part. Chip count not stated (single chip assumed). Wave soldering not possible for tab/stand-off parts. The separate Knowles X7R Metal Frame J-Lead datasheet was not obtained, so J-lead dimensions are missing. No land pattern in this datasheet."
+    },
+    {
+      "mfr": "Knowles",
+      "series": "Syfer X7R Leaded Options",
+      "size": "2220",
+      "mfrSizeCode": "2220",
+      "leadType": "tab",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 5,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": {
+        "nom": 5.5,
+        "plus": 0,
+        "minus": null
+      },
+      "E": null,
+      "leadThickness": null,
+      "standoff": {
+        "nom": 1,
+        "plus": null,
+        "minus": null
+      },
+      "extra": {
+        "W1 (lead tab width)": {
+          "nom": 5.1,
+          "plus": 0.2,
+          "minus": 0.2
+        },
+        "Lead width L2 & L3 (typical)": {
+          "nom": 0.7,
+          "plus": null,
+          "minus": null
+        }
+      },
+      "thickness": [],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+        "doc": "Knowles Syfer X7R MLCC surface mount datasheet (Leaded Options)",
+        "rev": "Issue 1 (07/05/2025)",
+        "page": 4,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Syfer X7R chip with tab leads, an option on 1812/2220/2225, ordering mounting style code U (\"Leaded Assembly\"). The sheet labels L1 \"(including leads)\". T is \"Max. Thickness\" (single-sided, nom = max). Stand-off 1.0 mm is printed without tolerance. Drawing: a slotted metal tab drops from each end termination and a short foot goes to the board (foot direction is hard to read from the picture, treat as unverified for modelling). L2 & L3 are labelled lead width, W1 is the tab width across the part. Chip count not stated (single chip assumed). Wave soldering not possible for tab/stand-off parts. The separate Knowles X7R Metal Frame J-Lead datasheet was not obtained, so J-lead dimensions are missing. No land pattern in this datasheet."
+    },
+    {
+      "mfr": "Knowles",
+      "series": "Syfer X7R Leaded Options",
+      "size": "2225",
+      "mfrSizeCode": "2225",
+      "leadType": "tab",
+      "chips": 1,
+      "L": {
+        "nom": 6,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "W": {
+        "nom": 6.3,
+        "plus": 0.4,
+        "minus": 0.4
+      },
+      "T": {
+        "nom": 5.5,
+        "plus": 0,
+        "minus": null
+      },
+      "E": null,
+      "leadThickness": null,
+      "standoff": {
+        "nom": 1,
+        "plus": null,
+        "minus": null
+      },
+      "extra": {
+        "W1 (lead tab width)": {
+          "nom": 5.1,
+          "plus": 0.2,
+          "minus": 0.2
+        },
+        "Lead width L2 & L3 (typical)": {
+          "nom": 0.7,
+          "plus": null,
+          "minus": null
+        }
+      },
+      "thickness": [],
+      "land": null,
+      "landSource": null,
+      "source": {
+        "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+        "doc": "Knowles Syfer X7R MLCC surface mount datasheet (Leaded Options)",
+        "rev": "Issue 1 (07/05/2025)",
+        "page": 4,
+        "retrieved": "2026-11-27"
+      },
+      "verified": true,
+      "notes": "Syfer X7R chip with tab leads, an option on 1812/2220/2225, ordering mounting style code U (\"Leaded Assembly\"). The sheet labels L1 \"(including leads)\". T is \"Max. Thickness\" (single-sided, nom = max). Stand-off 1.0 mm is printed without tolerance. Drawing: a slotted metal tab drops from each end termination and a short foot goes to the board (foot direction is hard to read from the picture, treat as unverified for modelling). L2 & L3 are labelled lead width, W1 is the tab width across the part. Chip count not stated (single chip assumed). Wave soldering not possible for tab/stand-off parts. The separate Knowles X7R Metal Frame J-Lead datasheet was not obtained, so J-lead dimensions are missing. No land pattern in this datasheet."
+    }
+  ]
+}

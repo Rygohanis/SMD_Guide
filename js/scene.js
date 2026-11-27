@@ -13,14 +13,14 @@ const THEMES = {
     sheet: '#F4F6F5', ink: '#22272B', ink2: '#59636A', hair: '#CCD3D6',
     redline: '#B3261E', blue: '#2F6C9F',
     sub: '#F6F6F2', coat: '#50585E', term: '#C9D0D4',
-    ceramic: '#D2B88E', mlccTerm: '#C9D0D4', plain: '#ECEEEE',
+    ceramic: '#D2B88E', mlccTerm: '#C9D0D4', plain: '#ECEEEE', frame: '#AEBBC9',
     pcb: '#E4EAEC', pcbEdge: '#A3ACB1',
   },
   dark: { // night drafting
     sheet: '#14191C', ink: '#D8DEE1', ink2: '#97A2A8', hair: '#2A3338',
     redline: '#FF6B5E', blue: '#6FA8DC',
     sub: '#4A5358', coat: '#1D2326', term: '#7E8A90',
-    ceramic: '#6B5A40', mlccTerm: '#7E8A90', plain: '#3A4348',
+    ceramic: '#6B5A40', mlccTerm: '#7E8A90', plain: '#3A4348', frame: '#7C8CA0',
     pcb: '#1E2629', pcbEdge: '#3C484E',
   },
 };
@@ -35,7 +35,8 @@ const SHAPES = new Map();
 
 /**
  * Register a part builder. buildFn(typical, ctx, model) adds meshes to ctx.group.
- * ctx = { pal, group, face(colorKey) -> material, box(w,h,d,x,y,z,material) }
+ * ctx = { pal, group, face(colorKey) -> material, box(w,h,d,x,y,z,material), extrude(pts,depth,material),
+ *         dashed (set true to draw the following edges dashed) }
  */
 export function registerShape(name, buildFn) {
   SHAPES.set(name, buildFn);
@@ -73,6 +74,38 @@ registerShape('chip-mlcc', ({ L, W, H, term }, ctx) => {
     ctx.box(bw - t, H - 2 * t, t, s * (L / 2 - bw / 2 - t / 2), H / 2, -W / 2 + t / 2, mTerm); // side -z
     ctx.box(t, H, W, s * (L / 2 - t / 2), H / 2, 0, mTerm);                          // end face
   }
+});
+
+/* Metal lead frame MLCC ("MegaCap"): 1 or 2 stacked chips between two bent sheet-metal frames.
+ * typical: L, W, H (H = overall height above the PCB), leadType 'L'|'J'|'tab', chips, E (foot length, may be missing),
+ * standoff (PCB to lowest chip, default 0.4), leadThickness (default 0.1), Hindicative (H unknown: dashed vertical edges).
+ * L assumption: L spans the frame's outer plate faces, from the datasheet notes.
+ *  - J: feet fold inward under the body, so they lie inside L.
+ *  - L: the PDC FE notes read L as not including the outward foot, so the feet stick out beyond L by E.
+ *  - tab (Knowles): the sheet states L1 "including leads", so the plates move in and the short outward foot ends at L/2. */
+registerShape('mlcc-leaded', ({ L, W, H, leadType = 'J', chips = 1, E, standoff, leadThickness, Hindicative }, ctx) => {
+  const t = clamp(leadThickness ?? 0.1, 0.04, 0.3);
+  const so = clamp(standoff ?? 0.4, t * 1.5, H * 0.4);
+  const foot = leadType === 'tab' ? clamp(E ?? L * 0.1, 0.2, L * 0.12) : clamp(E ?? L * 0.25, 0.2, L * 0.46);
+  const px = leadType === 'tab' ? L / 2 - foot : L / 2;             // x of the plate's outer face
+  const gap = chips > 1 ? 0.05 : 0;
+  const hc = (H - so - gap * (chips - 1)) / chips;                    // height of one chip
+  const Lc = 2 * (px - t);                                            // chip length between the plates
+  const bw = clamp(Lc * 0.14, 0.1, 0.6);                              // termination band width
+  const mCer = ctx.face('ceramic'), mTerm = ctx.face('mlccTerm'), mFrame = ctx.face('frame');
+  const dash = !!Hindicative;
+  ctx.dashed = dash;
+  for (let i = 0; i < chips; i++) {
+    const y = so + i * (hc + gap) + hc / 2;
+    ctx.box(Lc - 2 * bw, hc, W, 0, y, 0, mCer);
+    for (const sg of [-1, 1]) ctx.box(bw, hc, W, sg * (Lc / 2 - bw / 2), y, 0, mTerm);
+  }
+  // frame profile in x/y, extruded across W; sg mirrors it to the other end
+  const prof = leadType === 'J'
+    ? [[px, 0], [px, H], [px - t, H], [px - t, t], [px - foot, t], [px - foot, 0]]
+    : [[px - t, 0], [px - t, H], [px, H], [px, t], [px + foot, t], [px + foot, 0]];
+  for (const sg of [-1, 1]) ctx.extrude(prof.map(([x, y]) => [sg * x, y]), W, mFrame);
+  ctx.dashed = false;
 });
 
 function plainBox({ L, W, H }, ctx) {
@@ -178,13 +211,28 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
 
   function makeCtx(group) {
     const edgeMat = new THREE.LineBasicMaterial({ color: pal.ink });
+    const dashMat = new THREE.LineDashedMaterial({ color: pal.ink, dashSize: 0.08, gapSize: 0.05 });
+    const edges = (g, ctx, pos) => {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), ctx.dashed ? dashMat : edgeMat);
+      e.position.copy(pos);
+      if (ctx.dashed) e.computeLineDistances();
+      group.add(e);
+    };
     return {
-      pal, group,
+      pal, group, dashed: false,
       face: (key) => new THREE.MeshLambertMaterial({ color: pal[key] ?? pal.plain, ...po }),
       box(w, h, d, x, y, z, mat) {
         const g = new THREE.BoxGeometry(Math.max(w, 1e-4), Math.max(h, 1e-4), Math.max(d, 1e-4));
         const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); group.add(m);
-        const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); e.position.copy(m.position); group.add(e);
+        edges(g, this, m.position);
+      },
+      /* closed x/y polygon extruded along z, centered on z = 0 */
+      extrude(pts, depth, mat) {
+        const sh = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+        const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false });
+        g.translate(0, 0, -depth / 2);
+        const m = new THREE.Mesh(g, mat); group.add(m);
+        edges(g, this, new THREE.Vector3());
       },
     };
   }
@@ -208,18 +256,18 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
     return ls;
   }
 
-  function labelEl(name, value) {
+  function labelEl(name, value, text) {
     const el = document.createElement('div');
     el.style.cssText = `font:700 13px/1 'B612','Barlow Semi Condensed',monospace;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 4px;background:${pal.sheet};color:${pal.ink}`;
     const i = document.createElement('i');
     i.textContent = name;
     i.style.cssText = `font-style:normal;font-weight:400;margin-right:4px;color:${pal.ink2}`;
-    el.append(i, document.createTextNode(f2(value)));
+    el.append(i, document.createTextNode(text ?? f2(value)));
     return el;
   }
 
   /* dimension callout: extension lines, dimension line, open arrowheads, label */
-  function addDim(name, value, p1, p2, off, s, sink) {
+  function addDim(name, value, p1, p2, off, s, sink, text) {
     const offN = off.clone().normalize();
     const A = p1.clone().add(off), B = p2.clone().add(off);
     const pts = [p1.clone().addScaledVector(offN, 0.1 * s), A.clone().addScaledVector(offN, 0.1 * s),
@@ -232,7 +280,7 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
     }
     const g = new THREE.BufferGeometry().setFromPoints(pts);
     sink.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: pal.ink })));
-    const obj = new CSS2DObject(labelEl(name, value));
+    const obj = new CSS2DObject(labelEl(name, value, text));
     obj.position.copy(A.clone().lerp(B, 0.5)).addScaledVector(offN, 0.1 * s);
     sink.add(obj);
   }
@@ -246,6 +294,10 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
     const mx = (k) => env[k]?.max ?? ty[k];
     const Lm = Math.max(mx('L'), ty.L), Wm = Math.max(mx('W'), ty.W), Hm = Math.max(mx('H'), ty.H);
     const s = Math.max(Lm, Wm);                      // characteristic size for offsets
+    const leaded = model.shape === 'mlcc-leaded';
+    // L-type feet stick out beyond L (see the 'mlcc-leaded' builder), so the scene is wider than L
+    const feetOut = leaded && ty.leadType === 'L' ? Math.min(ty.E ?? ty.L * 0.25, ty.L * 0.46) : 0;
+    const Lx = Lm + 2 * feetOut;
 
     /* ---- body */
     const build = SHAPES.get(model.shape);
@@ -275,7 +327,7 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
       padHX = Math.max(padHX, p.gap / 2 + p.padX);
       padHZ = Math.max(padHZ, p.padY / 2);
     }
-    const pcbHX = 1.6 * Math.max(Lm / 2, padHX), pcbHZ = 2 * Math.max(Wm / 2, padHZ);
+    const pcbHX = 1.6 * Math.max(Lx / 2, padHX), pcbHZ = 2 * Math.max(Wm / 2, padHZ);
     {
       const pcbT = 0.06;
       const geo = new THREE.BoxGeometry(pcbHX * 2, pcbT, pcbHZ * 2);
@@ -317,12 +369,21 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
       const { L, W, H } = ty;
       const gap = 0.3 * s;
       addDim('L', L, V(-L / 2, 0, Wm / 2), V(L / 2, 0, Wm / 2), V(0, 0, gap), s, G.dims);
-      addDim('W', W, V(Lm / 2, 0, -W / 2), V(Lm / 2, 0, W / 2), V(gap, 0, 0), s, G.dims);
-      addDim('H', H, V(-Lm / 2, 0, Wm / 2), V(-Lm / 2, H, Wm / 2), V(-gap, 0, gap), s, G.dims);
+      addDim('W', W, V(Lx / 2, 0, -W / 2), V(Lx / 2, 0, W / 2), V(gap, 0, 0), s, G.dims);
+      addDim('H', H, V(-Lx / 2, 0, Wm / 2), V(-Lx / 2, H, Wm / 2), V(-gap, 0, gap), s, G.dims, ty.Hindicative ? 'n/a' : undefined);
     }
 
     /* ---- dims2: termination length callout, one end (resistor a on top / b underneath, MLCC BW) */
-    if (model.shape === 'chip-resistor' || model.shape === 'chip-mlcc') {
+    if (leaded) {
+      // E on the +x foot: J folds inward, L-type points outward, tab foot ends at L/2
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+      const { L, W } = ty, off = V(0, 0, 0.16 * s);
+      const f = ty.E != null ? (ty.leadType === 'tab' ? Math.min(ty.E, L * 0.12) : Math.min(ty.E, L * 0.46)) : 0;
+      if (f > 0) {
+        const [a, b] = ty.leadType === 'L' ? [L / 2, L / 2 + f] : [L / 2 - f, L / 2];
+        addDim('E', ty.E, V(a, 0, W / 2), V(b, 0, W / 2), off, s, G.dims2);
+      }
+    } else if (model.shape === 'chip-resistor' || model.shape === 'chip-mlcc') {
       const V = (x, y, z) => new THREE.Vector3(x, y, z);
       const { L, W, H } = ty, off = V(0, 0, 0.16 * s);
       if (model.shape === 'chip-mlcc') {
@@ -335,7 +396,7 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
     applyPcb();
 
     /* ---- framing: ortho half-height that fits everything for any orbit angle */
-    const hx = Math.max(Lm / 2, padHX), hz = Math.max(Wm / 2, padHZ), hy = Hm / 2;
+    const hx = Math.max(Lx / 2, padHX), hz = Math.max(Wm / 2, padHZ), hy = Hm / 2;
     frame = Math.sqrt(hx * hx + hz * hz + hy * hy) * 1.05;
     controls.target.set(0, Hm / 3, 0);
     updateFrustum();

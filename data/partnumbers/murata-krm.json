@@ -1,0 +1,206 @@
+{
+ "schema": 1,
+ "datasetId": "mlcc-metalframe",
+ "mfr": "Murata",
+ "series": "KRM",
+ "example": "KRM31KR71H225KH01K",
+ "exampleIsVerbatim": true,
+ "examples": [
+  "KRM31KR71H225KH01K",
+  "KRM31FR61E106KH01K",
+  "KRM55WR7YA476MH01L"
+ ],
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "KRM"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Chip dimension (L x W)",
+   "options": [
+    {
+     "code": "31",
+     "value": "1206",
+     "label": "3.2 x 1.6 mm chip (finished part 3.5 x 1.7)"
+    },
+    {
+     "code": "55",
+     "value": "2220",
+     "label": "5.7 x 5.0 mm chip (finished part 6.1 x 5.3), seen only on the single-part datasheet"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "tcode",
+   "type": "enum",
+   "label": "Dimension (T) code",
+   "options": [
+    {
+     "code": "F",
+     "value": "1.9 mm",
+     "label": "1.9 mm"
+    },
+    {
+     "code": "K",
+     "value": "2.7 mm",
+     "label": "2.7 mm"
+    },
+    {
+     "code": "W",
+     "value": "6.4 mm (KRM55 only, 2-chip)",
+     "label": "6.4 mm (KRM55 only, 2-chip)"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "tc",
+   "type": "enum",
+   "label": "Temperature characteristics",
+   "options": [
+    {
+     "code": "C8",
+     "value": "X6S",
+     "label": "X6S"
+    },
+    {
+     "code": "R6",
+     "value": "X5R",
+     "label": "X5R"
+    },
+    {
+     "code": "R7",
+     "value": "X7R",
+     "label": "X7R"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "options": [
+    {
+     "code": "1E",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "YA",
+     "value": "35 V",
+     "label": "35 V"
+    },
+    {
+     "code": "1H",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "2A",
+     "value": "100 V",
+     "label": "100 V"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": ""
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Capacitance tolerance",
+   "options": [
+    {
+     "code": "K",
+     "value": "10%",
+     "label": "10%"
+    },
+    {
+     "code": "M",
+     "value": "20%",
+     "label": "20%"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "spec",
+   "type": "literal",
+   "code": "H01"
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Package",
+   "options": [
+    {
+     "code": "K",
+     "value": "phi330 mm reel, plastic taping",
+     "label": "phi330 mm reel, plastic taping"
+    },
+    {
+     "code": "L",
+     "value": "phi180 mm reel, plastic taping",
+     "label": "phi180 mm reel, plastic taping"
+    }
+   ],
+   "length": 1
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "size": "31",
+    "tcode": "F"
+   },
+   "then": {
+    "tc": [
+     "R6"
+    ],
+    "voltage": [
+     "1E"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "31",
+    "tcode": "K"
+   },
+   "then": {
+    "tc": [
+     "C8",
+     "R7"
+    ]
+   }
+  },
+  {
+   "text": "The T code letters are only documented through the part number list; only combinations listed in the part number list exist. KRM31 is 1 chip type only."
+  }
+ ],
+ "notInPartNumber": [
+  "leadType",
+  "chips"
+ ],
+ "source": {
+  "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/KRM31_E_PDF_CERAMICCAPACITORSMD",
+  "doc": "KRM series Reference Specification (KRM31)",
+  "rev": "Jun.20,2025",
+  "page": 2,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "KRM31 pattern read on spec pp.1-2 and the part list on p.3. The part number does not encode lead type; Murata metal terminals fold inward. KRM55WR7YA476MH01L comes from the 2019 single-part datasheet (https://www.farnell.com/datasheets/2722764.pdf); the KRM55 reference spec was not available, so other KRM55 codes are unknown."
+}

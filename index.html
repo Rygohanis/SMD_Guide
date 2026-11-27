@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMD Guide: chip component outlines compared across makers</title>
-<meta name="description" content="Compare SMD chip resistor and MLCC dimensions, tolerance envelopes and land patterns from seven manufacturers, with IPC-7351B pads.">
+<meta name="description" content="Compare SMD chip resistor and MLCC dimensions, tolerance envelopes and land patterns from leading manufacturers, with IPC-7351B pads.">
 <script>
 /* set the theme before first paint: the saved choice, else light (the OS preference is ignored on purpose) */
 (function(){
@@ -37,7 +37,7 @@
     <header class="head">
       <div class="title">
         <h1>SMD Guide</h1>
-        <p>Chip component outlines from seven manufacturers, drawn to the same scale.</p>
+        <p id="lede">Chip component outlines from leading manufacturers, drawn to the same scale.</p>
       </div>
       <div class="find" id="find">
         <label class="k" for="q">Find a sheet</label>
@@ -51,6 +51,10 @@
         </div>
         <div class="chips" id="chips" aria-live="polite"></div>
         <div class="dsw" id="dsw" role="group" aria-label="Dataset"></div>
+        <div class="vsw" id="vsw-row" hidden>
+          <span class="k" id="vsw-k">Terminal</span>
+          <div class="seg lv" id="vsw" role="group" aria-labelledby="vsw-k"></div>
+        </div>
       </div>
     </header>
 
@@ -133,9 +137,17 @@
           <span class="prod" id="prod"></span>
           <small class="sd" id="prod-sub"></small>
         </div>
+        <div class="tb-cell" id="lead-cell" hidden>
+          <span class="k" id="lead-k">Lead style</span>
+          <div class="seg lv" id="lead-seg" role="group" aria-labelledby="lead-k"></div>
+          <span class="k" id="chips-k" style="margin-top:10px">Stacked chips</span>
+          <div class="seg lv" id="chips-seg" role="group" aria-labelledby="chips-k"></div>
+        </div>
         <div class="tb-cell" id="volt-cell">
-          <label class="k" for="volt">Rated voltage</label>
-          <select id="volt"></select>
+          <div id="volt-ctl">
+            <label class="k" for="volt">Rated voltage</label>
+            <select id="volt"></select>
+          </div>
           <p class="volt-note" id="volt-note"></p>
           <div id="thick"></div>
         </div>

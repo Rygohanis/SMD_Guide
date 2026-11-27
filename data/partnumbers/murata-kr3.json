@@ -1,0 +1,226 @@
+{
+ "schema": 1,
+ "datasetId": "mlcc-metalframe",
+ "mfr": "Murata",
+ "series": "KR3",
+ "example": "KR355LD72E474KH01K",
+ "exampleIsVerbatim": true,
+ "examples": [
+  "KR355LD72E474KH01K",
+  "KR355QD72E105KH01K",
+  "KR355TD72E155MH01K",
+  "KR355WD72E225MH01K"
+ ],
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "KR3"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Chip dimension (L x W)",
+   "options": [
+    {
+     "code": "55",
+     "value": "2220",
+     "label": "5.7 x 5.0 mm chip (finished part 6.1 x 5.3)"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "tcode",
+   "type": "enum",
+   "label": "Dimension (T) code",
+   "options": [
+    {
+     "code": "L",
+     "value": "2.8 mm, 1 chip",
+     "label": "2.8 mm, 1 chip"
+    },
+    {
+     "code": "Q",
+     "value": "3.7 mm, 1 chip",
+     "label": "3.7 mm, 1 chip"
+    },
+    {
+     "code": "T",
+     "value": "4.8 mm, 2 chips",
+     "label": "4.8 mm, 2 chips"
+    },
+    {
+     "code": "W",
+     "value": "6.4 mm, 2 chips",
+     "label": "6.4 mm, 2 chips"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "tc",
+   "type": "enum",
+   "label": "Temperature characteristics",
+   "options": [
+    {
+     "code": "D7",
+     "value": "X7T",
+     "label": "X7T"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "options": [
+    {
+     "code": "2E",
+     "value": "250 V",
+     "label": "250 V"
+    },
+    {
+     "code": "2W",
+     "value": "450 V",
+     "label": "450 V"
+    },
+    {
+     "code": "2J",
+     "value": "630 V",
+     "label": "630 V"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": ""
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Capacitance tolerance",
+   "options": [
+    {
+     "code": "K",
+     "value": "10%",
+     "label": "10%"
+    },
+    {
+     "code": "M",
+     "value": "20%",
+     "label": "20%"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "spec",
+   "type": "literal",
+   "code": "H01"
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Package",
+   "options": [
+    {
+     "code": "K",
+     "value": "phi330 mm reel, plastic taping",
+     "label": "phi330 mm reel, plastic taping"
+    },
+    {
+     "code": "L",
+     "value": "phi180 mm reel, plastic taping",
+     "label": "phi180 mm reel, plastic taping"
+    }
+   ],
+   "length": 1
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "tcode": "L"
+   },
+   "then": {
+    "chips": 1,
+    "tol": [
+     "K"
+    ],
+    "voltage": [
+     "2E",
+     "2W",
+     "2J"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tcode": "Q"
+   },
+   "then": {
+    "chips": 1,
+    "tol": [
+     "K"
+    ],
+    "voltage": [
+     "2E",
+     "2W",
+     "2J"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tcode": "T"
+   },
+   "then": {
+    "chips": 2,
+    "tol": [
+     "M"
+    ],
+    "voltage": [
+     "2E",
+     "2W"
+    ]
+   }
+  },
+  {
+   "if": {
+    "tcode": "W"
+   },
+   "then": {
+    "chips": 2,
+    "tol": [
+     "M"
+    ],
+    "voltage": [
+     "2E",
+     "2W",
+     "2J"
+    ]
+   }
+  }
+ ],
+ "notInPartNumber": [
+  "leadType",
+  "chips"
+ ],
+ "source": {
+  "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/KR355_E_PDF_CERAMICCAPACITORSMD",
+  "doc": "KR3 series Reference Specification (KR355)",
+  "rev": "Jul.24,2025",
+  "page": 2,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Pattern from spec pp.1-2, chip type and tolerance/voltage per T code from the part number list (p.3+). Chip count is implied by the T code (1 chip L/Q, 2 chips T/W)."
+}

@@ -65,7 +65,16 @@ Rectangular chip ≥ 0603: toe J_T = 0.35, heel J_H = 0.00, side J_S = 0.00 mm. 
 Z = L_min + 2J_T + √(C_L² + F² + P²), G = S_max − 2J_H − √(C_S² + F² + P²), X = W_min + 2J_S + √(C_W² + F² + P²).
 
 ## Status (2026-11-27)
-WP0–WP9 done, first public push. Next: WP10 PN engine → WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`).
+WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
+- Makers: + Walsin, PDC (PSA group), and catalog/colors/markers for Murata, Samsung, Knowles, TDK, KEMET.
+- **MLCC metal lead frame** ("MegaCap") option under MLCC: PDC FE, Murata KRM/KR3, TDK CKG, KEMET KPS, Knowles Syfer leaded; L-type / J-type / tab, 1–2 stacked chips, E lead foot. The 3D shape is `mlcc-leaded`.
+- In progress: Murata GRM / Samsung CL / Knowles chip MLCC data.
+Next: WP10 PN engine → WP11 distributor cross-check (needs Mouser/DigiKey keys in `.env`).
+
+### Metal lead frame data limits
+- PDC FE thickness (Table I, 1.45–13.55 mm) isn't mapped to size/stack/voltage, so H is unknown and excluded from stats.
+- L definition: only Knowles states "L including leads". Others were read from drawings. 3D assumptions: J feet inside L; L-type feet extend beyond L by E; tab foot length is indicative.
+- KEMET L-lead stacks (KPS-MCC/MCL) are not covered. Murata KRM44/KRM55 1-chip specs weren't downloadable. Samsung has no metal-frame line.
 
 ## Known data items to resolve
 - KYOCERA AVX MLCC: dimensions in `mlcc.json` come from the **KGM** series datasheet, but `partnumbers/kyocera-avx-x7r.json` is the classic X7R (`08055C104KAT2A`) scheme. Align: re-read the dimensions from X7RDielectric.pdf, or add the KGM PN scheme.

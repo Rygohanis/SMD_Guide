@@ -29,7 +29,11 @@
     {
       "id": "Murata",
       "name": "Murata",
-      "phase": 2
+      "aliases": [
+        "murata manufacturing",
+        "grm",
+        "krm"
+      ]
     },
     {
       "id": "Isabellenhuette",
@@ -56,6 +60,41 @@
         "prosperity"
       ],
       "phase": 2
+    },
+    {
+      "id": "Samsung",
+      "name": "Samsung Electro-Mechanics",
+      "aliases": [
+        "semco",
+        "samsung electro mechanics",
+        "sem"
+      ]
+    },
+    {
+      "id": "Knowles",
+      "name": "Knowles (Syfer / Novacap / DLI)",
+      "aliases": [
+        "syfer",
+        "novacap",
+        "dli",
+        "dielectric labs"
+      ]
+    },
+    {
+      "id": "TDK",
+      "name": "TDK",
+      "aliases": [
+        "megacap",
+        "ckg"
+      ]
+    },
+    {
+      "id": "KEMET",
+      "name": "KEMET",
+      "aliases": [
+        "kps",
+        "yageo kemet"
+      ]
     }
   ],
   "datasets": [
@@ -121,7 +160,8 @@
         "c",
         "ceramic",
         "x7r"
-      ]
+      ],
+      "variantLabel": "Chip"
     },
     {
       "id": "res-thinfilm",
@@ -153,27 +193,85 @@
     },
     {
       "id": "mlcc-metal-frame",
-      "phase": 2,
-      "file": null,
+      "phase": 1,
+      "file": "mlcc.metalframe.json",
       "family": "Passive",
       "category": "Capacitor",
-      "technology": "MLCC leaded / stacked (L/J lead)",
+      "technology": "MLCC metal lead frame",
       "shape": "mlcc-leaded",
       "keywords": [
+        "ckg",
         "fe",
+        "j lead",
+        "j-lead",
         "j-type",
+        "kps",
         "kr3",
         "krm",
+        "l lead",
+        "l-lead",
         "l-type",
+        "lead frame",
         "leaded",
+        "leg",
+        "leg cap",
+        "legs",
         "mega cap",
+        "megacap",
         "metal frame",
+        "metal lead frame",
+        "metal terminal",
         "pdc",
         "psa",
         "stacked",
+        "stackicap",
         "walsin"
       ],
-      "notes": "Phase II: Murata metal-frame (KRM/KR3) and PSA/Walsin group PDC FE stacked caps with L/J/K/B/straight leads (PDC MLCC catalog Mar 2020 p.28)."
+      "notes": "Metal lead frame MLCC (MegaCap): L-type / J-type leads, 1-2 stacked chips. Murata KRM/KR3, TDK CKG, KEMET KPS, PDC FE (PSA), Knowles.",
+      "dims": [
+        "L",
+        "W",
+        "H"
+      ],
+      "parent": "mlcc",
+      "variantLabel": "Metal lead frame",
+      "params": [
+        {
+          "id": "voltage",
+          "label": "Rated voltage",
+          "unit": "V",
+          "values": [
+            6.3,
+            10,
+            16,
+            25,
+            50,
+            100,
+            200,
+            250,
+            500,
+            630,
+            1000
+          ]
+        },
+        {
+          "id": "leadType",
+          "label": "Lead style",
+          "values": [
+            "L",
+            "J",
+            "tab"
+          ]
+        },
+        {
+          "id": "chips",
+          "label": "Stacked chips",
+          "values": [
+            1,
+            2
+          ]
+        }
+      ]
     },
     {
       "id": "sot-23",

@@ -1,0 +1,383 @@
+{
+ "schema": 1,
+ "datasetId": "mlcc-metalframe",
+ "mfr": "PDC",
+ "series": "FE",
+ "example": "FE2HX106K500LFKM",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "FE2HX106K500LFKM"
+ ],
+ "constructedExampleNote": "The catalog prints the template as separate cells: FE | 2H | X | 106 | K | 500 | L | F | K | M (PDC Family | Chip Q'ty and size | Dielectric | Capacitance | Tolerance | Rated voltage | Packaging | Thickness | Control Code | Special Code). The example is those cell values concatenated.",
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "FE"
+  },
+  {
+   "id": "chips",
+   "type": "enum",
+   "label": "Number of chips in stack (first digit)",
+   "options": [
+    {
+     "code": "1",
+     "value": "1",
+     "label": "1 chip"
+    },
+    {
+     "code": "2",
+     "value": "2",
+     "label": "2 chips"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Chip size (second digit)",
+   "options": [
+    {
+     "code": "A",
+     "value": "1210",
+     "label": "1210 (3225)"
+    },
+    {
+     "code": "C",
+     "value": "1812",
+     "label": "1812 (4532)"
+    },
+    {
+     "code": "G",
+     "value": "1825",
+     "label": "1825 (4563)"
+    },
+    {
+     "code": "H",
+     "value": "2220",
+     "label": "2220 (5750)"
+    },
+    {
+     "code": "I",
+     "value": "2225",
+     "label": "2225 (5763)"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Dielectric",
+   "options": [
+    {
+     "code": "N",
+     "value": "C0G",
+     "label": "C0G (NPO)"
+    },
+    {
+     "code": "X",
+     "value": "X7R",
+     "label": "X7R"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": ""
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Tolerance",
+   "options": [
+    {
+     "code": "J",
+     "value": "5%",
+     "label": "+-5 %"
+    },
+    {
+     "code": "K",
+     "value": "10%",
+     "label": "+-10 %"
+    },
+    {
+     "code": "M",
+     "value": "20%",
+     "label": "+-20 %"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "options": [
+    {
+     "code": "500",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "101",
+     "value": "100 V",
+     "label": "100 V"
+    },
+    {
+     "code": "201",
+     "value": "200 V",
+     "label": "200 V"
+    },
+    {
+     "code": "251",
+     "value": "250 V",
+     "label": "250 V"
+    },
+    {
+     "code": "501",
+     "value": "500 V",
+     "label": "500 V"
+    },
+    {
+     "code": "631",
+     "value": "630 V",
+     "label": "630 V"
+    },
+    {
+     "code": "102",
+     "value": "1000 V",
+     "label": "1000 V"
+    }
+   ],
+   "length": 3
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging",
+   "options": [
+    {
+     "code": "B",
+     "value": "Bulk",
+     "label": "Bulk"
+    },
+    {
+     "code": "T",
+     "value": "Tray package",
+     "label": "Tray package"
+    },
+    {
+     "code": "L",
+     "value": "13\" reel, embossed tape",
+     "label": "13\" reel, embossed tape"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "thickness",
+   "type": "enum",
+   "label": "Reference Thickness Description (Table I)",
+   "options": [
+    {
+     "code": "A",
+     "value": "3.00+-0.35 mm",
+     "label": "3.00+-0.35 mm"
+    },
+    {
+     "code": "B",
+     "value": "3.60+-0.35 mm",
+     "label": "3.60+-0.35 mm"
+    },
+    {
+     "code": "C",
+     "value": "4.20+-0.35 mm",
+     "label": "4.20+-0.35 mm"
+    },
+    {
+     "code": "D",
+     "value": "4.80+-0.35 mm",
+     "label": "4.80+-0.35 mm"
+    },
+    {
+     "code": "E",
+     "value": "5.40+-0.35 mm",
+     "label": "5.40+-0.35 mm"
+    },
+    {
+     "code": "F",
+     "value": "6.00+-0.35 mm",
+     "label": "6.00+-0.35 mm"
+    },
+    {
+     "code": "G",
+     "value": "6.60+-0.35 mm",
+     "label": "6.60+-0.35 mm"
+    },
+    {
+     "code": "H",
+     "value": "7.20+-0.35 mm",
+     "label": "7.20+-0.35 mm"
+    },
+    {
+     "code": "J",
+     "value": "7.80+-0.35 mm",
+     "label": "7.80+-0.35 mm"
+    },
+    {
+     "code": "K",
+     "value": "8.40+-0.35 mm",
+     "label": "8.40+-0.35 mm"
+    },
+    {
+     "code": "L",
+     "value": "9.00+-0.35 mm",
+     "label": "9.00+-0.35 mm"
+    },
+    {
+     "code": "M",
+     "value": "9.60+-0.35 mm",
+     "label": "9.60+-0.35 mm"
+    },
+    {
+     "code": "N",
+     "value": "10.20+-0.35 mm",
+     "label": "10.20+-0.35 mm"
+    },
+    {
+     "code": "P",
+     "value": "10.80+-0.35 mm",
+     "label": "10.80+-0.35 mm"
+    },
+    {
+     "code": "Q",
+     "value": "11.40+-0.35 mm",
+     "label": "11.40+-0.35 mm"
+    },
+    {
+     "code": "R",
+     "value": "12.00+-0.35 mm",
+     "label": "12.00+-0.35 mm"
+    },
+    {
+     "code": "S",
+     "value": "12.60+-0.35 mm",
+     "label": "12.60+-0.35 mm"
+    },
+    {
+     "code": "T",
+     "value": "13.20+-0.35 mm",
+     "label": "13.20+-0.35 mm"
+    },
+    {
+     "code": "U",
+     "value": "1.70+-0.25 mm",
+     "label": "1.70+-0.25 mm"
+    },
+    {
+     "code": "V",
+     "value": "2.10+-0.25 mm",
+     "label": "2.10+-0.25 mm"
+    },
+    {
+     "code": "W",
+     "value": "2.50+-0.25 mm",
+     "label": "2.50+-0.25 mm"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "control",
+   "type": "enum",
+   "label": "Control code = lead type",
+   "options": [
+    {
+     "code": "L",
+     "value": "L type lead (foot bends outward)",
+     "label": "L type lead (foot bends outward)"
+    },
+    {
+     "code": "J",
+     "value": "J type lead (foot folds under)",
+     "label": "J type lead (foot folds under)"
+    },
+    {
+     "code": "K",
+     "value": "K type lead (shape not shown in catalog)",
+     "label": "K type lead (shape not shown in catalog)"
+    },
+    {
+     "code": "B",
+     "value": "B type lead (shape not shown in catalog)",
+     "label": "B type lead (shape not shown in catalog)"
+    },
+    {
+     "code": "S",
+     "value": "Straight type lead",
+     "label": "Straight type lead"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "special",
+   "type": "enum",
+   "label": "Special code",
+   "options": [
+    {
+     "code": "M",
+     "value": "Automotive",
+     "label": "Automotive"
+    }
+   ],
+   "optional": true,
+   "length": 1
+  }
+ ],
+ "constraints": [
+  {
+   "text": "Lead type is the Control Code letter near the end (L, J, K, B, S); the part-number page lists L, J, K, B and S, but the dimension table (p.28) only draws L and J."
+  },
+  {
+   "text": "Chip count is the first digit of the \"Chip Q'ty and size\" field, the second character is the size letter. Sizes: FE only 1210, 1812, 1825, 2220, 2225 and dielectrics C0G/X7R, voltages 50-630 V (the voltage legend also lists 102 = 1000 V)."
+  },
+  {
+   "text": "The Table I thickness letter is not tied to size, voltage or chip count anywhere in the catalog; ask PDC for the code of a given capacitance."
+  },
+  {
+   "if": {
+    "dielectric": "N"
+   },
+   "then": {
+    "value.max": 220000
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X"
+   },
+   "then": {
+    "value.max": 47000000
+   }
+  }
+ ],
+ "notInPartNumber": [],
+ "source": {
+  "url": "https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf",
+  "doc": "PDC MLCC catalog, FE Mega cap Stacked Capacitors",
+  "rev": "Mar 2020",
+  "page": 30,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Template and legends read from catalog p.28 (PDF page 30). The value.max constraints are the \"capacitance range (max)\" in the General Electrical Data on the same page (C0G 220 nF max, X7R 47 uF max)."
+}

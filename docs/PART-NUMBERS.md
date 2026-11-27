@@ -191,3 +191,43 @@ Thickness is not in the number; the X7R capacitance table gives thickness symbol
 Decoded example: `1206B104K500CT` = 1206, X7R, 100 nF, +-10 %, 50 V, Cu/Ni/Sn, 7" reel.
 
 Self-check for both: `node tests/pn-selfcheck-psa.mjs`. No part-number files exist for Walsin WR resistors (the WR approval sheets contain no ordering-code section).
+
+
+## MLCC metal lead frame - PDC FE Mega cap Stacked (`FE2HX106K500LFKM` style)
+
+Source: PDC MLCC catalog Mar 2020, p.28 (PDF page 30). Machine-readable: `data/partnumbers/pdc-fe.json`. The joined example is constructed from the printed cells (`FE | 2H | X | 106 | K | 500 | L | F | K | M`).
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Family | `FE` |
+| 2 | Chips + size | first digit = chips in stack (`1`, `2`), second = size: `A` 1210, `C` 1812, `G` 1825, `H` 2220, `I` 2225 |
+| 3 | Dielectric | `N` C0G, `X` X7R |
+| 4 | Capacitance (pF, `pf-3`) | `106` = 10 uF |
+| 5 | Tolerance | `J` 5 %, `K` 10 %, `M` 20 % |
+| 6 | Voltage | `500` 50 V, `101` 100 V, `201` 200 V, `251` 250 V, `501` 500 V, `631` 630 V, `102` 1000 V |
+| 7 | Packaging | `B` bulk, `T` tray, `L` 13" reel |
+| 8 | Thickness (Table I) | `A`-`T` 3.00-13.20 mm (+-0.35), `U`/`V`/`W` 1.70/2.10/2.50 mm (+-0.25) |
+| 9 | Control code = lead type | `L` L-type (outward foot), `J` J-type (foot under body), `K`, `B`, `S` straight |
+| 10 | Special (optional) | `M` automotive |
+
+The catalog does not tie the thickness letter to a size or voltage.
+
+## MLCC metal lead frame - Murata KRM and KR3 (`KRM31KR71H225KH01K`, `KR355LD72E474KH01K`)
+
+Sources: KRM31 reference specification Jun.20,2025 (pp.1-3) and KR355 reference specification Jul.24,2025 (pp.1-3); KRM55 only from a 2019 single-part datasheet. Machine-readable: `data/partnumbers/murata-krm.json`, `murata-kr3.json`.
+
+Pattern: series (`KRM` / `KR3`) + chip size (`31` = 3.2x1.6 chip, `55` = 5.7x5.0 chip) + T code (KRM31: `F` 1.9, `K` 2.7 mm; KR3 55: `L` 2.8, `Q` 3.7, `T` 4.8, `W` 6.4 mm) + temperature char. (`C8` X6S, `R6` X5R, `R7` X7R, `D7` X7T) + voltage (`1E` 25, `YA` 35, `1H` 50, `2A` 100 V; `2E` 250, `2W` 450, `2J` 630 V) + capacitance (`pf-3`) + tolerance (`K`, `M`) + `H01` + package (`K` 330 mm reel, `L` 180 mm reel). The part number has no lead-type segment (Murata metal terminals fold inward); KR3 T codes `L`/`Q` are 1-chip, `T`/`W` are 2-chip.
+
+## MLCC metal lead frame - TDK CKG MEGACAP (`CKG57NC0G2J144K500JH` style)
+
+Source: TDK CKG commercial-grade MEGACAP catalog 20221207, p.4. Machine-readable: `data/partnumbers/tdk-ckg.json`. Pattern: `CKG` + size (`32`, `45`, `57`) + structure (`K` single, `N` stacked) + temperature char. (`C0G X5R X7R X7S X7T`) + voltage (`1C 1E 1V 1H 2A 2E 2W 2J 3A` = 16 ... 1000 V) + capacitance (`pf-3`) + tolerance (`J K M`) + thickness (`290`, `335`, `500`) + packaging (`A`, `J`) + `H`. Thickness is fixed by size and structure. No lead-type segment.
+
+## MLCC metal lead frame - KEMET KPS (`C1210C475M5R1C` style)
+
+Source: KEMET KPS X7R commercial datasheet C1020 (8/11/2016), p.2. Machine-readable: `data/partnumbers/kemet-kps.json`. Pattern: `C` + size (`1210 1812 2220`) + `C` + capacitance (`pf-3`) + tolerance (`K`, `M`; 2-chip only `M`) + voltage (`8` 10, `4` 16, `3` 25, `5` 50, `1` 100, `A` 250 V) + `R` + `1`/`2` (single/double chip) + finish `C`. A C-Spec suffix follows and was not decoded. J lead only.
+
+## MLCC metal lead frame - Knowles Syfer X7R leaded (`2220B1K00104JXTU` style)
+
+Source: Knowles X7R MLCC datasheet Issue 1 (07/05/2025), p.4. Machine-readable: `data/partnumbers/knowles-leaded-x7r.json`. Pattern: size (`1812 2220 2225`) + `B` + voltage (`016`...`630`, `1K0`...`6K0`) + 4-digit capacitance (`0` + `pf-3`, E12) + tolerance + `X` + packaging (`T`, `R`, `B`) + `U` (leaded assembly) + optional suffix (`W031`). The joined example is constructed from printed cells.
+
+Self-check for all of the above, plus cross-checks against `data/mlcc.metalframe.json`: `node tests/pn-selfcheck-metalframe.mjs`.

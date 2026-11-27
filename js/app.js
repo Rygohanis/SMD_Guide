@@ -1,5 +1,5 @@
 // SMD Guide UI: search, URL state, 2D SVG views, title block, wiring to the 3D viewer (scene.js).
-import { loadData, buildIndex, parseQuery, searchSheets, select, stats, ipc7351, IPC_LEVELS, landZ, MFR_ORDER } from './core.js';
+import { loadData, buildIndex, parseQuery, searchSheets, select, stats, ipc7351, IPC_LEVELS, landZ, MFR_ORDER, kindOf, leadedOptions } from './core.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -21,12 +21,21 @@ const MFR = {
   ASJ: { key: 'asj', short: 'ASJ', shape: 'hexagon' },
   Walsin: { key: 'walsin', short: 'Walsin', shape: 'tri-down' },
   PDC: { key: 'pdc', short: 'PDC', shape: 'plus' },
+  Murata: { key: 'murata', short: 'Murata', shape: 'star' },
+  Samsung: { key: 'samsung', short: 'Samsung', shape: 'pentagon' },
+  Knowles: { key: 'knowles', short: 'Knowles', shape: 'tri-right' },
+  TDK: { key: 'tdk', short: 'TDK', shape: 'tri-left' },
+  KEMET: { key: 'kemet', short: 'KEMET', shape: 'bowtie' },
 };
-const DRAW_CODE = { 'res-thickfilm': 'RES', mlcc: 'MLCC' };
+const DRAW_CODE = { 'res-thickfilm': 'RES', mlcc: 'MLCC', 'mlcc-metal-frame': 'MLCC-LF' };
+const LEAD_NAME = { L: 'L-type', J: 'J-type', tab: 'Tab' };
+/* thickness not tied to a size: H indicative drawn in 3D (mm) */
+const H_INDICATIVE = (chips) => 3 + (chips - 1) * 2.5;
+const isLeaded = (sheet) => sheet?.meta?.shape === 'mlcc-leaded';
 const col = (m) => `var(--mfr-${MFR[m]?.key ?? 'koa'})`;
 
 let data, sheets, viewer = null;
-const state = { sheet: null, voltage: null, mfrs: null, layers: new Set(DEFAULT_LAYERS), level: 'B', theme: 'light', view: 'iso' };
+const state = { sheet: null, voltage: null, leadType: null, chips: null, mfrs: null, layers: new Set(DEFAULT_LAYERS), level: 'B', theme: 'light', view: 'iso' };
 let appliedView = 'iso';   // what the 3D viewer currently shows (null after a manual orbit)
 
 /* ------------------------------------------------------------ marks */
@@ -39,6 +48,11 @@ function mark(shape, x, y, r, color, hollow = false) {
     case 'triangle': return `<polygon points="${x},${y - r * 1.1} ${x + r},${y + r * .75} ${x - r},${y + r * .75}"${st}/>`;
     case 'diamond': return `<polygon points="${x},${y - r * 1.15} ${x + r * 1.15},${y} ${x},${y + r * 1.15} ${x - r * 1.15},${y}"${st}/>`;
     case 'tri-down': return `<polygon points="${x},${y + r * 1.1} ${x + r},${y - r * .75} ${x - r},${y - r * .75}"${st}/>`;
+    case 'star': { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .5 : r * 1.2; p.push(`${(x + rr * Math.cos(a)).toFixed(2)},${(y + rr * Math.sin(a)).toFixed(2)}`); } return `<polygon points="${p.join(' ')}"${st}/>`; }
+    case 'pentagon': { const p = []; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; p.push(`${(x + r * 1.1 * Math.cos(a)).toFixed(2)},${(y + r * 1.1 * Math.sin(a)).toFixed(2)}`); } return `<polygon points="${p.join(' ')}"${st}/>`; }
+    case 'tri-right': return `<polygon points="${x + r * 1.1},${y} ${x - r * .75},${y - r} ${x - r * .75},${y + r}"${st}/>`;
+    case 'tri-left': return `<polygon points="${x - r * 1.1},${y} ${x + r * .75},${y - r} ${x + r * .75},${y + r}"${st}/>`;
+    case 'bowtie': return `<polygon points="${x - r},${y - r} ${x + r},${y + r} ${x + r},${y - r} ${x - r},${y + r}"${st}/>`;
     case 'plus': return `<path d="M${x - r * 1.1} ${y}H${x + r * 1.1}M${x} ${y - r * 1.1}V${y + r * 1.1}" style="stroke:${color};stroke-width:2.4;fill:none"/>`;
     case 'hexagon': { const q = r * 1.15, w = q * .866; return `<polygon points="${x},${y - q} ${x + w},${y - q / 2} ${x + w},${y + q / 2} ${x},${y + q} ${x - w},${y + q / 2} ${x - w},${y - q / 2}"${st}/>`; }
     default: return `<circle cx="${x}" cy="${y}" r="${r}"${st}/>`;
@@ -51,19 +65,19 @@ function parseHash() {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, qs = ''] = raw.split('?');
   const [ds, size] = path.split('/');
-  const out = { ds, size, v: null, m: null, layers: null, view: null };
+  const out = { ds, size, v: null, m: null, layers: null, view: null, lead: null, chips: null };
   for (const part of qs.split('&')) {
     const i = part.indexOf('=');
     if (i < 0) continue;
     const k = part.slice(0, i), v = part.slice(i + 1);
-    if (k === 'v') out.v = v; else if (k === 'm') out.m = v; else if (k === 'layers') out.layers = v; else if (k === 'view') out.view = v;
+    if (k === 'v') out.v = v; else if (k === 'm') out.m = v; else if (k === 'layers') out.layers = v; else if (k === 'view') out.view = v; else if (k === 'lead') out.lead = dec(v); else if (k === 'chips') out.chips = v;
   }
   return out;
 }
 const dec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
 
 function defaultVoltage(sheet) {
-  if (!sheet.voltages?.length) return null;
+  if (!sheet.voltages?.length || isLeaded(sheet)) return null;   // leaded: only some makers map voltage, default to all
   return sheet.voltages.reduce((b, v) => (Math.abs(v - 50) < Math.abs(b - 50) ? v : b));
 }
 /* URL/chip voltage → number, null ("all") or the default; MLCC sheets always get a voltage unless "all" is explicit */
@@ -74,6 +88,19 @@ function resolveVoltage(sheet, v) {
   return sheet.voltages.includes(n) ? n : defaultVoltage(sheet);
 }
 
+/* lead style: requested if the sheet has it, else J, else the first available */
+function resolveLead(sheet, v) {
+  const lt = sheet.leadTypes ?? [];
+  if (!lt.length) return null;
+  return lt.includes(v) ? v : lt.includes('J') ? 'J' : lt[0];
+}
+function resolveChips(sheet, v) {
+  const cs = sheet.chips ?? [];
+  if (!cs.length) return null;
+  const n = v == null ? NaN : Number(v);
+  return cs.includes(n) ? n : cs.includes(1) ? 1 : cs[0];
+}
+
 function applyHash() {
   const h = parseHash();
   let sheet = sheets.find((s) => !s.planned && s.id === `${h.ds}/${h.size}`);
@@ -81,6 +108,8 @@ function applyHash() {
   if (!sheet) sheet = sheets.find((s) => s.id === `${DEFAULT.ds}/${DEFAULT.size}`) ?? sheets.find((s) => !s.planned);
   state.sheet = sheet;
   state.voltage = resolveVoltage(sheet, h.v);
+  state.leadType = resolveLead(sheet, h.lead);
+  state.chips = resolveChips(sheet, h.chips);
   const ms = h.m ? h.m.split(',').map(dec).filter((m) => sheet.mfrs.includes(m)) : [];
   state.mfrs = ms.length && ms.length < sheet.mfrs.length ? ms : null;
   state.layers = h.layers != null ? new Set(h.layers.split(',').filter((l) => LAYER_KEYS.includes(l))) : new Set(DEFAULT_LAYERS);
@@ -88,8 +117,10 @@ function applyHash() {
   render();
 }
 
-function buildHash(sheet, { voltage, mfrs, layers, view }) {
+function buildHash(sheet, { voltage, mfrs, layers, view, leadType, chips }) {
   const q = [];
+  if (leadType) q.push(`lead=${encodeURIComponent(leadType)}`);
+  if (chips) q.push(`chips=${chips}`);
   if (voltage != null) q.push(`v=${voltage}`);
   else if (sheet.voltages?.length) q.push('v=all');
   if (mfrs?.length) q.push(`m=${mfrs.map(encodeURIComponent).join(',')}`);
@@ -106,7 +137,8 @@ function openSheet(sheet, parsed) {
   const voltage = resolveVoltage(sheet, parsed?.voltage);
   const ms = (parsed?.mfrs ?? []).filter((m) => sheet.mfrs.includes(m));
   const mfrs = ms.length && ms.length < sheet.mfrs.length ? ms : null;
-  const h = buildHash(sheet, { voltage, mfrs, layers: state.layers, view: state.view });
+  const leadType = resolveLead(sheet, parsed?.leadType ?? parsed?.lead), chips = resolveChips(sheet, parsed?.chipCount ?? parsed?.chips);
+  const h = buildHash(sheet, { voltage, mfrs, layers: state.layers, view: state.view, leadType, chips });
   if (location.hash !== h) history.pushState(null, '', h);
   applyHash();
 }
@@ -114,7 +146,10 @@ function openSheet(sheet, parsed) {
 /* ------------------------------------------------------------ derived data */
 function context() {
   const sheet = state.sheet;
-  const recs = select(data, sheet.datasetId, sheet.size, { voltage: state.voltage });
+  const leaded = isLeaded(sheet);
+  const recs = select(data, sheet.datasetId, sheet.size, { voltage: state.voltage, leadType: leaded ? state.leadType : null, chips: leaded ? state.chips : null })
+    // a maker that maps thickness to voltage has no class at this voltage: no data (H would otherwise read as "unknown")
+    .map((r) => (r.voltageMapped && state.voltage != null && !r.options.length ? { ...r, unavailable: true } : r));
   const usable = recs.filter((r) => !r.unavailable);
   let act = usable.filter((r) => state.mfrs == null || state.mfrs.includes(r.mfr));
   let reset = false;
@@ -129,6 +164,7 @@ function mfrColors() {
 }
 
 function viewerModel(c) {
+  if (isLeaded(c.sheet)) return leadedModel(c);
   if (!c.act.length || !c.st.L || !c.st.W || !c.st.H) return null;
   const colors = mfrColors();
   const termNom = avg(c.act.map((r) => r.term?.nom).filter((v) => v != null));
@@ -147,8 +183,35 @@ function viewerModel(c) {
   };
 }
 
+/* metal lead frame MLCC: same contract plus lead style, stack, E, standoff, lead thickness.
+   When no selected record has an H (PDC thickness codes are not tied to size) the body is drawn at an indicative height. */
+function leadedModel(c) {
+  if (!c.act.length || !c.st.L || !c.st.W) return null;
+  const colors = mfrColors();
+  const nomOf = (k) => { const v = c.act.map((r) => r[k]?.nom).filter((x) => x != null); return v.length ? avg(v) : undefined; };
+  const ind = !c.st.H;
+  const H = ind ? H_INDICATIVE(state.chips ?? 1) : c.st.H.avgNom;
+  const envH = ind ? { min: null, max: H } : { min: c.st.H.minOfMins, max: c.st.H.maxOfMaxes };
+  const env = (d) => ({ min: c.st[d].minOfMins, max: c.st[d].maxOfMaxes });
+  const partial = (d) => !!(c.st[d].someMaxOnly && c.st[d].minOfMins != null);
+  const pads = c.act.filter((r) => r.land).map((r) => ({ mfr: r.mfr, color: colors[r.mfr], padX: r.land.padX, padY: r.land.padY, gap: r.land.gap }));
+  return {
+    shape: c.sheet.meta.shape,
+    typical: {
+      L: c.st.L.avgNom, W: c.st.W.avgNom, H, term: nomOf('term') ?? 0, termTop: 0,
+      leadType: state.leadType, chips: state.chips ?? 1, E: nomOf('term'), standoff: nomOf('standoff'), leadThickness: nomOf('leadThickness'),
+      Hindicative: ind,
+    },
+    envelope: { L: env('L'), W: env('W'), H: envH, partialMin: { L: partial('L'), W: partial('W'), H: ind || partial('H') } },
+    outlines: c.act.map((r) => ({ mfr: r.mfr, color: colors[r.mfr], L: r.L.nom, W: r.W.nom, H: r.H?.nom ?? H })),
+    pads: { mfr: pads, ipc: null },
+    labels: true,
+  };
+}
+
 /* IPC pads from a synthetic record spanning the selected makers' envelope */
 function ipcFor(c) {
+  if (isLeaded(c.sheet)) return null;   // the IPC-7351B chip formula does not apply to leaded parts
   if (!c.act.length || !c.st.L || !c.st.W) return null;
   const terms = c.act.map((r) => r.term).filter(Boolean);
   if (!terms.length || terms.some((t) => t.min == null)) return null;
@@ -178,9 +241,23 @@ function render() {
 const datasetName = (meta) => `${meta.technology} ${meta.category.toLowerCase()}`;
 
 /* ---- dataset switch (under the search field) */
+/* top level = live datasets without a parent; datasets with `parent` are variants shown in a second switch */
+const topOf = (meta) => meta.parent ?? meta.id;
 function renderDatasetSwitch() {
   const live = data.catalog.datasets.filter((d) => data.datasets[d.id]);
-  $('#dsw').innerHTML = live.map((d) => `<button type="button" data-ds="${d.id}" aria-pressed="${d.id === state.sheet.datasetId}">${esc(datasetName(d))}</button>`).join('');
+  const top = topOf(state.sheet.meta);
+  $('#dsw').innerHTML = live.filter((d) => !d.parent).map((d) => `<button type="button" data-ds="${d.id}" aria-pressed="${d.id === top}">${esc(datasetName(d))}</button>`).join('');
+  const variants = live.filter((d) => d.id === top || d.parent === top);
+  $('#vsw-row').hidden = variants.length < 2;
+  $('#vsw').innerHTML = variants.length < 2 ? '' : variants.map((d) => `<button type="button" data-ds="${d.id}" aria-pressed="${d.id === state.sheet.datasetId}">${esc(d.variantLabel ?? d.technology)}</button>`).join('');
+}
+/* sheet of a dataset nearest in body length to `size` (same size when it exists) */
+function nearestSheet(datasetId, size) {
+  const list = sheets.filter((s) => !s.planned && s.datasetId === datasetId);
+  const exact = list.find((s) => s.size === size);
+  if (exact || !list.length) return exact ?? list[0];
+  const len = (sz) => data.eia.sizes.find((e) => e.imperial === sz)?.L ?? 0, want = len(size);
+  return list.reduce((b, s) => (Math.abs(len(s.size) - want) < Math.abs(len(b.size) - want) ? s : b));
 }
 
 /* ---- tuning dial: zoomable length scale (1x to 6x), the visible window is [lo, lo + span] mm */
@@ -290,15 +367,31 @@ function drawDial(animate) {
 /* ---- title block */
 function renderTitleBlock(c) {
   const { sheet, recs } = c, meta = sheet.meta, ds = data.datasets[sheet.datasetId];
-  const hasV = !!meta.params?.some((p) => p.id === 'voltage');
-  $('#drawno').textContent = `SMD-${DRAW_CODE[meta.id] ?? meta.id.toUpperCase()}-${sheet.size}${hasV ? (state.voltage != null ? `-${state.voltage}V` : '-ALL') : ''}`;
+  const leaded = isLeaded(sheet);
+  const hasParamV = !!meta.params?.some((p) => p.id === 'voltage');
+  const hasV = hasParamV && (!leaded || sheet.voltages.length > 0);   // leaded: only when a maker maps thickness to voltage
+  const stackTag = leaded ? `-${state.leadType === 'tab' ? 'T' : state.leadType}${state.chips}` : '';
+  $('#drawno').textContent = `SMD-${DRAW_CODE[meta.id] ?? meta.id.toUpperCase()}-${sheet.size}${stackTag}${hasV ? (state.voltage != null ? `-${state.voltage}V` : '-ALL') : ''}`;
   $('#prod').textContent = datasetName(meta);
   $('#prod-sub').textContent = `Size ${sheet.size} / ${sheet.metric}M · ${sheet.mfrs.length} makers`;
   $('#gen').textContent = ds.generated;
   $('#gen2').textContent = ds.generated;
 
+  const lc = $('#lead-cell');
+  lc.hidden = !leaded;
+  if (leaded) {
+    const opt = leadedOptions(data, sheet.datasetId, sheet.size);
+    const has = (lt, n) => ds.parts.some((p) => p.size === sheet.size && p.leadType === lt && (p.chips ?? 1) === n);
+    $('#lead-seg').innerHTML = opt.leadTypes.map((l) => `<button type="button" data-lead="${esc(l)}" aria-pressed="${l === state.leadType}">${LEAD_NAME[l] ?? esc(l)}</button>`).join('');
+    $('#chips-seg').innerHTML = opt.chips.map((n) => `<button type="button" data-chips="${n}" aria-pressed="${n === state.chips}"${has(state.leadType, n) ? '' : ' disabled title="Not available for this lead style"'}>${n}</button>`).join('');
+  }
   const vc = $('#volt-cell');
-  vc.hidden = !hasV;
+  vc.hidden = !hasV && !leaded;
+  $('#volt-ctl').hidden = !hasV;
+  if (leaded && !hasV) {
+    $('#volt-note').textContent = 'Thickness not mapped to voltage by these makers';
+    $('#thick').innerHTML = '';
+  }
   if (hasV) {
     const sel = $('#volt');
     sel.innerHTML = `<option value="all"${state.voltage == null ? ' selected' : ''}>All (envelope of every thickness class)</option>` + sheet.voltages.map((v) => `<option value="${v}"${v === state.voltage ? ' selected' : ''}>${v} V</option>`).join('');
@@ -308,26 +401,30 @@ function renderTitleBlock(c) {
       : hs
       ? `At <strong>${state.voltage} V</strong>, ${sheet.size} height is <strong>${hs.minOfMins != null ? hs.minOfMins.toFixed(2) + '–' : '≤ '}${hs.maxOfMaxes.toFixed(2)}</strong> mm across the selected makers.${c.reset ? ' <em>Maker filter was reset: none of the selected makers has data at this voltage.</em>' : ''}`
       : `No maker in this data publishes ${sheet.size} parts rated ${state.voltage} V.`;
-    $('#thick').innerHTML = recs.filter((r) => r.options.length).map((r) => `<div class="th-row"><span class="w" style="color:${col(r.mfr)}">${esc(MFR[r.mfr]?.short ?? r.mfr)}</span>${r.options.map((o) => `<span class="c" title="${esc(o.notes)}">${esc(o.code)} <i>${o.T.maxOnly ? '≤' : ''}${o.T.nom.toFixed(2)}</i></span>`).join('')}</div>`).join('')
+    $('#thick').innerHTML = recs.filter((r) => r.options.length && !r.Hunknown).map((r) => `<div class="th-row"><span class="w" style="color:${col(r.mfr)}">${esc(recLabel(r, recs))}</span>${r.options.map((o) => `<span class="c" title="${esc(o.notes)}">${esc(o.code)} <i>${o.T.maxOnly ? '≤' : ''}${o.T.nom.toFixed(2)}</i></span>`).join('')}</div>`).join('')
       || '';
   }
 
-  const byMfr = Object.fromEntries(recs.map((r) => [r.mfr, r]));
   const actSet = new Set(c.act.map((r) => r.mfr));
-  const onlyOne = c.act.length === 1;
-  $('#plist').innerHTML = MFR_ORDER.map((m) => {
-    const r = byMfr[m], has = r && !r.unavailable;
-    const sub = !r ? 'no data' : r.unavailable ? `no data at ${state.voltage} V` : esc(r.series);
-    if (!has) {
-      return `<li class="nodata" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(m)}</span><span class="sr">${sub}</span></span><span></span></label></li>`;
-    }
+  const onlyOne = actSet.size === 1;
+  /* one row per record; a maker with several series in this sheet gets "Maker SERIES" rows that share one toggle */
+  $('#plist').innerHTML = MFR_ORDER.flatMap((m) => {
+    const rs = recs.filter((r) => r.mfr === m);
+    if (!rs.length) return [`<li class="nodata" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(m)}</span><span class="sr">no data</span></span><span></span></label></li>`];
     const on = actSet.has(m);
-    return `<li class="${on ? '' : 'off'}" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(m)}</span><span class="sr">${sub}</span></span>
-      <input type="checkbox" data-mfr="${esc(m)}"${on ? ' checked' : ''}${on && onlyOne ? ' disabled' : ''} aria-label="Show ${esc(m)}"></label></li>`;
+    return rs.map((r) => {
+      if (r.unavailable) return `<li class="nodata" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(recLabel(r, recs))}</span><span class="sr">no data at ${state.voltage} V</span></span><span></span></label></li>`;
+      return `<li class="${on ? '' : 'off'}" data-m="${esc(m)}"><label>${markSvgBig(m)}<span><span class="nm">${esc(recLabel(r, recs))}</span><span class="sr">${esc(r.series)}</span></span>
+      <input type="checkbox" data-mfr="${esc(m)}"${on ? ' checked' : ''}${on && onlyOne ? ' disabled' : ''} aria-label="Show ${esc(recLabel(r, recs))}"></label></li>`;
+    });
   }).join('');
   $('[data-theme-set="light"]').setAttribute('aria-pressed', String(state.theme === 'light'));
   $('[data-theme-set="dark"]').setAttribute('aria-pressed', String(state.theme === 'dark'));
 }
+/* "Murata KRM" when the maker has several records in the sheet, else just the maker */
+const seriesTag = (r) => String(r.series).split(/[\s(]/)[0];
+const mfrCount = (r, rows) => rows.filter((x) => x.mfr === r.mfr).length;
+const recLabel = (r, rows) => `${MFR[r.mfr]?.short ?? r.mfr}${mfrCount(r, rows) > 1 ? ' ' + seriesTag(r) : ''}`;
 const markSvgBig = (m) => `<svg width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" style="stroke:var(--ink2)"/>${mark(MFR[m]?.shape, 13, 13, 5, col(m))}</svg>`;
 
 /* ---- View A */
@@ -369,8 +466,10 @@ async function initViewer() {
 /* ---- dimension schedule */
 function renderSched(c) {
   const shape = c.sheet.meta.shape;
-  const extra = shape === 'chip-resistor' ? [['termTop', 'a'], ['term', 'b']] : shape === 'chip-mlcc' ? [['term', 'BW']] : [];
-  const tst = extra.length ? stats(c.act, ['term', 'termTop']) : {};
+  const leaded = shape === 'mlcc-leaded';
+  const extra = shape === 'chip-resistor' ? [['termTop', 'a'], ['term', 'b']] : shape === 'chip-mlcc' ? [['term', 'BW']]
+    : leaded ? [['term', 'E'], ['standoff', 'Standoff'], ['leadThickness', 'Lead t']].filter(([k], i) => i === 0 || c.act.some((r) => r[k])) : [];
+  const tst = extra.length ? stats(c.act, ['term', 'termTop', 'standoff', 'leadThickness']) : {};
   const row = (s, name, optional) => {
     if (!s) return optional ? `<tr class="ext"><td class="dim">${name}</td><td colspan="4" style="text-align:left;font-family:var(--sans)">Not published</td></tr>` : `<tr><td class="dim">${name}</td><td colspan="4" style="text-align:left;font-family:var(--sans)">No data for this selection</td></tr>`;
     const lo = s.minOfMins != null ? f2(s.minOfMins) : '–';
@@ -378,17 +477,20 @@ function renderSched(c) {
     const star = s.someMaxOnly && s.minOfMins != null ? '<span title="Min of makers that publish a minimum" style="color:var(--ink2)">*</span>' : '';
     return `<tr${optional ? ' class="ext"' : ''}><td class="dim">${name}</td><td>${f2(s.avgNom)}</td><td class="lo">${lo}${star}</td><td class="hi">${f2(s.maxOfMaxes)}</td><td>${width}</td></tr>`;
   };
-  const rows = [...['L', 'W', 'H'].map((d) => row(c.st[d], d, false)), ...extra.map(([k, name]) => row(tst[k], name, true))];
+  const hRow = leaded && !c.st.H && c.act.length
+    ? '<tr><td class="dim">H</td><td colspan="4" style="text-align:left;font-family:var(--sans)">&mdash; <span style="color:var(--ink2)">see thickness code (not tied to size)</span></td></tr>' : null;
+  const rows = [...['L', 'W', 'H'].map((d) => (d === 'H' && hRow ? hRow : row(c.st[d], d, false))), ...extra.map(([k, name]) => row(tst[k], name, true))];
   $('#sched tbody').innerHTML = rows.join('');
   const mo = ['L', 'W', 'H'].some((d) => c.st[d]?.someMaxOnly && c.st[d].minOfMins != null);
-  const tn = extra.length ? (shape === 'chip-resistor' ? ' a = top electrode length, b = bottom electrode length.' : ' BW = termination band width.') : '';
+  const tn = extra.length ? (shape === 'chip-resistor' ? ' a = top electrode length, b = bottom electrode length.' : leaded ? ' E = lead foot length on the PCB.' : ' BW = termination band width.') : '';
   $('#sched-note').textContent = `A footprint that fits every selected part has to clear the max-of-maxes column. Red values set the tolerance envelope in View A.${tn}${mo ? ' * min of makers that publish a minimum; others give max only' : ''}`;
 }
 
 /* ---- Detail B: land pattern, top view, fixed 50 px per mm */
 function renderLand(c) {
   const K = 50, Wd = 400;
-  const ipc = ipcFor(c);
+  const ipc = ipcFor(c), leaded = isLeaded(c.sheet);
+  document.querySelector('.ipc-bar').hidden = leaded;
   $('#ipc-seg').innerHTML = Object.keys(IPC_LEVELS).map((l) => `<button type="button" data-level="${l}" aria-pressed="${l === state.level}" title="${IPC_LEVELS[l].name}">${l}</button>`).join('');
   const withLand = c.usable.filter((r) => r.land);
   const pads = [...withLand.map((r) => r.land), ...(ipc ? [ipc] : [])];
@@ -413,7 +515,7 @@ function renderLand(c) {
     s += `<line x1="${xl}" x2="${xr}" y1="${zy}" y2="${zy}" style="stroke:var(--ink)" stroke-width=".7" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
     s += `<rect x="${cx - 52}" y="${zy - 8}" width="104" height="16" style="fill:var(--sheet)"/><text x="${cx}" y="${zy + 4}" text-anchor="middle" font-family="B612" font-size="11" font-weight="700" style="fill:var(--ink)">Z ${fIpc(Z)} (IPC ${state.level})</text>`;
   } else {
-    s += `<text x="${cx}" y="${Hd - 8}" text-anchor="middle" font-size="12" style="fill:var(--ink2)">IPC pads need min and max for L, W and termination. Not computable here.</text>`;
+    s += `<text x="${cx}" y="${Hd - 8}" text-anchor="middle" font-size="12" style="fill:var(--ink2)">${leaded ? 'IPC-7351B chip formula n/a for leaded parts.' : 'IPC pads need min and max for L, W and termination. Not computable here.'}</text>`;
   }
   s += '</svg>';
   $('#land-svg').innerHTML = s;
@@ -421,11 +523,11 @@ function renderLand(c) {
 
   const act = new Set(c.act.map((r) => r.mfr));
   const rows = c.usable.map((r) => r.land
-    ? `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(MFR[r.mfr]?.short ?? r.mfr)}</td><td>${f2(r.land.padX)}</td><td>${f2(r.land.padY)}</td><td>${f2(r.land.gap)}</td><td>${f2(landZ(r.land))}</td></tr>`
-    : `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(MFR[r.mfr]?.short ?? r.mfr)}</td><td class="np" colspan="4">not published</td></tr>`);
+    ? `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(recLabel(r, c.usable))}</td><td>${f2(r.land.padX)}</td><td>${f2(r.land.padY)}</td><td>${f2(r.land.gap)}</td><td>${f2(landZ(r.land))}</td></tr>`
+    : `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(recLabel(r, c.usable))}</td><td class="np" colspan="4">not published</td></tr>`);
   const ipcRow = ipc
     ? `<tr class="ipc"><td>IPC-7351B ${state.level}</td><td>${fIpc(ipc.padX)}</td><td>${fIpc(ipc.padY)}</td><td>${fIpc(ipc.gap)}</td><td>${fIpc(landZ(ipc))}</td></tr>`
-    : `<tr class="ipc"><td>IPC-7351B ${state.level}</td><td class="np" colspan="4">not computable</td></tr>`;
+    : `<tr class="ipc"><td>IPC-7351B</td><td class="np" colspan="4">${leaded ? 'IPC-7351B chip formula n/a for leaded parts' : 'not computable'}</td></tr>`;
   $('#landt').innerHTML = `<thead><tr><th scope="col">Maker</th><th scope="col">padX</th><th scope="col">padY</th><th scope="col">gap</th><th scope="col">Z</th></tr></thead><tbody>${rows.join('')}${ipcRow}</tbody>`;
 }
 
@@ -444,7 +546,8 @@ function renderZones(c) {
     let lo = Math.min(...all), hi = Math.max(...all);
     if (env) { lo = Math.min(lo, env.minOfMins ?? lo); hi = Math.max(hi, env.maxOfMaxes); }
     const padv = Math.max((hi - lo) * 0.14, 0.04); lo -= padv; hi += padv;
-    const Wd = 300, left = 56, right = 14, top = 24, rowH = 25, n = rows.length;
+    const lab = (r) => recLabel(r, rows);
+    const Wd = 300, left = Math.max(56, Math.max(...rows.map((r) => lab(r).length)) * 6.4 + 6), right = 14, top = 24, rowH = 25, n = rows.length;
     const H = top + n * rowH + 30, axisY = top + n * rowH + 8;
     const x = (v) => left + (v - lo) / (hi - lo) * (Wd - left - right);
     let s = `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${d} range per manufacturer">`;
@@ -457,9 +560,9 @@ function renderZones(c) {
     }
     rows.forEach((r, i) => {
       const v = r[d], y = top + i * rowH + rowH / 2, color = col(r.mfr), on = act.has(r.mfr);
-      const tip = `${r.mfr}: ${v.min != null ? v.min.toFixed(2) + ' / ' : '≤ '}${v.nom.toFixed(2)} / ${v.max.toFixed(2)} mm`;
+      const tip = `${lab(r)}: ${v.min != null ? v.min.toFixed(2) + ' / ' : '≤ '}${v.nom.toFixed(2)} / ${v.max.toFixed(2)} mm`;
       s += `<g opacity="${on ? 1 : .28}"><title>${esc(tip)}</title>`;
-      s += `<text x="0" y="${y + 4}" font-family="Barlow Semi Condensed" font-size="12" style="fill:var(--ink2)">${esc(MFR[r.mfr]?.short ?? r.mfr)}</text>`;
+      s += `<text x="0" y="${y + 4}" font-family="Barlow Semi Condensed" font-size="12" style="fill:var(--ink2)">${esc(lab(r))}</text>`;
       if (v.maxOnly) {
         s += `<line x1="${x(v.max)}" x2="${x(v.max)}" y1="${y - 6}" y2="${y + 6}" style="stroke:${color}" stroke-width="1.6"/>`;
         s += `<text x="${x(v.max) - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="700" style="fill:${color}">≤</text>`;
@@ -495,8 +598,17 @@ function dimHtml(r, d) {
   }
   return tolHtml(r[d]);
 }
+/* H not tied to size (record has thickness codes but no size mapping): text + compact, collapsible code list */
+function hUnknownHtml(r) {
+  const codes = r.options.map((o) => `<span title="${esc(o.notes)}">${esc(o.code)} ${o.T.maxOnly ? '≤' : ''}${o.T.nom.toFixed(2)}</span>`);
+  const list = codes.length > 6
+    ? `<details><summary>${codes.length} thickness codes</summary><div class="cs">${codes.join('')}</div></details>`
+    : codes.length ? `<div class="cs">${codes.join('')}</div>` : '';
+  return `<span class="hunk">H: see thickness code (not tied to size)${list}</span>`;
+}
 function hHtml(r) {
   if (r.unavailable) return '–';
+  if (r.Hunknown) return hUnknownHtml(r);
   if (r.options?.length > 1) return `${r.H.min != null ? r.H.min.toFixed(2) + '–' : '≤ '}${r.H.max.toFixed(2)}`;
   return tolHtml(r.H);
 }
@@ -508,13 +620,18 @@ const padCell = (l) => (l ? `${f2(l.padX)}×${f2(l.padY)}, ${f2(l.gap)}` : '—'
 function renderTable(c) {
   const act = new Set(c.act.map((r) => r.mfr));
   const shape = c.sheet.meta.shape;
-  const ext = shape === 'chip-resistor' ? ['a', 'b'] : shape === 'chip-mlcc' ? ['BW'] : [];
-  const extTd = (r) => (shape === 'chip-resistor' ? `<td class="n">${termCell(r.termTop)}</td><td class="n">${termCell(r.term)}</td>` : shape === 'chip-mlcc' ? `<td class="n">${termCell(r.term)}</td>` : '');
-  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th><th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${e === 'a' ? 'Top electrode length' : e === 'b' ? 'Bottom electrode length' : 'Termination band width'}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th><th scope="col">Notes</th></tr>`;
+  const leaded = shape === 'mlcc-leaded';
+  const hasSo = leaded && c.recs.some((r) => r.standoff), hasLt = leaded && c.recs.some((r) => r.leadThickness);
+  const ext = shape === 'chip-resistor' ? ['a', 'b'] : shape === 'chip-mlcc' ? ['BW'] : leaded ? ['E', ...(hasSo ? ['Standoff'] : []), ...(hasLt ? ['Lead t'] : [])] : [];
+  const extTd = (r) => (shape === 'chip-resistor' ? `<td class="n">${termCell(r.termTop)}</td><td class="n">${termCell(r.term)}</td>` : shape === 'chip-mlcc' ? `<td class="n">${termCell(r.term)}</td>`
+    : leaded ? `<td class="n">${termCell(r.term)}</td>${hasSo ? `<td class="n">${termCell(r.standoff)}</td>` : ''}${hasLt ? `<td class="n">${termCell(r.leadThickness)}</td>` : ''}` : '');
+  const extTitle = { a: 'Top electrode length', b: 'Bottom electrode length', BW: 'Termination band width', E: 'Lead foot length on the PCB', Standoff: 'Gap between PCB and ceramic body', 'Lead t': 'Metal frame sheet thickness' };
+  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th>${leaded ? '<th scope="col" title="Lead style and stacked chips">Lead</th>' : ''}<th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${extTitle[e]}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th><th scope="col">Notes</th></tr>`;
   $('#pdt tbody').innerHTML = c.recs.map((r) => {
-    const noteText = [r.notes, ...r.options.filter((o) => o.notes).map((o) => `${o.code}: ${o.notes}`)].filter(Boolean).join('\n');
+    const extras = r.extra ? Object.entries(r.extra).map(([k, v]) => `${k}: ${v.plus != null && v.minus != null ? `${v.nom} +${v.plus}/-${v.minus}` : v.nom} mm`) : [];
+    const noteText = [r.notes, ...extras, ...r.options.filter((o) => o.notes).map((o) => `${o.code}: ${o.notes}`)].filter(Boolean).join('\n');
     return `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td><span class="who">${markSvg(r.mfr)}${esc(r.mfr)}</span></td>
-      <td class="num" style="font-size:13px">${esc(r.series)}</td><td class="num" style="font-size:13px">${esc(r.mfrSizeCode ?? '')}</td>
+      <td class="num" style="font-size:13px">${esc(r.series)}</td><td class="num" style="font-size:13px">${esc(r.mfrSizeCode ?? '')}</td>${leaded ? `<td>${esc(LEAD_NAME[r.leadType] ?? r.leadType)}, ${r.chips} chip${r.chips > 1 ? 's' : ''}</td>` : ''}
       <td class="n">${dimHtml(r, 'L')}</td><td class="n">${dimHtml(r, 'W')}</td><td class="n">${hHtml(r)}</td>${extTd(r)}<td class="n">${padCell(r.land)}</td>
       <td class="lk">${link(r.source)}</td><td class="lk">${link(r.landSource)}</td>
       <td>${r.verified ? '<span class="ver">&#10003; Verified</span>' : '<span class="ver no">Unverified</span>'}</td>
@@ -527,7 +644,7 @@ const q = $('#q'), dd = $('#dd');
 let hits = [], active = -1, parsed = null;
 
 function chipsHtml(p) {
-  const T = { size: 'size', voltage: 'rated', mfr: 'maker', dataset: 'type' };
+  const T = { size: 'size', voltage: 'rated', mfr: 'maker', dataset: 'type', leadType: 'lead', chipCount: 'stack' };
   const bits = p.chips.map((ch) => `<span class="chip"><small>${T[ch.type]}</small>${ch.type === 'mfr' ? markSvg(ch.value, 12, 4) : ''}${esc(ch.label)}</span>`);
   bits.push(...p.text.map((t) => `<span class="chip text"><small>text</small>${esc(t)}</span>`));
   return bits.join('') || '<span class="none">Try a size (0805 or 2012M), a maker, a type, or a voltage.</span>';
@@ -610,7 +727,7 @@ document.addEventListener('keydown', (e) => {
 function setSize(size) {
   const next = sheets.find((s) => !s.planned && s.datasetId === state.sheet.datasetId && s.size === size);
   if (!next || next === state.sheet) return;
-  openSheet(next, { voltage: state.voltage ?? (state.sheet.voltages?.length ? 'all' : null), mfrs: state.mfrs });
+  openSheet(next, { voltage: state.voltage ?? (state.sheet.voltages?.length ? 'all' : null), mfrs: state.mfrs, leadType: state.leadType, chips: state.chips });
 }
 let dialDrag = null, dialSuppress = false;
 dialEl.addEventListener('click', (e) => {
@@ -654,12 +771,26 @@ $('#dz-out').addEventListener('click', () => dialZoom(dz.z / 1.5));
 $('#dz-fit').addEventListener('click', () => dialZoom(1));
 window.addEventListener('resize', () => { if (dz.ctx) drawDial(false); });
 
-$('#dsw').addEventListener('click', (e) => {
+const switchDataset = (e) => {
   const b = e.target.closest('[data-ds]');
   if (!b || b.dataset.ds === state.sheet.datasetId) return;
-  const list = sheets.filter((s) => !s.planned && s.datasetId === b.dataset.ds);
-  openSheet(list.find((s) => s.size === state.sheet.size) ?? list[0], null);
-});
+  if (b.closest('#dsw') && topOf(state.sheet.meta) === b.dataset.ds) return;   // already inside this group
+  openSheet(nearestSheet(b.dataset.ds, state.sheet.size), null);
+};
+$('#dsw').addEventListener('click', switchDataset);
+$('#vsw').addEventListener('click', switchDataset);
+
+/* lead style / stacked chips: rewrite the hash and re-render; if the new lead style lacks the current stack, pick one it has */
+function setLeadParams(lead, chips) {
+  const sheet = state.sheet, ds = data.datasets[sheet.datasetId];
+  const has = (l, n) => ds.parts.some((p) => p.size === sheet.size && p.leadType === l && (p.chips ?? 1) === n);
+  if (!has(lead, chips)) chips = sheet.chips.find((n) => has(lead, n)) ?? chips;
+  state.leadType = lead; state.chips = chips;
+  history.pushState(null, '', buildHash(sheet, state));
+  applyHash();
+}
+$('#lead-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-lead]'); if (b) setLeadParams(b.dataset.lead, state.chips); });
+$('#chips-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-chips]'); if (b && !b.disabled) setLeadParams(state.leadType, Number(b.dataset.chips)); });
 
 $('#volt').addEventListener('change', (e) => { state.voltage = e.target.value === 'all' ? null : Number(e.target.value); render(); });
 
@@ -719,8 +850,10 @@ async function boot() {
     return;
   }
   sheets = buildIndex(data);
+  const nMfr = new Set(Object.values(data.datasets).flatMap((d) => d.parts.map((p) => p.mfr))).size;
+  $('#lede').textContent = `Chip component outlines from ${nMfr} manufacturers, drawn to the same scale.`;
   const planned = data.catalog.datasets.filter((d) => !data.datasets[d.id]).map((d) => d.technology);
-  $('#p2-list').textContent = `Planned datasets: ${planned.join(', ')}. Murata metal-frame MLCCs and Isabellenhütte shunts need new shape builders and pad rules.`;
+  $('#p2-list').textContent = `Planned datasets: ${planned.join(', ')}. Isabellenhütte shunts need new shape builders and pad rules.`;
   $('#p2-box').textContent = planned.join(', ') + '.';
   applyHash();
   initViewer();

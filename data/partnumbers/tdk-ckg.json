@@ -1,0 +1,297 @@
+{
+ "schema": 1,
+ "datasetId": "mlcc-metalframe",
+ "mfr": "TDK",
+ "series": "CKG (MEGACAP)",
+ "example": "CKG57NC0G2J144K500JH",
+ "exampleIsVerbatim": true,
+ "examples": [
+  "CKG57NC0G2J144K500JH",
+  "CKG32KC0G3A102J335AH",
+  "CKG45KC0G2J333J290JH",
+  "CKG45NC0G2J663J500JH"
+ ],
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "CKG"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Dimensions L x W",
+   "options": [
+    {
+     "code": "32",
+     "value": "3.6x2.6 mm (frame 0.80)",
+     "label": "3.6x2.6 mm (frame 0.80)"
+    },
+    {
+     "code": "45",
+     "value": "5.0x3.5 mm (frame 1.10)",
+     "label": "5.0x3.5 mm (frame 1.10)"
+    },
+    {
+     "code": "57",
+     "value": "6.0x5.0 mm (frame 1.60)",
+     "label": "6.0x5.0 mm (frame 1.60)"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "struct",
+   "type": "enum",
+   "label": "Structure",
+   "options": [
+    {
+     "code": "K",
+     "value": "Single (1 chip)",
+     "label": "Single (1 chip)"
+    },
+    {
+     "code": "N",
+     "value": "Stacked (2 chips)",
+     "label": "Stacked (2 chips)"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Temperature characteristics",
+   "options": [
+    {
+     "code": "C0G",
+     "value": "C0G",
+     "label": "C0G"
+    },
+    {
+     "code": "X5R",
+     "value": "X5R",
+     "label": "X5R"
+    },
+    {
+     "code": "X7R",
+     "value": "X7R",
+     "label": "X7R"
+    },
+    {
+     "code": "X7S",
+     "value": "X7S",
+     "label": "X7S"
+    },
+    {
+     "code": "X7T",
+     "value": "X7T",
+     "label": "X7T"
+    }
+   ]
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "options": [
+    {
+     "code": "1C",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "1E",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "1V",
+     "value": "35 V",
+     "label": "35 V"
+    },
+    {
+     "code": "1H",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "2A",
+     "value": "100 V",
+     "label": "100 V"
+    },
+    {
+     "code": "2E",
+     "value": "250 V",
+     "label": "250 V"
+    },
+    {
+     "code": "2W",
+     "value": "450 V",
+     "label": "450 V"
+    },
+    {
+     "code": "2J",
+     "value": "630 V",
+     "label": "630 V"
+    },
+    {
+     "code": "3A",
+     "value": "1000 V",
+     "label": "1000 V"
+    }
+   ],
+   "length": 2
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": ""
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Capacitance tolerance",
+   "options": [
+    {
+     "code": "J",
+     "value": "5%",
+     "label": "5%"
+    },
+    {
+     "code": "K",
+     "value": "10%",
+     "label": "10%"
+    },
+    {
+     "code": "M",
+     "value": "20%",
+     "label": "20%"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "thickness",
+   "type": "enum",
+   "label": "Thickness",
+   "options": [
+    {
+     "code": "290",
+     "value": "2.90 mm",
+     "label": "2.90 mm"
+    },
+    {
+     "code": "335",
+     "value": "3.35 mm",
+     "label": "3.35 mm"
+    },
+    {
+     "code": "500",
+     "value": "5.00 mm",
+     "label": "5.00 mm"
+    }
+   ],
+   "length": 3
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging",
+   "options": [
+    {
+     "code": "A",
+     "value": "178 mm reel, 4 mm pitch",
+     "label": "178 mm reel, 4 mm pitch"
+    },
+    {
+     "code": "J",
+     "value": "330 mm reel, 8 mm pitch",
+     "label": "330 mm reel, 8 mm pitch"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "special",
+   "type": "literal",
+   "code": "H"
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "size": "32",
+    "struct": "K"
+   },
+   "then": {
+    "thickness": [
+     "335"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "45",
+    "struct": "K"
+   },
+   "then": {
+    "thickness": [
+     "290"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "45",
+    "struct": "N"
+   },
+   "then": {
+    "thickness": [
+     "500"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "57",
+    "struct": "K"
+   },
+   "then": {
+    "thickness": [
+     "335"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "57",
+    "struct": "N"
+   },
+   "then": {
+    "thickness": [
+     "500"
+    ]
+   }
+  },
+  {
+   "text": "Only these combinations (type 32K, 45K, 57K, 45N, 57N) exist in the catalog; no 32N. The thickness code is determined by size + structure."
+  }
+ ],
+ "notInPartNumber": [
+  "leadType"
+ ],
+ "source": {
+  "url": "https://www.farnell.com/datasheets/3815867.pdf",
+  "doc": "TDK commercial grade MEGACAP type CKG series catalog",
+  "rev": "20221207",
+  "page": 4,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Construction table on catalog page 4; the examples are catalog numbers printed in the capacitance tables. Final \"H\" = special reserved code, MEGACAP with metal frame."
+}

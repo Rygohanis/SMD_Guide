@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "datasetId": "mlcc-metalframe",
+ "mfr": "Knowles (Syfer)",
+ "series": "X7R Leaded Options",
+ "example": "2220B1K00104JXTU",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "2220B1K00104JXTU"
+ ],
+ "constructedExampleNote": "The datasheet prints the template as cells: 2220 | B | 1K0 | 0104 | J | X | T | U | (suffix). The example is the cell values concatenated, with the optional suffix code omitted.",
+ "segments": [
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Chip size",
+   "options": [
+    {
+     "code": "1812",
+     "value": "1812",
+     "label": "1812"
+    },
+    {
+     "code": "2220",
+     "value": "2220",
+     "label": "2220"
+    },
+    {
+     "code": "2225",
+     "value": "2225",
+     "label": "2225"
+    }
+   ],
+   "length": 4
+  },
+  {
+   "id": "term",
+   "type": "enum",
+   "label": "Termination",
+   "options": [
+    {
+     "code": "B",
+     "value": "Uncoated",
+     "label": "Uncoated"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Voltage d.c. (marking code)",
+   "options": [
+    {
+     "code": "016",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "025",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "050",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "063",
+     "value": "63 V",
+     "label": "63 V"
+    },
+    {
+     "code": "100",
+     "value": "100 V",
+     "label": "100 V"
+    },
+    {
+     "code": "200",
+     "value": "200 V",
+     "label": "200 V"
+    },
+    {
+     "code": "250",
+     "value": "250 V",
+     "label": "250 V"
+    },
+    {
+     "code": "500",
+     "value": "500 V",
+     "label": "500 V"
+    },
+    {
+     "code": "630",
+     "value": "630 V",
+     "label": "630 V"
+    },
+    {
+     "code": "1K0",
+     "value": "1 kV",
+     "label": "1 kV"
+    },
+    {
+     "code": "1K2",
+     "value": "1.2 kV",
+     "label": "1.2 kV"
+    },
+    {
+     "code": "1K5",
+     "value": "1.5 kV",
+     "label": "1.5 kV"
+    },
+    {
+     "code": "2K0",
+     "value": "2 kV",
+     "label": "2 kV"
+    },
+    {
+     "code": "2K5",
+     "value": "2.5 kV",
+     "label": "2.5 kV"
+    },
+    {
+     "code": "3K0",
+     "value": "3 kV",
+     "label": "3 kV"
+    },
+    {
+     "code": "4K0",
+     "value": "4 kV",
+     "label": "4 kV"
+    },
+    {
+     "code": "5K0",
+     "value": "5 kV",
+     "label": "5 kV"
+    },
+    {
+     "code": "6K0",
+     "value": "6 kV",
+     "label": "6 kV"
+    }
+   ],
+   "length": 3
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "custom",
+   "length": 4,
+   "notes": "Four digits: first digit 0, second and third digits significant figures, fourth digit number of zeros (0101 = 100 pF, 0104 = 100 nF). Values are E12 series."
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Capacitance tolerance",
+   "options": [
+    {
+     "code": "J",
+     "value": "5%",
+     "label": "5%"
+    },
+    {
+     "code": "K",
+     "value": "10%",
+     "label": "10%"
+    },
+    {
+     "code": "M",
+     "value": "20%",
+     "label": "20%"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Dielectric",
+   "options": [
+    {
+     "code": "X",
+     "value": "X7R (2R1)",
+     "label": "X7R (2R1)"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging",
+   "options": [
+    {
+     "code": "T",
+     "value": "178 mm (7\") reel",
+     "label": "178 mm (7\") reel"
+    },
+    {
+     "code": "R",
+     "value": "330 mm (13\") reel",
+     "label": "330 mm (13\") reel"
+    },
+    {
+     "code": "B",
+     "value": "Bulk pack, tubs or trays",
+     "label": "Bulk pack, tubs or trays"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "mount",
+   "type": "enum",
+   "label": "Mounting style",
+   "options": [
+    {
+     "code": "U",
+     "value": "U leaded assembly",
+     "label": "U leaded assembly"
+    }
+   ],
+   "length": 1
+  },
+  {
+   "id": "suffix",
+   "type": "enum",
+   "label": "Suffix code",
+   "options": [
+    {
+     "code": "W031",
+     "value": "Standard variant",
+     "label": "Standard variant"
+    }
+   ],
+   "optional": true
+  }
+ ],
+ "constraints": [
+  {
+   "text": "Leaded options are only offered on case sizes 1812, 2220 and 2225. The datasheet notes the 3 kV, 4 kV (and higher) parts; check the capacitance tables of the datasheet for availability per size."
+  }
+ ],
+ "notInPartNumber": [
+  "leadType"
+ ],
+ "source": {
+  "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+  "doc": "Knowles Syfer X7R MLCC surface mount datasheet",
+  "rev": "Issue 1 (07/05/2025)",
+  "page": 4,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Ordering information - Leaded MLCC range, page 4."
+}

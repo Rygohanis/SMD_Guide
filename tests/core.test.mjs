@@ -44,7 +44,16 @@ check('koa mlcc → none', () => assert.equal(hits('koa mlcc').length, 0));
 check('sot23 → planned', () => assert.deepEqual(hits('sot23'), ['sot-23']));
 check('isabellenhütte → mfr', () => assert.deepEqual(q('isabellenhütte').mfrs, ['Isabellenhuette']));
 check('avx 50v → mlcc only', () => assert.ok(hits('avx 50v').every((h) => h.startsWith('mlcc/'))));
-check('empty → 8 live sheets', () => assert.equal(hits('').length, 8));
+check('empty → 14 live sheets', () => assert.equal(hits('').length, 14));
+check('j-lead 2220 → leaded sheet', () => assert.deepEqual(hits('j-lead 2220'), ['mlcc-metal-frame/2220']));
+check('PDC FE H unknown (Table I unmapped)', () => {
+  const p = select(data, 'mlcc-metal-frame', '1210', { leadType: 'J', chips: 1 }).find((r) => r.mfr === 'PDC');
+  assert.equal(p.H, null); assert.ok(p.options.length > 1);
+});
+check('KEMET 1210 J1 H = 3.35±0.10', () => {
+  const k = select(data, 'mlcc-metal-frame', '1210', { leadType: 'J', chips: 1 }).find((r) => r.mfr === 'KEMET');
+  assert.equal(k.H.min, 3.25); assert.equal(k.H.max, 3.45); assert.equal(k.term.nom, 0.8);
+});
 console.log(fails ? `\n${fails} FAILED` : '\nall checks passed');
 process.exit(fails ? 1 : 0);
 function fmt(r) { return r ? `${r.min ?? '≤'}–${r.nom}–${r.max}` : '—'; }
