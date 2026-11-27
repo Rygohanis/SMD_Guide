@@ -10,3 +10,4 @@ shots/
 !.env.example
 design/shots/
 .chrome-profiles/
+shots*.png
