@@ -1,7 +1,7 @@
 // SMD_Guide core logic: data loading, tolerance math, cross-manufacturer stats, IPC-7351B pads.
 // Style-agnostic: no DOM, no Three.js. Works in the browser and in Node (for tests).
 
-export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ'];
+export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC'];
 export const PHASE1_SIZES = ['0603', '0805', '1206', '1210'];
 export const VOLTAGES = [6.3, 10, 16, 25, 50, 100, 200, 250, 500, 630];
 

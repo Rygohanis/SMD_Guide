@@ -9,7 +9,7 @@
   --blue:#2F6C9F; --blue-wash:#E2EBF2; --red:#B3261E; --red-wash:rgba(179,38,30,.09);
   --field:#FFFFFF; --pop:#FFFFFF; --pop-sh:0 10px 28px rgba(34,39,43,.22);
   --signal:#E8620C;
-  --mfr-koa:#1F5FA8; --mfr-vishay:#C2571A; --mfr-yageo:#2E7D4F; --mfr-avx:#7A4FB0; --mfr-asj:#A2216B;
+  --mfr-koa:#1F5FA8; --mfr-vishay:#C2571A; --mfr-yageo:#2E7D4F; --mfr-avx:#7A4FB0; --mfr-asj:#A2216B; --mfr-walsin:#0B7F8C; --mfr-pdc:#8C6A00;
   --dial-bg:#EFE6D0; --dial-ink:#3B2F1E; --dial-ink2:#7A6A4E; --dial-edge:#B49A62; --dial-needle:#C0301F; --dial-dim:#B9AE95; --dial-glow:rgba(192,48,31,.0);
   --key-top:#EEF0F1; --key-bot:#D3D7DA; --key-edge:#A7AEB3;
 }
@@ -19,7 +19,7 @@
   --blue:#6DB3F2; --blue-wash:#1D2C38; --red:#FF6F61; --red-wash:rgba(255,111,97,.14);
   --field:#0F1417; --pop:#1B2327; --pop-sh:0 12px 30px rgba(0,0,0,.6);
   --signal:#FF8A3D;
-  --mfr-koa:#22C3D9; --mfr-vishay:#6E9BFF; --mfr-yageo:#4BD27A; --mfr-avx:#FF6B72; --mfr-asj:#C58BFF;
+  --mfr-koa:#22C3D9; --mfr-vishay:#6E9BFF; --mfr-yageo:#4BD27A; --mfr-avx:#FF6B72; --mfr-asj:#C58BFF; --mfr-walsin:#FF9F43; --mfr-pdc:#E3D24B;
   --dial-bg:#11171A; --dial-ink:#F2C879; --dial-ink2:#A88C4F; --dial-edge:#5C4E2C; --dial-needle:#FF5A3C; --dial-dim:#4C4A3F; --dial-glow:rgba(255,90,60,.55);
   --key-top:#2A343A; --key-bot:#1D262B; --key-edge:#0B0F11;
 }

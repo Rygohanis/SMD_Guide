@@ -1,0 +1,707 @@
+{
+ "schema": 1,
+ "mfr": "PDC",
+ "series": "FN",
+ "datasetId": "mlcc",
+ "example": "FN21X471K500PXG",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "FN21X471K500PXG"
+ ],
+ "constructedExampleNote": "The sheet prints the part-number template as separate cells: FN | 21 | X | 471 | K | 500 | P | X | G (PDC Family | Size | Dielectric | Capacitance | Tolerance | Rated voltage | Packaging | Thickness | Control code). The example is those printed cell values concatenated; the sheet does not print the joined string.",
+ "segments": [
+  {
+   "id": "prefix",
+   "type": "literal",
+   "code": "FN"
+  },
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Size, inch (metric)",
+   "length": 2,
+   "options": [
+    {
+     "code": "02",
+     "value": "01R5",
+     "label": "01R5 (0402)"
+    },
+    {
+     "code": "03",
+     "value": "0201",
+     "label": "0201 (0603)"
+    },
+    {
+     "code": "15",
+     "value": "0402",
+     "label": "0402 (1005)"
+    },
+    {
+     "code": "18",
+     "value": "0603",
+     "label": "0603 (1608)"
+    },
+    {
+     "code": "21",
+     "value": "0805",
+     "label": "0805 (2012)"
+    },
+    {
+     "code": "31",
+     "value": "1206",
+     "label": "1206 (3216)"
+    },
+    {
+     "code": "32",
+     "value": "1210",
+     "label": "1210 (3225)"
+    },
+    {
+     "code": "42",
+     "value": "1808",
+     "label": "1808 (4520)"
+    },
+    {
+     "code": "43",
+     "value": "1812",
+     "label": "1812 (4532)"
+    },
+    {
+     "code": "46",
+     "value": "1825",
+     "label": "1825 (4563)"
+    },
+    {
+     "code": "52",
+     "value": "2211",
+     "label": "2211 (5728)"
+    },
+    {
+     "code": "55",
+     "value": "2220",
+     "label": "2220 (5750)"
+    },
+    {
+     "code": "56",
+     "value": "2225",
+     "label": "2225 (5763)"
+    }
+   ]
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Dielectric",
+   "length": 1,
+   "options": [
+    {
+     "code": "N",
+     "value": "C0G",
+     "label": "C0G (NP0)"
+    },
+    {
+     "code": "X",
+     "value": "X7R",
+     "label": "X7R"
+    },
+    {
+     "code": "B",
+     "value": "X5R",
+     "label": "X5R"
+    },
+    {
+     "code": "S",
+     "value": "X6S",
+     "label": "X6S"
+    },
+    {
+     "code": "A",
+     "value": "X7S",
+     "label": "X7S"
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": "2 significant digits + number of zeros; R is the decimal point. Table 4 prints 102 = 10x10^2 = 1000 pF, 104 = 100 nF, 106 = 10 uF, 100 = 10 pF, 0R5 = 0.5 pF and R47 = 0.47 pF."
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Tolerance",
+   "length": 1,
+   "options": [
+    {
+     "code": "A",
+     "value": "±0.05 pF",
+     "label": "±0.05 pF"
+    },
+    {
+     "code": "B",
+     "value": "±0.10 pF",
+     "label": "±0.10 pF"
+    },
+    {
+     "code": "C",
+     "value": "±0.25 pF",
+     "label": "±0.25 pF"
+    },
+    {
+     "code": "D",
+     "value": "±0.50 pF",
+     "label": "±0.50 pF"
+    },
+    {
+     "code": "F",
+     "value": "±1 %",
+     "label": "±1 %"
+    },
+    {
+     "code": "G",
+     "value": "±2 %",
+     "label": "±2 %"
+    },
+    {
+     "code": "H",
+     "value": "±3 %",
+     "label": "±3 %"
+    },
+    {
+     "code": "I",
+     "value": "-10% ~ 0%",
+     "label": "-10% ~ 0%"
+    },
+    {
+     "code": "J",
+     "value": "±5 %",
+     "label": "±5 %"
+    },
+    {
+     "code": "K",
+     "value": "±10 %",
+     "label": "±10 %"
+    },
+    {
+     "code": "L",
+     "value": "0% ~ +10%",
+     "label": "0% ~ +10%"
+    },
+    {
+     "code": "M",
+     "value": "±20 %",
+     "label": "±20 %"
+    },
+    {
+     "code": "N",
+     "value": "-5% ~ +10%",
+     "label": "-5% ~ +10%"
+    },
+    {
+     "code": "P",
+     "value": "±0.02 pF",
+     "label": "±0.02 pF"
+    },
+    {
+     "code": "Q",
+     "value": "±0.03 pF",
+     "label": "±0.03 pF"
+    },
+    {
+     "code": "Z",
+     "value": "-20% ~ +80%",
+     "label": "-20% ~ +80%"
+    },
+    {
+     "code": "X",
+     "value": "+10% ~ +20%",
+     "label": "+10% ~ +20%"
+    }
+   ]
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "length": 3,
+   "options": [
+    {
+     "code": "4R0",
+     "value": "4 V",
+     "label": "4 V"
+    },
+    {
+     "code": "6R3",
+     "value": "6.3 V",
+     "label": "6.3 V"
+    },
+    {
+     "code": "100",
+     "value": "10 V",
+     "label": "10 V"
+    },
+    {
+     "code": "160",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "250",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "500",
+     "value": "50 V",
+     "label": "50 V"
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging",
+   "length": 1,
+   "options": [
+    {
+     "code": "B",
+     "value": "Bulk",
+     "label": "Bulk"
+    },
+    {
+     "code": "T",
+     "value": "Tray package",
+     "label": "Tray package"
+    },
+    {
+     "code": "E",
+     "value": "7\" reel, embossed tape",
+     "label": "7\" reel, embossed tape"
+    },
+    {
+     "code": "P",
+     "value": "7\" reel, paper tape",
+     "label": "7\" reel, paper tape"
+    },
+    {
+     "code": "K",
+     "value": "10\" reel, embossed tape",
+     "label": "10\" reel, embossed tape"
+    },
+    {
+     "code": "D",
+     "value": "10\" reel, paper tape",
+     "label": "10\" reel, paper tape"
+    },
+    {
+     "code": "L",
+     "value": "13\" reel, embossed tape",
+     "label": "13\" reel, embossed tape"
+    },
+    {
+     "code": "G",
+     "value": "13\" reel, paper tape",
+     "label": "13\" reel, paper tape"
+    }
+   ]
+  },
+  {
+   "id": "thickness",
+   "type": "enum",
+   "label": "Thickness (Table 8)",
+   "length": 1,
+   "options": [
+    {
+     "code": "A",
+     "value": "0.60±0.10 mm",
+     "label": "0.60±0.10 mm"
+    },
+    {
+     "code": "B",
+     "value": "0.8+0.15/-0.10 mm",
+     "label": "0.8+0.15/-0.10 mm"
+    },
+    {
+     "code": "C",
+     "value": "1.25±0.10 mm",
+     "label": "1.25±0.10 mm"
+    },
+    {
+     "code": "D",
+     "value": "1.40±0.15 mm",
+     "label": "1.40±0.15 mm"
+    },
+    {
+     "code": "E",
+     "value": "1.60±0.20 mm",
+     "label": "1.60±0.20 mm"
+    },
+    {
+     "code": "F",
+     "value": "2.00±0.20 mm",
+     "label": "2.00±0.20 mm"
+    },
+    {
+     "code": "G",
+     "value": "2.50±0.20 mm",
+     "label": "2.50±0.20 mm"
+    },
+    {
+     "code": "H",
+     "value": "2.80±0.30 mm",
+     "label": "2.80±0.30 mm"
+    },
+    {
+     "code": "I",
+     "value": "1.25±0.20 mm",
+     "label": "1.25±0.20 mm"
+    },
+    {
+     "code": "J",
+     "value": "1.15±0.15 mm",
+     "label": "1.15±0.15 mm"
+    },
+    {
+     "code": "K",
+     "value": "0.50±0.20 mm",
+     "label": "0.50±0.20 mm"
+    },
+    {
+     "code": "L",
+     "value": "0.30±0.03 mm",
+     "label": "0.30±0.03 mm"
+    },
+    {
+     "code": "M",
+     "value": "0.95±0.10 mm",
+     "label": "0.95±0.10 mm"
+    },
+    {
+     "code": "N",
+     "value": "0.50±0.05 mm",
+     "label": "0.50±0.05 mm"
+    },
+    {
+     "code": "O",
+     "value": "3.50±0.20 mm",
+     "label": "3.50±0.20 mm"
+    },
+    {
+     "code": "P",
+     "value": "1.60+0.30/-0.10 mm",
+     "label": "1.60+0.30/-0.10 mm"
+    },
+    {
+     "code": "Q",
+     "value": "0.50+0.02/-0.05 mm",
+     "label": "0.50+0.02/-0.05 mm"
+    },
+    {
+     "code": "R",
+     "value": "3.10±0.30 mm",
+     "label": "3.10±0.30 mm"
+    },
+    {
+     "code": "S",
+     "value": "0.80±0.07 mm",
+     "label": "0.80±0.07 mm"
+    },
+    {
+     "code": "T",
+     "value": "0.85±0.10 mm",
+     "label": "0.85±0.10 mm"
+    },
+    {
+     "code": "U",
+     "value": "0.50±0.10 mm",
+     "label": "0.50±0.10 mm"
+    },
+    {
+     "code": "V",
+     "value": "0.20±0.02 mm",
+     "label": "0.20±0.02 mm"
+    },
+    {
+     "code": "X",
+     "value": "0.80±0.10 mm",
+     "label": "0.80±0.10 mm"
+    },
+    {
+     "code": "Z",
+     "value": "0.25±0.03 mm",
+     "label": "0.25±0.03 mm"
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "type": "enum",
+   "label": "Special control code",
+   "length": 1,
+   "options": [
+    {
+     "code": "G",
+     "value": "RoHS compliant",
+     "label": "RoHS compliant"
+    }
+   ]
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "18",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thickness": [
+     "B"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "18",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "S",
+     "B"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "18",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "S",
+     "B"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "18",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "S",
+     "B"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "18",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "S",
+     "B"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "21",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thickness": [
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "21",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "21",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "21",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "21",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "C",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "31",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "M",
+     "J"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "31",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "M",
+     "J"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "31",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "M",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "31",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "X",
+     "M",
+     "C",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "32",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "M",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "32",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "M",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "32",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "M",
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "32",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "M",
+     "C"
+    ]
+   }
+  },
+  {
+   "text": "Thickness (segment 8) is part of the PDC number: it is the letter from the sheet's Table 8 and must be one of the letters the X7R capacitance table shows for that size/voltage; the printed example uses X. The per-size/voltage letters above are for X7R only; C0G, X5R, X6S, X7S have their own tables."
+  }
+ ],
+ "notInPartNumber": [],
+ "source": {
+  "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+  "doc": "PDC FN series approval sheet FN-000-001-21",
+  "rev": "2023/04/07 / FN-000-001-21",
+  "page": 3,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "HOW TO ORDER and Tables 1-9 are on sheet page 1 (PDF page 3); the older Mar-2020 PDC catalog (FN, p.48) prints the same template with fewer size/dielectric/tolerance options. Table 3 lists Y5V only in the 2020 catalog (code F). Tolerance codes I, L, N, P, Q, X are listed in Table 5 but are not tied to specific dielectrics in the sheet. Table 2 lists size code 02 = 01R5 (0402); the printed example uses the 2-digit size code 21 = 0805."
+}

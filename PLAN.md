@@ -73,5 +73,10 @@ WP0–WP9 done, first public push. Next: WP10 PN engine → WP11 distributor cro
 - ASJ CR: 3- vs 4-digit value code for E24 at ±1 % is unclear. ASJ 1210 resistor dims are unverified (dropped from the current datasheet).
 
 ## Open questions for Phase II
-- "PSA L-type / J-type" = **Passive System Alliance (PSA)**, confirmed by the user 2026-11-27. A quick web search found no public PSA spec, so get a PSA document or datasheet link from the user before Phase II research.
+- "PSA L-type / J-type" = **Passive System Alliance (PSA)**, the **Walsin Technology group** alliance (confirmed by the user 2026-11-27). Member PDC (Prosperity Dielectrics) is "Specialty and Material BG in PSA Group".
+  - Source: PDC MLCC catalog (Mar 2020), https://www.pdc.com.tw/storage/architecture/product~~19/product~~106/mlcc_catalog.pdf. **FE series "Mega cap Stacked Capacitors"**, catalog p.28 (PDF p.30); capacitance ranges on p.29 (PDF p.31).
+  - PN: `FE 2H X 106 K 500 L F K M` = family FE · chip count (1/2) + size code (A 1210, C 1812, G 1825, H 2220, I 2225) · dielectric N C0G / X X7R · cap pf-3 · tol J/K/M · voltage 3-digit (500 = 50 V … 102 = 1000 V) · packaging B/T/L · thickness ref (Table I) · lead **L = L-type, J = J-type, K = K-type, B = B-type, S = straight** · M = automotive.
+  - Dims: L/W per size (1210: 3.50±0.40 × 2.50±0.40 … 2225: 6.00±0.50 × 6.30±0.50). Lead foot **E = 1.70±0.15** for all sizes. T comes from the thickness reference table (Table I, still to locate).
+  - The 3D shape `mlcc-leaded` needs these params: L, W, T, E, lead type (L/J), chip count (1/2 stacked).
+  - The catalog is from 2020, so check for a newer PDC/Walsin revision. PDC and Walsin (MT series) are also candidates as extra **standard chip MLCC makers** for 0402–1210.
 - Shunt data: which Isabellenhütte series (e.g. SMx/PMx/BVx in 2010) and which KOA series (e.g. TLR/PSL…).

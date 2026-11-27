@@ -151,3 +151,43 @@ Decoded examples:
 - `08055A101JAT2A` (printed in the catalog): 0805, 50 V, C0G, 100 pF, +-5 %, commercial, Ni/Sn, 7" reel, standard.
 - `08055C104KAT2A`: 0805, 50 V, X7R, 100 nF, +-10 %, commercial, Ni/Sn, 7" reel, standard (not printed in the datasheets; follows the same fields).
 - `06033C474MAT2A`: 0603, 25 V, X7R, 470 nF, +-20 %, commercial, Ni/Sn, 7" reel, standard.
+
+## MLCC - PDC FN general purpose (`FN21X471K500PXG` style)
+
+Source: PDC FN approval sheet FN-000-001-21, 2023/04/07 (HOW TO ORDER + Tables 1-9, sheet p.1). Machine-readable: `data/partnumbers/pdc-fn.json`. The sheet prints the template as separate cells (`FN | 21 | X | 471 | K | 500 | P | X | G`); the joined example is constructed from those cells. The Mar-2020 catalog (FN, p.48) prints the same template.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Family | `FN` |
+| 2 | Size | `02` 01R5, `03` 0201, `15` 0402, `18` 0603, `21` 0805, `31` 1206, `32` 1210, `42` 1808, `43` 1812, `46` 1825, `52` 2211, `55` 2220, `56` 2225 |
+| 3 | Dielectric | `N` C0G, `X` X7R, `B` X5R, `S` X6S, `A` X7S |
+| 4 | Capacitance (pF, `pf-3`) | `102` = 1000 pF, `104` = 100 nF, `100` = 10 pF, `0R5` = 0.5 pF |
+| 5 | Tolerance | `A` 0.05 pF, `B` 0.1 pF, `C` 0.25 pF, `D` 0.5 pF, `F` 1 %, `G` 2 %, `H` 3 %, `J` 5 %, `K` 10 %, `M` 20 %, `Z` -20/+80 %, plus `I L N P Q X` (see JSON) |
+| 6 | Rated voltage | `4R0` 4 V, `6R3` 6.3 V, `100` 10 V, `160` 16 V, `250` 25 V, `500` 50 V |
+| 7 | Packaging | `B` bulk, `T` tray, `E` 7" embossed, `P` 7" paper, `K` 10" embossed, `D` 10" paper, `L` 13" embossed, `G` 13" paper |
+| 8 | Thickness | Table 8 letter, e.g. `X` 0.80+-0.10, `C` 1.25+-0.10, `M` 0.95+-0.10, `S` 0.80+-0.07 |
+| 9 | Control code | `G` RoHS compliant |
+
+Unlike most makers, thickness IS in the number. The X7R capacitance table gives the allowed letters per size/voltage; they are stored in `constraints` (0603-1210) and in `data/mlcc.json`.
+
+Decoded example: `FN21X471K500PXG` = 0805, X7R, 470 pF, +-10 %, 50 V, 7" paper reel, thickness letter X (0.80 mm), RoHS.
+
+## MLCC - Walsin General Purpose (`1206B104K500CT` style)
+
+Source: Walsin General Purpose Series approval sheet ASC_General Purpose_001AM_AS, Sep. 2021 (section 4 HOW TO ORDER, p.2). Machine-readable: `data/partnumbers/walsin-gp.json`. No series prefix. The joined example is constructed from the printed cells (`1206 | B | 104 | K | 500 | C | T`). The automotive MT series uses a different scheme.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Size | `0201 0402 0603 0805 1206 1210 1812` |
+| 2 | Dielectric | `N` NP0 (C0G), `B` X7R, `F` Y5V, `X` X5R, `S` X6S, `A` X7S |
+| 3 | Capacitance (pF, `pf-3`) | `104` = 100 nF, `0R5` = 0.5 pF, `1R0` = 1.0 pF |
+| 4 | Tolerance | `A` 0.05 pF, `B` 0.1 pF, `C` 0.25 pF, `D` 0.5 pF, `F` 1 %, `G` 2 %, `J` 5 %, `K` 10 %, `M` 20 %, `Z` -20/+80 % |
+| 5 | Rated voltage | `4R0` 4 V, `6R3` 6.3 V, `100` 10 V, `160` 16 V, `250` 25 V, `500` 50 V, `101` 100 V |
+| 6 | Termination | `C` Cu/Ni/Sn |
+| 7 | Packaging | `T` 7" reel, `G` 13" reel |
+
+Thickness is not in the number; the X7R capacitance table gives thickness symbols per size/voltage (stored in the JSON and `data/mlcc.json`). The 1206/1210 X7R table has a 35 V column, but the How-to-order table lists no 35 V code.
+
+Decoded example: `1206B104K500CT` = 1206, X7R, 100 nF, +-10 %, 50 V, Cu/Ni/Sn, 7" reel.
+
+Self-check for both: `node tests/pn-selfcheck-psa.mjs`. No part-number files exist for Walsin WR resistors (the WR approval sheets contain no ordering-code section).

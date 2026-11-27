@@ -1411,6 +1411,819 @@
    },
    "verified": true,
    "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table; voltage-to-letter mapping derived from cell positions in the capacitance grid (programmatic column mapping, cross-checked against the rendered image). NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "0603",
+   "mfrSizeCode": "18",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "BW": {
+    "nom": 0.4,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "thickness": [
+    {
+     "code": "S",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.07,
+      "minus": 0.07
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.15,
+      "minus": 0.1
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-21",
+    "rev": "2023/04/07 / FN-000-001-21",
+    "page": 4,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Newest PDC FN specification found (2023/04/07, official PDC approval sheet; read from a distributor mirror because pdc.com.tw serves only the Mar-2020 catalog). Thickness letters and X7R voltage columns read from the X7R capacitance table (sheet Table 7-2, pp.5-6) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB (termination band) from the dimension table, nominal +/- tolerance as printed. The PDC sheet gives NO recommended land pattern, so land is null. Only the X7R thickness/voltage mapping is stored; C0G has its own thickness letters per voltage (sheet Table 7-1). The older Mar-2020 catalog (FN, pp.48-50) differs slightly: 0805 L 2.10+-0.20, 1210 L 3.30+-0.40, and 1206 also lists thickness E (1.60+-0.20) at 25 V."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "0805",
+   "mfrSizeCode": "21",
+   "L": {
+    "nom": 2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "thickness": [
+    {
+     "code": "X",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "I",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-21",
+    "rev": "2023/04/07 / FN-000-001-21",
+    "page": 4,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Newest PDC FN specification found (2023/04/07, official PDC approval sheet; read from a distributor mirror because pdc.com.tw serves only the Mar-2020 catalog). Thickness letters and X7R voltage columns read from the X7R capacitance table (sheet Table 7-2, pp.5-6) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB (termination band) from the dimension table, nominal +/- tolerance as printed. The PDC sheet gives NO recommended land pattern, so land is null. Only the X7R thickness/voltage mapping is stored; C0G has its own thickness letters per voltage (sheet Table 7-1). The older Mar-2020 catalog (FN, pp.48-50) differs slightly: 0805 L 2.10+-0.20, 1210 L 3.30+-0.40, and 1206 also lists thickness E (1.60+-0.20) at 25 V."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "1206",
+   "mfrSizeCode": "31",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "thickness": [
+    {
+     "code": "X",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "M",
+     "T": {
+      "nom": 0.95,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "J",
+     "T": {
+      "nom": 1.15,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      10,
+      16
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "P",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.1
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness (footnote #2: 1206 size P thickness).",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.1
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-21",
+    "rev": "2023/04/07 / FN-000-001-21",
+    "page": 4,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Newest PDC FN specification found (2023/04/07, official PDC approval sheet; read from a distributor mirror because pdc.com.tw serves only the Mar-2020 catalog). Thickness letters and X7R voltage columns read from the X7R capacitance table (sheet Table 7-2, pp.5-6) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB (termination band) from the dimension table, nominal +/- tolerance as printed. The PDC sheet gives NO recommended land pattern, so land is null. Only the X7R thickness/voltage mapping is stored; C0G has its own thickness letters per voltage (sheet Table 7-1). The older Mar-2020 catalog (FN, pp.48-50) differs slightly: 0805 L 2.10+-0.20, 1210 L 3.30+-0.40, and 1206 also lists thickness E (1.60+-0.20) at 25 V."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "1210",
+   "mfrSizeCode": "32",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.75,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "M",
+     "T": {
+      "nom": 0.95,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-21",
+    "rev": "2023/04/07 / FN-000-001-21",
+    "page": 4,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Newest PDC FN specification found (2023/04/07, official PDC approval sheet; read from a distributor mirror because pdc.com.tw serves only the Mar-2020 catalog). Thickness letters and X7R voltage columns read from the X7R capacitance table (sheet Table 7-2, pp.5-6) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB (termination band) from the dimension table, nominal +/- tolerance as printed. The PDC sheet gives NO recommended land pattern, so land is null. Only the X7R thickness/voltage mapping is stored; C0G has its own thickness letters per voltage (sheet Table 7-1). The older Mar-2020 catalog (FN, pp.48-50) differs slightly: 0805 L 2.10+-0.20, 1210 L 3.30+-0.40, and 1206 also lists thickness E (1.60+-0.20) at 25 V."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "General Purpose (C0G/X7R/X5R/X6S/X7S/Y5V, 4-100 V)",
+   "size": "0603",
+   "mfrSizeCode": "0603",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.4,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "thickness": [
+    {
+     "code": "S",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.07,
+      "minus": 0.07
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "X",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.15,
+      "minus": 0.1
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 1.6,
+      "plus": 0.15,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 0.8,
+      "plus": 0.15,
+      "minus": 0.1
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+    "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+    "rev": "Sep. 2021",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 0603: S has L/W 1.60+-0.10 / 0.80+-0.10; X (and H, not in the X7R table) has 1.60+0.15/-0.10 / 0.80+0.15/-0.10; footnote #1: 1.60+-0.20 / 0.80+-0.20 for Cap>=10uF or (<=6.3V) Cap>1uF. The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "General Purpose (C0G/X7R/X5R/X6S/X7S/Y5V, 4-100 V)",
+   "size": "0805",
+   "mfrSizeCode": "0805",
+   "L": {
+    "nom": 2,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "thickness": [
+    {
+     "code": "B",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "I",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+    "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+    "rev": "Sep. 2021",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 0805: H/A/B/D share L 2.00+-0.15, W 1.25+-0.10; T (0.85) and I share L 2.00+-0.20, W 1.25+-0.20. The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "General Purpose (C0G/X7R/X5R/X6S/X7S/Y5V, 4-100 V)",
+   "size": "1206",
+   "mfrSizeCode": "1206",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "BW": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "thickness": [
+    {
+     "code": "B",
+     "T": {
+      "nom": 0.8,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 0.95,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "J",
+     "T": {
+      "nom": 1.15,
+      "plus": 0.15,
+      "minus": 0.15
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.15,
+      "minus": 0.15
+     }
+    },
+    {
+     "code": "G",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     }
+    },
+    {
+     "code": "P",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.1
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      35,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.1
+     },
+     "W": {
+      "nom": 1.6,
+      "plus": 0.3,
+      "minus": 0.1
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+    "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+    "rev": "Sep. 2021",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 1206: B/C/D L 3.20+-0.15, W 1.60+-0.15; J L 3.20+-0.20, W 1.60+-0.15; G/T L 3.20+-0.20, W 1.60+-0.20; P L 3.20+0.30/-0.1 (3.30+0.30/-0.1 for 1206 100 V Cap>=1.2uF, footnote #5). MB 0.60+-0.20 (0.5+-0.25 for >=1000 V / safety parts). The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "General Purpose (C0G/X7R/X5R/X6S/X7S/Y5V, 4-100 V)",
+   "size": "1210",
+   "mfrSizeCode": "1210",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.75,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "C",
+     "T": {
+      "nom": 0.95,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "G",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      16,
+      25,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     }
+    },
+    {
+     "code": "K",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     }
+    },
+    {
+     "code": "M",
+     "T": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "voltages": [
+      6.3,
+      10,
+      16,
+      25,
+      35,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+    "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+    "rev": "Sep. 2021",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "verified": true,
+   "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 1210: C/T/D L 3.20+-0.30, W 2.50+-0.20; G/K/M L 3.20+-0.40, W 2.50+-0.30 (M: 3.20+-0.60 / 2.50+-0.50 for 100 V Cap>1uF, footnote #4). The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
   }
  ]
 }

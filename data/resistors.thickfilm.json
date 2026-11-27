@@ -887,6 +887,174 @@
    "landSource": null,
    "verified": false,
    "notes": "CR40 (1210) was removed from ASJ's current general purpose datasheet (V.17 revision history; V.21 covers 0402-1206 only). Values from an old undated distributor copy (I1=a, I2=b), unverified against current ASJ docs; likely obsolete. No land pattern given. Datasheet read from an older, undated distributor-hosted copy (PDF metadata 2003-2006)."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "WR (general purpose thick film)",
+   "size": "1210",
+   "mfrSizeCode": "WR10",
+   "L": {
+    "nom": 3.1,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 2.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": null,
+   "source": {
+    "url": "https://store.comet.bg/download-file.php?id=28576",
+    "doc": "Walsin WR approval sheet ASC_WR (WR10/WR12/WR08/WR06/WR04)",
+    "rev": "V30 Dec-2023",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "landSource": null,
+   "verified": true,
+   "notes": "Sheet labels: T = thickness (H), Tt = top termination (a), Tb = bottom termination (b). Read from the V30 (Dec-2023) sheet via a distributor mirror; the newer V32 (Nov-2024) sheet on Mouser could not be opened (access denied). The sheet gives no recommended land pattern and no ordering-code section, so land is null and no part-number file exists."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "WR (general purpose thick film)",
+   "size": "1206",
+   "mfrSizeCode": "WR12",
+   "L": {
+    "nom": 3.1,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 1.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.45,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": null,
+   "source": {
+    "url": "https://store.comet.bg/download-file.php?id=28576",
+    "doc": "Walsin WR approval sheet ASC_WR (WR10/WR12/WR08/WR06/WR04)",
+    "rev": "V30 Dec-2023",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "landSource": null,
+   "verified": true,
+   "notes": "Sheet labels: T = thickness (H), Tt = top termination (a), Tb = bottom termination (b). Read from the V30 (Dec-2023) sheet via a distributor mirror; the newer V32 (Nov-2024) sheet on Mouser could not be opened (access denied). The sheet gives no recommended land pattern and no ordering-code section, so land is null and no part-number file exists."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "WR (general purpose thick film)",
+   "size": "0805",
+   "mfrSizeCode": "WR08",
+   "L": {
+    "nom": 2,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 1.25,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "H": {
+    "nom": 0.5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "a": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": null,
+   "source": {
+    "url": "https://store.comet.bg/download-file.php?id=28576",
+    "doc": "Walsin WR approval sheet ASC_WR (WR10/WR12/WR08/WR06/WR04)",
+    "rev": "V30 Dec-2023",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "landSource": null,
+   "verified": true,
+   "notes": "Sheet labels: T = thickness (H), Tt = top termination (a), Tb = bottom termination (b). Read from the V30 (Dec-2023) sheet via a distributor mirror; the newer V32 (Nov-2024) sheet on Mouser could not be opened (access denied). The sheet gives no recommended land pattern and no ordering-code section, so land is null and no part-number file exists."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "WR (general purpose thick film)",
+   "size": "0603",
+   "mfrSizeCode": "WR06",
+   "L": {
+    "nom": 1.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 0.8,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "H": {
+    "nom": 0.45,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.3,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "b": {
+    "nom": 0.3,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "land": null,
+   "source": {
+    "url": "https://store.comet.bg/download-file.php?id=28576",
+    "doc": "Walsin WR approval sheet ASC_WR (WR10/WR12/WR08/WR06/WR04)",
+    "rev": "V30 Dec-2023",
+    "page": 3,
+    "retrieved": "2026-11-27"
+   },
+   "landSource": null,
+   "verified": true,
+   "notes": "Sheet labels: T = thickness (H), Tt = top termination (a), Tb = bottom termination (b). Read from the V30 (Dec-2023) sheet via a distributor mirror; the newer V32 (Nov-2024) sheet on Mouser could not be opened (access denied). The sheet gives no recommended land pattern and no ordering-code section, so land is null and no part-number file exists."
   }
  ]
 }

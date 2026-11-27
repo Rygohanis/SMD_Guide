@@ -19,6 +19,8 @@ const MFR = {
   Yageo: { key: 'yageo', short: 'Yageo', shape: 'triangle' },
   'KYOCERA AVX': { key: 'avx', short: 'AVX', shape: 'diamond' },
   ASJ: { key: 'asj', short: 'ASJ', shape: 'cross' },
+  Walsin: { key: 'walsin', short: 'Walsin', shape: 'tri-down' },
+  PDC: { key: 'pdc', short: 'PDC', shape: 'plus' },
 };
 const DRAW_CODE = { 'res-thickfilm': 'RES', mlcc: 'MLCC' };
 const col = (m) => `var(--mfr-${MFR[m]?.key ?? 'koa'})`;
@@ -36,6 +38,8 @@ function mark(shape, x, y, r, color, hollow = false) {
     case 'square': return `<rect x="${x - r * .85}" y="${y - r * .85}" width="${r * 1.7}" height="${r * 1.7}"${st}/>`;
     case 'triangle': return `<polygon points="${x},${y - r * 1.1} ${x + r},${y + r * .75} ${x - r},${y + r * .75}"${st}/>`;
     case 'diamond': return `<polygon points="${x},${y - r * 1.15} ${x + r * 1.15},${y} ${x},${y + r * 1.15} ${x - r * 1.15},${y}"${st}/>`;
+    case 'tri-down': return `<polygon points="${x},${y + r * 1.1} ${x + r},${y - r * .75} ${x - r},${y - r * .75}"${st}/>`;
+    case 'plus': return `<path d="M${x - r * 1.1} ${y}H${x + r * 1.1}M${x} ${y - r * 1.1}V${y + r * 1.1}" style="stroke:${color};stroke-width:2.4;fill:none"/>`;
     default: return `<path d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}" style="stroke:${color};stroke-width:2.2;fill:none"/>`;
   }
 }

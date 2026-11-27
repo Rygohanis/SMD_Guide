@@ -1,0 +1,590 @@
+{
+ "schema": 1,
+ "mfr": "Walsin",
+ "series": "General Purpose",
+ "datasetId": "mlcc",
+ "example": "1206B104K500CT",
+ "exampleIsVerbatim": false,
+ "examples": [
+  "1206B104K500CT"
+ ],
+ "constructedExampleNote": "The sheet prints the template as separate cells: 1206 | B | 104 | K | 500 | C | T (Size | Dielectric | Capacitance | Tolerance | Rated voltage | Termination | Packaging style). The example is those printed cell values concatenated; the sheet does not print the joined string.",
+ "segments": [
+  {
+   "id": "size",
+   "type": "enum",
+   "label": "Size, inch (metric)",
+   "length": 4,
+   "options": [
+    {
+     "code": "0201",
+     "value": "0201",
+     "label": "0201 (0603)"
+    },
+    {
+     "code": "0402",
+     "value": "0402",
+     "label": "0402 (1005)"
+    },
+    {
+     "code": "0603",
+     "value": "0603",
+     "label": "0603 (1608)"
+    },
+    {
+     "code": "0805",
+     "value": "0805",
+     "label": "0805 (2012)"
+    },
+    {
+     "code": "1206",
+     "value": "1206",
+     "label": "1206 (3216)"
+    },
+    {
+     "code": "1210",
+     "value": "1210",
+     "label": "1210 (3225)"
+    },
+    {
+     "code": "1812",
+     "value": "1812",
+     "label": "1812 (4532)"
+    }
+   ]
+  },
+  {
+   "id": "dielectric",
+   "type": "enum",
+   "label": "Dielectric",
+   "length": 1,
+   "options": [
+    {
+     "code": "N",
+     "value": "NP0 (C0G)",
+     "label": "NP0 (C0G)"
+    },
+    {
+     "code": "B",
+     "value": "X7R",
+     "label": "X7R"
+    },
+    {
+     "code": "F",
+     "value": "Y5V",
+     "label": "Y5V"
+    },
+    {
+     "code": "X",
+     "value": "X5R",
+     "label": "X5R"
+    },
+    {
+     "code": "S",
+     "value": "X6S",
+     "label": "X6S"
+    },
+    {
+     "code": "A",
+     "value": "X7S",
+     "label": "X7S"
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "type": "value",
+   "label": "Capacitance",
+   "unit": "pF",
+   "encoding": "pf-3",
+   "length": 3,
+   "notes": "Two significant digits followed by the number of zeros; R is in place of the decimal point. Printed: 0R5 = 0.5 pF, 1R0 = 1.0 pF, 104 = 10x10^4 = 100 nF."
+  },
+  {
+   "id": "tol",
+   "type": "enum",
+   "label": "Tolerance",
+   "length": 1,
+   "options": [
+    {
+     "code": "A",
+     "value": "±0.05 pF",
+     "label": "±0.05 pF"
+    },
+    {
+     "code": "B",
+     "value": "±0.1 pF",
+     "label": "±0.1 pF"
+    },
+    {
+     "code": "C",
+     "value": "±0.25 pF",
+     "label": "±0.25 pF"
+    },
+    {
+     "code": "D",
+     "value": "±0.5 pF",
+     "label": "±0.5 pF"
+    },
+    {
+     "code": "F",
+     "value": "±1 %",
+     "label": "±1 %"
+    },
+    {
+     "code": "G",
+     "value": "±2 %",
+     "label": "±2 %"
+    },
+    {
+     "code": "J",
+     "value": "±5 %",
+     "label": "±5 %"
+    },
+    {
+     "code": "K",
+     "value": "±10 %",
+     "label": "±10 %"
+    },
+    {
+     "code": "M",
+     "value": "±20 %",
+     "label": "±20 %"
+    },
+    {
+     "code": "Z",
+     "value": "-20/+80 %",
+     "label": "-20/+80 %"
+    }
+   ]
+  },
+  {
+   "id": "voltage",
+   "type": "enum",
+   "label": "Rated voltage",
+   "length": 3,
+   "options": [
+    {
+     "code": "4R0",
+     "value": "4 V",
+     "label": "4 V"
+    },
+    {
+     "code": "6R3",
+     "value": "6.3 V",
+     "label": "6.3 V"
+    },
+    {
+     "code": "100",
+     "value": "10 V",
+     "label": "10 V"
+    },
+    {
+     "code": "160",
+     "value": "16 V",
+     "label": "16 V"
+    },
+    {
+     "code": "250",
+     "value": "25 V",
+     "label": "25 V"
+    },
+    {
+     "code": "500",
+     "value": "50 V",
+     "label": "50 V"
+    },
+    {
+     "code": "101",
+     "value": "100 V",
+     "label": "100 V"
+    }
+   ]
+  },
+  {
+   "id": "term",
+   "type": "enum",
+   "label": "Termination",
+   "length": 1,
+   "options": [
+    {
+     "code": "C",
+     "value": "Cu/Ni/Sn",
+     "label": "Cu/Ni/Sn"
+    }
+   ]
+  },
+  {
+   "id": "pack",
+   "type": "enum",
+   "label": "Packaging style",
+   "length": 1,
+   "options": [
+    {
+     "code": "T",
+     "value": "7\" reeled",
+     "label": "7\" reeled"
+    },
+    {
+     "code": "G",
+     "value": "13\" reeled",
+     "label": "13\" reeled"
+    }
+   ]
+  }
+ ],
+ "constraints": [
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "S",
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "S",
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "S",
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "S",
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0603",
+    "dielectric": "B",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "S",
+     "X"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "D",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "D",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "D",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "D",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0805",
+    "dielectric": "B",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "D",
+     "I"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "J",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "C",
+     "J",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "C",
+     "J",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "C",
+     "J",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "C",
+     "D",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1206",
+    "dielectric": "B",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "B",
+     "C",
+     "D",
+     "G",
+     "P"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "C",
+     "D",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "C",
+     "D",
+     "G",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "C",
+     "D",
+     "G",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "C",
+     "D",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "1210",
+    "dielectric": "B",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "C",
+     "D",
+     "G",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "text": "Thickness is not in the number. thicknessClass lists the symbols the X7R capacitance table (sheet 7-2) shows for that size/voltage; the actual symbol depends on the capacitance row. 35 V parts exist in the 1206/1210 X7R table, but the How-to-order table lists no 35 V code, so no number is generated for them."
+  }
+ ],
+ "notInPartNumber": [
+  "thickness"
+ ],
+ "source": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+  "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+  "rev": "Sep. 2021",
+  "page": 2,
+  "retrieved": "2026-11-27"
+ },
+ "verified": true,
+ "notes": "Section 4 HOW TO ORDER on sheet page 2. The number has no series prefix. Automotive MT series uses a different scheme and is not covered."
+}

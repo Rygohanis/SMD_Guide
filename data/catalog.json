@@ -2,32 +2,193 @@
   "schema": 1,
   "notes": "Index of all datasets. Adding a new part type (e.g. SOT-23) = add an entry here + a data file + a 3D shape builder for its `shape`. Planned entries (phase 2, file null) appear greyed in search.",
   "manufacturers": [
-    { "id": "KOA",         "name": "KOA Speer" },
-    { "id": "Vishay",      "name": "Vishay" },
-    { "id": "Yageo",       "name": "Yageo" },
-    { "id": "KYOCERA AVX", "name": "KYOCERA AVX", "aliases": ["avx", "kyocera"] },
-    { "id": "ASJ",         "name": "ASJ" },
-    { "id": "Murata",      "name": "Murata", "phase": 2 },
-    { "id": "Isabellenhuette", "name": "Isabellenhütte", "aliases": ["isabellenhütte", "isa"], "phase": 2 }
+    {
+      "id": "KOA",
+      "name": "KOA Speer"
+    },
+    {
+      "id": "Vishay",
+      "name": "Vishay"
+    },
+    {
+      "id": "Yageo",
+      "name": "Yageo"
+    },
+    {
+      "id": "KYOCERA AVX",
+      "name": "KYOCERA AVX",
+      "aliases": [
+        "avx",
+        "kyocera"
+      ]
+    },
+    {
+      "id": "ASJ",
+      "name": "ASJ"
+    },
+    {
+      "id": "Murata",
+      "name": "Murata",
+      "phase": 2
+    },
+    {
+      "id": "Isabellenhuette",
+      "name": "Isabellenhütte",
+      "aliases": [
+        "isabellenhütte",
+        "isa"
+      ],
+      "phase": 2
+    },
+    {
+      "id": "Walsin",
+      "name": "Walsin Technology",
+      "aliases": [
+        "wtc",
+        "psa"
+      ],
+      "phase": 2
+    },
+    {
+      "id": "PDC",
+      "name": "Prosperity Dielectrics (PDC)",
+      "aliases": [
+        "prosperity"
+      ],
+      "phase": 2
+    }
   ],
   "datasets": [
     {
-      "id": "res-thickfilm", "phase": 1, "file": "resistors.thickfilm.json",
-      "family": "Passive", "category": "Resistor", "technology": "Thick film",
-      "shape": "chip-resistor", "dims": ["L", "W", "H"],
+      "id": "res-thickfilm",
+      "phase": 1,
+      "file": "resistors.thickfilm.json",
+      "family": "Passive",
+      "category": "Resistor",
+      "technology": "Thick film",
+      "shape": "chip-resistor",
+      "dims": [
+        "L",
+        "W",
+        "H"
+      ],
       "params": [],
-      "keywords": ["resistor", "res", "r", "thick film", "thickfilm", "chip resistor"]
+      "keywords": [
+        "resistor",
+        "res",
+        "r",
+        "thick film",
+        "thickfilm",
+        "chip resistor"
+      ]
     },
     {
-      "id": "mlcc", "phase": 1, "file": "mlcc.json",
-      "family": "Passive", "category": "Capacitor", "technology": "MLCC",
-      "shape": "chip-mlcc", "dims": ["L", "W", "H"],
-      "params": [ { "id": "voltage", "label": "Rated voltage", "unit": "V", "values": [6.3, 10, 16, 25, 50, 100, 200, 250, 500, 630] } ],
-      "keywords": ["mlcc", "capacitor", "cap", "c", "ceramic", "x7r"]
+      "id": "mlcc",
+      "phase": 1,
+      "file": "mlcc.json",
+      "family": "Passive",
+      "category": "Capacitor",
+      "technology": "MLCC",
+      "shape": "chip-mlcc",
+      "dims": [
+        "L",
+        "W",
+        "H"
+      ],
+      "params": [
+        {
+          "id": "voltage",
+          "label": "Rated voltage",
+          "unit": "V",
+          "values": [
+            6.3,
+            10,
+            16,
+            25,
+            50,
+            100,
+            200,
+            250,
+            500,
+            630
+          ]
+        }
+      ],
+      "keywords": [
+        "mlcc",
+        "capacitor",
+        "cap",
+        "c",
+        "ceramic",
+        "x7r"
+      ]
     },
-    { "id": "res-thinfilm", "phase": 2, "file": null, "family": "Passive", "category": "Resistor", "technology": "Thin film", "shape": "chip-resistor", "keywords": ["thin film", "thinfilm"] },
-    { "id": "shunt-lowohm", "phase": 2, "file": null, "family": "Passive", "category": "Resistor", "technology": "Current sense / shunt", "shape": "shunt", "keywords": ["shunt", "current sense", "low ohm"], "notes": "2010 shunts <7 mOhm (Isabellenhuette, KOA) use different pad designs." },
-    { "id": "mlcc-metal-frame", "phase": 2, "file": null, "family": "Passive", "category": "Capacitor", "technology": "MLCC metal frame (L/J lead)", "shape": "mlcc-leaded", "keywords": ["metal frame", "leaded", "kr3", "krm", "l-type", "j-type", "psa"] },
-    { "id": "sot-23", "phase": 2, "file": null, "family": "Discrete", "category": "Transistor / diode", "technology": "SOT-23", "shape": "sot", "keywords": ["sot", "sot23", "sot-23", "transistor"] }
+    {
+      "id": "res-thinfilm",
+      "phase": 2,
+      "file": null,
+      "family": "Passive",
+      "category": "Resistor",
+      "technology": "Thin film",
+      "shape": "chip-resistor",
+      "keywords": [
+        "thin film",
+        "thinfilm"
+      ]
+    },
+    {
+      "id": "shunt-lowohm",
+      "phase": 2,
+      "file": null,
+      "family": "Passive",
+      "category": "Resistor",
+      "technology": "Current sense / shunt",
+      "shape": "shunt",
+      "keywords": [
+        "shunt",
+        "current sense",
+        "low ohm"
+      ],
+      "notes": "2010 shunts <7 mOhm (Isabellenhuette, KOA) use different pad designs."
+    },
+    {
+      "id": "mlcc-metal-frame",
+      "phase": 2,
+      "file": null,
+      "family": "Passive",
+      "category": "Capacitor",
+      "technology": "MLCC leaded / stacked (L/J lead)",
+      "shape": "mlcc-leaded",
+      "keywords": [
+        "fe",
+        "j-type",
+        "kr3",
+        "krm",
+        "l-type",
+        "leaded",
+        "mega cap",
+        "metal frame",
+        "pdc",
+        "psa",
+        "stacked",
+        "walsin"
+      ],
+      "notes": "Phase II: Murata metal-frame (KRM/KR3) and PSA/Walsin group PDC FE stacked caps with L/J/K/B/straight leads (PDC MLCC catalog Mar 2020 p.28)."
+    },
+    {
+      "id": "sot-23",
+      "phase": 2,
+      "file": null,
+      "family": "Discrete",
+      "category": "Transistor / diode",
+      "technology": "SOT-23",
+      "shape": "sot",
+      "keywords": [
+        "sot",
+        "sot23",
+        "sot-23",
+        "transistor"
+      ]
+    }
   ]
 }

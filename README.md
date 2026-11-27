@@ -4,7 +4,7 @@
 
 Live site: **https://rygohanis.github.io/SMD_Guide/**
 
-Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from KOA, Vishay, Yageo, KYOCERA AVX and ASJ side by side. It shows:
+Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin and PDC side by side. It shows:
 
 - the **typical part in 3D**: the average nominal across makers, with dimension callouts
 - the **tolerance envelope**: the min of mins and max of maxes, which a footprint has to clear
