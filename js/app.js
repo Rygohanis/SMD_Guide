@@ -18,7 +18,7 @@ const MFR = {
   Vishay: { key: 'vishay', short: 'Vishay', shape: 'square' },
   Yageo: { key: 'yageo', short: 'Yageo', shape: 'triangle' },
   'KYOCERA AVX': { key: 'avx', short: 'AVX', shape: 'diamond' },
-  ASJ: { key: 'asj', short: 'ASJ', shape: 'cross' },
+  ASJ: { key: 'asj', short: 'ASJ', shape: 'hexagon' },
   Walsin: { key: 'walsin', short: 'Walsin', shape: 'tri-down' },
   PDC: { key: 'pdc', short: 'PDC', shape: 'plus' },
 };
@@ -40,7 +40,8 @@ function mark(shape, x, y, r, color, hollow = false) {
     case 'diamond': return `<polygon points="${x},${y - r * 1.15} ${x + r * 1.15},${y} ${x},${y + r * 1.15} ${x - r * 1.15},${y}"${st}/>`;
     case 'tri-down': return `<polygon points="${x},${y + r * 1.1} ${x + r},${y - r * .75} ${x - r},${y - r * .75}"${st}/>`;
     case 'plus': return `<path d="M${x - r * 1.1} ${y}H${x + r * 1.1}M${x} ${y - r * 1.1}V${y + r * 1.1}" style="stroke:${color};stroke-width:2.4;fill:none"/>`;
-    default: return `<path d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}" style="stroke:${color};stroke-width:2.2;fill:none"/>`;
+    case 'hexagon': { const q = r * 1.15, w = q * .866; return `<polygon points="${x},${y - q} ${x + w},${y - q / 2} ${x + w},${y + q / 2} ${x},${y + q} ${x - w},${y + q / 2} ${x - w},${y - q / 2}"${st}/>`; }
+    default: return `<circle cx="${x}" cy="${y}" r="${r}"${st}/>`;
   }
 }
 const markSvg = (m, size = 14, r = 4.5) => `<svg width="${size}" height="${size}" aria-hidden="true">${mark(MFR[m]?.shape, size / 2, size / 2, r, col(m))}</svg>`;
@@ -348,7 +349,7 @@ function renderViewer(c) {
 const layerObj = () => Object.fromEntries(LAYER_KEYS.map((l) => [l, state.layers.has(l)]));
 function syncKeys() {
   document.querySelectorAll('.key[data-layer]').forEach((k) => k.setAttribute('aria-pressed', String(state.layers.has(k.dataset.layer))));
-  document.querySelectorAll('.key[data-view]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.view === state.view)));
+  document.querySelectorAll('.vbtn[data-view]').forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.view === state.view)));
 }
 async function initViewer() {
   const host = $('#vp');
@@ -684,7 +685,7 @@ $('#reset-view').addEventListener('click', () => {
   try { viewer?.resetView(); } catch (err) { console.error(err); }
   state.view = 'iso'; appliedView = 'iso'; syncKeys(); syncHash();
 });
-document.querySelectorAll('.key[data-view]').forEach((k) => k.addEventListener('click', () => {
+document.querySelectorAll('.vbtn[data-view]').forEach((k) => k.addEventListener('click', () => {
   state.view = k.dataset.view;
   try { viewer?.setView(state.view); appliedView = state.view; } catch (err) { console.error(err); }
   syncKeys(); syncHash();

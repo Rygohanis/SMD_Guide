@@ -58,3 +58,24 @@ Normalize every manufacturer's drawing to this form (X = along component length 
 ```json
 { "schema": 1, "category": "resistor-thickfilm" | "mlcc", "generated": "2026-11-27", "parts": [ ... ] }
 ```
+
+## MLCC metal lead frame record (`data/mlcc.metalframe.json` → `parts[]`)
+Also called "metal frame", "metal terminal", "MegaCap" (TDK CKG), "Mega cap Stacked" (PDC FE), KEMET KPS, Murata KRM/KR3.
+```json
+{
+  "mfr": "PDC", "series": "FE", "size": "1210", "mfrSizeCode": "1A",
+  "leadType": "L",          // "L" = feet bend outward, "J" = leads fold under the body, "S" straight, other codes as printed
+  "chips": 1,               // number of stacked ceramic chips (1, 2, ...)
+  "L": Dim,                 // overall length INCLUDING leads, as the datasheet defines it (state the definition in notes)
+  "W": Dim,                 // overall width
+  "T": Dim,                 // overall height incl. frame/standoff (or the thickness classes below)
+  "E": Dim,                 // lead foot / terminal land length
+  "leadThickness": Dim,     // metal frame sheet thickness, if given
+  "standoff": Dim,          // gap PCB → ceramic body, if given
+  "thickness": [ { "code": "", "T": Dim, "voltages": [], "chips": 1, "notes": "" } ],   // when T depends on voltage/cap/stack
+  "land": Land, "landSource": Source,
+  "source": Source, "verified": true, "notes": ""
+}
+```
+- `size` = the EIA case code the maker uses for the part (e.g. 1210, 1812, 2220, 2225). If the maker uses only metric codes, convert and note the original.
+- If the drawing has dimensions not listed here, add them under `extra: { "<label as printed>": Dim }` and describe them in `notes`.

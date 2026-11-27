@@ -71,13 +71,17 @@
     <div class="body" id="main">
       <div class="views">
         <div class="cap"><span class="v">View A</span><span class="d" id="va-d">Isometric, typical part (average nominal of selected makers)</span><span class="s">Drag to rotate, scroll to zoom</span></div>
+        <div class="vp-wrap">
         <div id="vp" role="img" aria-label="3D view of the selected part"></div>
-        <div class="views-bar" role="group" aria-label="Preset views in View A">
-          <button type="button" class="key vkey" data-view="iso" aria-pressed="true"><span class="lamp"></span>Iso</button>
-          <button type="button" class="key vkey" data-view="top" aria-pressed="false"><span class="lamp"></span>Top</button>
-          <button type="button" class="key vkey" data-view="bottom" aria-pressed="false"><span class="lamp"></span>Bottom</button>
-          <button type="button" class="key vkey" data-view="front" aria-pressed="false"><span class="lamp"></span>Front</button>
-          <button type="button" class="key vkey" data-view="side" aria-pressed="false"><span class="lamp"></span>Side</button>
+          <div class="vtools" role="group" aria-label="Preset views in View A">
+            <button type="button" class="vbtn" data-view="iso" aria-label="Isometric view" title="Isometric view" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5Z"/><path d="M12 3L20 7.5L12 12L4 7.5Z" fill="currentColor" fill-opacity=".3"/><path d="M12 12V21"/></svg></button>
+            <button type="button" class="vbtn" data-view="top" aria-label="Top view" title="Top view" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11"/><rect x="5" y="10" width="14" height="4" fill="currentColor" fill-opacity=".3"/><path d="M12 2V7M9.5 4.7L12 7.2L14.5 4.7"/></svg></button>
+            <button type="button" class="vbtn" data-view="bottom" aria-label="Bottom view" title="Bottom view" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="11"/><rect x="5" y="10" width="14" height="4" fill="currentColor" fill-opacity=".3"/><path d="M12 22V17M9.5 19.3L12 16.8L14.5 19.3"/></svg></button>
+            <button type="button" class="vbtn" data-view="front" aria-label="Front view" title="Front view" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="6" width="11" height="12" fill="currentColor" fill-opacity=".3"/><path d="M2 12H7.5M5.3 9.6L7.7 12L5.3 14.4"/></svg></button>
+            <button type="button" class="vbtn" data-view="side" aria-label="Side view" title="Side view" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="6" height="14" fill="currentColor" fill-opacity=".3"/><path d="M22 12H14.5M16.7 9.6L14.3 12L16.7 14.4"/></svg></button>
+            <span class="vsep" aria-hidden="true"></span>
+            <button type="button" class="vbtn" id="reset-view" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19.5 12A7.5 7.5 0 1 1 17.3 6.7"/><path d="M19 3V7.5H14.5"/></svg></button>
+          </div>
         </div>
         <div class="keys" role="group" aria-label="Layers in View A">
           <button type="button" class="key" data-layer="body" aria-pressed="true"><span class="lamp"></span>Body and terminations</button>
@@ -85,7 +89,6 @@
           <button type="button" class="key" data-layer="land" aria-pressed="true"><span class="lamp"></span>Land pattern</button>
           <button type="button" class="key" data-layer="mfr" aria-pressed="false"><span class="lamp"></span>Manufacturer outlines</button>
           <button type="button" class="key" data-layer="dims2" aria-pressed="false"><span class="lamp"></span>Terminal dims</button>
-          <button type="button" class="key reset" id="reset-view"><span class="rst" aria-hidden="true">&#8634;</span>Reset view</button>
         </div>
 
         <div class="row2">
