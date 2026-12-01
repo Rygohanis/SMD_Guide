@@ -1,13 +1,13 @@
 // node tests/core.test.mjs  → prints stats tables for hand-checking and asserts basics.
 import assert from 'node:assert/strict';
-import { loadData, select, stats, ipc7351, PHASE1_SIZES, buildIndex, parseQuery, searchSheets } from '../js/core.js';
+import { loadData, select, stats, ipc7351, datasetSizes, buildIndex, parseQuery, searchSheets } from '../js/core.js';
 
 const data = await loadData();
 let fails = 0;
 const check = (name, fn) => { try { fn(); } catch (e) { fails++; console.error('FAIL', name, e.message); } };
 
 for (const cat of ['res-thickfilm', 'mlcc']) {
-  for (const size of PHASE1_SIZES) {
+  for (const size of datasetSizes(data, cat)) {
     for (const v of cat === 'mlcc' ? [null, 16, 50] : [null]) {
       const recs = select(data, cat, size, { voltage: v });
       const s = stats(recs);
@@ -38,13 +38,13 @@ console.log('\nindex:', sheets.length, 'sheets');
 for (const t of ['0805', 'yageo mlcc', '2012', 'thick film 1206', 'avx 50v', 'kyocera 0603', 'koa mlcc', 'sot23', 'shunt', 'isabellenhütte', 'vishay 1210 res', '']) console.log(`  "${t}" →`, JSON.stringify(q(t).chips.map((c) => c.type + ':' + c.value)), hits(t).join(' '));
 check('0805 → 2 sheets', () => assert.deepEqual(hits('0805').sort(), ['mlcc/0805', 'res-thickfilm/0805']));
 check('metric 2012 → 0805', () => assert.deepEqual(q('2012').sizes, ['0805']));
-check('yageo mlcc', () => assert.equal(hits('yageo mlcc').length, 4));
+check('yageo mlcc', () => assert.equal(hits('yageo mlcc').length, new Set(data.datasets.mlcc.parts.filter((p) => p.mfr === 'Yageo').map((p) => p.size)).size));
 check('thick film 1206', () => assert.deepEqual(hits('thick film 1206'), ['res-thickfilm/1206']));
 check('koa mlcc → none', () => assert.equal(hits('koa mlcc').length, 0));
 check('sot23 → planned', () => assert.deepEqual(hits('sot23'), ['sot-23']));
 check('isabellenhütte → mfr', () => assert.deepEqual(q('isabellenhütte').mfrs, ['Isabellenhuette']));
 check('avx 50v → mlcc only', () => assert.ok(hits('avx 50v').every((h) => h.startsWith('mlcc/'))));
-check('empty → 14 live sheets', () => assert.equal(hits('').length, 14));
+check('empty → one live sheet per dataset × size', () => assert.equal(hits('').length, Object.keys(data.datasets).reduce((n, id) => n + datasetSizes(data, id).length, 0)));
 check('j-lead 2220 → leaded sheet', () => assert.deepEqual(hits('j-lead 2220'), ['mlcc-metal-frame/2220']));
 check('PDC FE H unknown (Table I unmapped)', () => {
   const p = select(data, 'mlcc-metal-frame', '1210', { leadType: 'J', chips: 1 }).find((r) => r.mfr === 'PDC');

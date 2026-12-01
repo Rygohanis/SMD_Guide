@@ -34,7 +34,7 @@ flowchart LR
     WP7 --> WP8
   end
   subgraph P2["Phase II"]
-    Q1[0402 · 1812 · 2010 · 2512 detail]
+    Q1[0402 detail<br/>1218·1808·1812·1825·2010·2220·2225·2512 ✅]
     Q2[2010 shunts <7 mΩ<br/>Isabellenhütte / KOA pads]
     Q3[Murata metal-frame caps<br/>L-type / J-type leads]
     Q4[Thin film · anti-sulfur · current sense]
@@ -72,6 +72,8 @@ WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
 - **WP10 part number engine DONE**: `js/pn.js` (decode/encode/describe), search decode + per-sheet builder panel, 282 tests. Known: the KEMET KPS datasheet contradicts itself (chart label C1210C224K5R2C vs the 2-chip = M-only ordering rule; the engine follows the rule).
 - **WP11 distributor cross-check built, tested offline**: `scripts/crosscheck.mjs` (Mouser + DigiKey, `.env` or repo secrets), `tests/crosscheck.test.mjs` with synthetic fixtures, weekly `.github/workflows/crosscheck.yml`, and a "Distributor check" column in each sheet's table ("not checked yet" until `data/crosscheck.json` exists). The Mouser/DigiKey response field names come from public docs and are NOT confirmed: re-check them on the first live run (raw responses go to `.cache/crosscheck/`).
 - WP11 principle: **datasheet = master**. Distributors give an existence/lifecycle check and discrepancy hints only; they never change `data/*.json`. Dimension results are `agrees | differs | n/a | known-distributor-error`, kept in `data/crosscheck.json` and the Action PR body (maintainer checklist), not on the public sheet. Confirmed distributor mistakes go in the hand-maintained `distributorErrata` list (preserved by the merge). A different distributor datasheet URL is a hint to check for a newer revision, never a replacement for our citation.
+- **Bigger sizes (2026-12-01)**: resistors 1218 (Vishay, Yageo), 2010 + 2512 (KOA, Vishay, Yageo, ASJ unverified); chip MLCC 1812 (Vishay, Yageo, AVX KGM, PDC, Walsin, Murata unverified, Knowles), 2220 (Vishay, Yageo, AVX, PDC, Murata, Knowles), plus 1808 (Vishay, Knowles), 1825 + 2225 (Vishay, AVX, PDC, Knowles). Sheets, ruler and search are data-driven (sizes sorted by EIA order); `PHASE1_SIZES` removed.
+  - Not offered in the cited series: Walsin WR resistors stop at 1210 (a separate WR18X/WR20X/WR25X power sheet exists: add only if wanted). Walsin GP MLCC stops at 1812. Samsung CL Standard has no X7R lineup at 1812/2220 (only dimension/thickness-code rows), so nothing added.
 Next: create the Mouser and DigiKey keys, do the first live run (it confirms the constructed example part numbers), commit the real `data/crosscheck.json`.
 
 ### Metal lead frame data limits
@@ -82,6 +84,11 @@ Next: create the Mouser and DigiKey keys, do the first live run (it confirms the
 ## Known data items to resolve
 - KYOCERA AVX MLCC: dimensions in `mlcc.json` come from the **KGM** series datasheet, but `partnumbers/kyocera-avx-x7r.json` is the classic X7R (`08055C104KAT2A`) scheme. Align: re-read the dimensions from X7RDielectric.pdf, or add the KGM PN scheme.
 - Several PN examples are constructed from templates, not printed (Vishay VJ, Yageo CC, AVX `08055C104KAT2A`, KOA no-space form). WP11 distributor check must confirm them.
+- ASJ CR 2010 (CR50) / 2512 (CR63): from an old undated datasheet whose rows say "Consult Factory"; dropped from the current one. verified:false, no land.
+- KOA 2010 land: Appendix B prints the row "W2H/2H" with A 3.3/3.5 and B 6.1/6.3. We took the first value as W2H (by label order). Confirm with KOA.
+- Murata: catalogs are discontinued. Current source = per-part Reference Sheets on pim.murata.com (`.../<PN>-<rev>-EN_PDF_CERAMICCAPACITORSMD`, land Table 2 on sheet p.30). Use it to refresh the 0603–1210 records (C02E 2016). GRM 1812/2220 X7R are only the 250 V–1 kV line in the catalog, which lists "only a portion of the lineup". GRM43 1812 is verified:false (C02E values, no current GRM43 sheet read). No thickness constraint for sizes 43/55 in the PN pattern, so real parts aren't rejected.
+- PDC FN: the existing records cite sheet FN-000-001-21 (2023/04/07), but the cited szlcsc URL now serves FN-000-001-15 (2019/11/12). The 1206/1210 values match -15. The new 1812–2225 records cite -15. Find a -21 copy or re-cite.
+- Yageo UPY-GPHC: 1812 JB width tolerance is ±0.2 in Table 1 (p.3) but ±0.3 in Table 7 (p.9). We use Table 1.
 - ASJ CR: 3- vs 4-digit value code for E24 at ±1 % is unclear. ASJ 1210 resistor dims are unverified (dropped from the current datasheet).
 
 ## Open questions for Phase II

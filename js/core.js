@@ -2,7 +2,6 @@
 // Style-agnostic: no DOM, no Three.js. Works in the browser and in Node (for tests).
 
 export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC', 'Murata', 'Samsung', 'Knowles', 'TDK', 'KEMET'];
-export const PHASE1_SIZES = ['0603', '0805', '1206', '1210'];
 export const VOLTAGES = [6.3, 10, 16, 25, 50, 100, 200, 250, 500, 630];
 
 const round = (v, d = 3) => (v == null ? null : Math.round(v * 10 ** d) / 10 ** d);
@@ -122,6 +121,13 @@ function normalizeLeaded(part, base, voltage) {
   };
 }
 
+/** EIA sizes that have records in a dataset, shortest body first (unknown sizes last, by name). */
+export function datasetSizes(data, datasetId) {
+  const len = Object.fromEntries(data.eia.sizes.map((s) => [s.imperial, s.L]));
+  return [...new Set((data.datasets[datasetId]?.parts || []).map((p) => p.size))]
+    .sort((a, b) => (len[a] ?? 99) - (len[b] ?? 99) || a.localeCompare(b));
+}
+
 /** Lead types and chip counts available for a leaded sheet (for the UI selectors). */
 export function leadedOptions(data, datasetId, size) {
   const parts = (data.datasets[datasetId]?.parts || []).filter((p) => p.size === size);
@@ -158,7 +164,8 @@ export function buildIndex(data) {
       sheets.push({ id: `${meta.id}`, datasetId: meta.id, size: null, metric: null, mfrs: [], phase: meta.phase ?? 2, meta, planned: true });
       continue;
     }
-    const sizes = [...new Set(ds.parts.map((p) => p.size))];
+    const eiaIdx = (s) => { const i = data.eia.sizes.findIndex((e) => e.imperial === s); return i < 0 ? 1e9 : i; };
+    const sizes = [...new Set(ds.parts.map((p) => p.size))].sort((a, b) => eiaIdx(a) - eiaIdx(b));   // EIA order, not file order
     for (const size of sizes) {
       const parts = ds.parts.filter((p) => p.size === size);
       sheets.push({

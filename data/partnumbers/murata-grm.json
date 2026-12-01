@@ -10,9 +10,11 @@
     "GRM21BR71E105KA99L",
     "GRM188R71C104KA01D",
     "GRM31CR72A225KA73L",
-    "GRM31MR71H105KA88L"
+    "GRM31MR71H105KA88L",
+    "GRM55DR72E105KW01L",
+    "GRM55DR73A104KW01L"
   ],
-  "constructedExampleNote": "The per-part Reference Sheets print the part number with a packaging placeholder in the title (e.g. \"GRM21BR71H104KA01_\", \"_: packaging code\") and the packaging letter in the part-number-system row (L for these 0805/1206 sheets, D for the 0603 sheet). The examples above are those cells joined. The catalog part lists print \"GRM21BR71C225KA12#\" (# = packaging code).",
+  "constructedExampleNote": "The per-part Reference Sheets print the part number with a packaging placeholder in the title (e.g. \"GRM21BR71H104KA01_\", \"_: packaging code\") and the packaging letter in the part-number-system row (L for these 0805/1206 sheets, D for the 0603 sheet). The examples above are those cells joined. The catalog part lists print \"GRM21BR71C225KA12#\" (# = packaging code). The 2220 examples are the title (\"GRM55DR72E105KW01_\") plus the packaging code L of the current Reference Sheets (Jun.30,2026), whose part-number-system row prints GRM 55 D R7 2E 105 K W01 L. No 1812 example is listed because no GRM43 sheet was read.",
   "segments": [
     {
       "id": "prefix",
@@ -44,6 +46,16 @@
           "code": "32",
           "value": "1210",
           "label": "3.2x2.5 mm, 1210"
+        },
+        {
+          "code": "43",
+          "value": "1812",
+          "label": "4.5x3.2 mm, 1812"
+        },
+        {
+          "code": "55",
+          "value": "2220",
+          "label": "5.7x5.0 mm, 2220"
         }
       ]
     },
@@ -422,5 +434,5 @@
     "retrieved": "2026-11-27"
   },
   "verified": true,
-  "notes": "Catalog part-numbering example is \"GR M 18 8 B1 1H 102 K A01 D\" (GRM188B11H102KA01D, JIS B). Series ID GRM = general purpose; GR3/GRJ/GQM/GJM are other series with the same code layout."
+  "notes": "Catalog part-numbering example is \"GR M 18 8 B1 1H 102 K A01 D\" (GRM188B11H102KA01D, JIS B). Series ID GRM = general purpose; GR3/GRJ/GQM/GJM are other series with the same code layout. 1812 (43) and 2220 (55) were added from the current Murata part-numbering document (SMD-EN, size code table: 43 = 4.5x3.2 mm 1812, 55 = 5.7x5.0 mm 2220) and Reference Sheets of Jun.30,2026. In the GRM series these two sizes are only the medium-voltage X7R line (250 V to 1 kV); No thickness constraint is set for 43/55: the catalog lists only a portion of the lineup (C02E Dec 2016: Q, D for 1812; current sheets: D for 2220), so a constraint could reject real parts."
 }

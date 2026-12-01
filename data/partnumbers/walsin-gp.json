@@ -572,6 +572,70 @@
    }
   },
   {
+   "if": {
+    "dielectric": "B",
+    "size": "1812",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "D"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "B",
+    "size": "1812",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "D"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "B",
+    "size": "1812",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "D"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "B",
+    "size": "1812",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "D",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "B",
+    "size": "1812",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "D",
+     "K",
+     "M"
+    ]
+   }
+  },
+  {
    "text": "Thickness is not in the number. thicknessClass lists the symbols the X7R capacitance table (sheet 7-2) shows for that size/voltage; the actual symbol depends on the capacitance row. 35 V parts exist in the 1206/1210 X7R table, but the How-to-order table lists no 35 V code, so no number is generated for them."
   }
  ],

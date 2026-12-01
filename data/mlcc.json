@@ -259,6 +259,321 @@
    "notes": "BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF."
   },
   {
+   "mfr": "Vishay",
+   "series": "VJ Commercial (C0G/NP0 and X7R)",
+   "size": "1808",
+   "mfrSizeCode": "VJ1808",
+   "L": {
+    "nom": 4.57,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 2.03,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "BW": {
+    "nom": 0.575,
+    "plus": 0.325,
+    "minus": 0.325
+   },
+   "thickness": [
+    {
+     "code": "max",
+     "T": {
+      "nom": 2.18,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200,
+      500,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "VJ Commercial datasheet gives ONE maximum thickness per case size: no thickness codes and no per-voltage thickness split. Voltages = X7R voltages offered for this case in the Selection Chart (pp.10-11, VOLTAGE row). Actual part thickness may be lower."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 2.4,
+    "gap": 3,
+    "notes": "Vishay table: A (pad width)=2.40, B (pad length)=1.50, C (pad gap)=3.00 mm. Generic MLCC pad guideline; reflow/wave not distinguished."
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay MLCC solder pad guidelines (Doc 45268)",
+    "rev": "Revision 17-Jan-2024",
+    "page": 15,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay VJ Commercial series datasheet (Doc 45199)",
+    "rev": "Revision 08-May-2026",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Dimension table (inch with mm in brackets) read from p.4; L/W as printed in mm. BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF. Voltage list verified against the rendered Selection Chart pages."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "VJ Commercial (C0G/NP0 and X7R)",
+   "size": "1812",
+   "mfrSizeCode": "VJ1812",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.575,
+    "plus": 0.325,
+    "minus": 0.325
+   },
+   "thickness": [
+    {
+     "code": "max",
+     "T": {
+      "nom": 2.18,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "VJ Commercial datasheet gives ONE maximum thickness per case size: no thickness codes and no per-voltage thickness split. Voltages = X7R voltages offered for this case in the Selection Chart (pp.10-11, VOLTAGE row). Actual part thickness may be lower."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 3.6,
+    "gap": 3,
+    "notes": "Vishay table: A (pad width)=3.60, B (pad length)=1.50, C (pad gap)=3.00 mm. Generic MLCC pad guideline; reflow/wave not distinguished."
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay MLCC solder pad guidelines (Doc 45268)",
+    "rev": "Revision 17-Jan-2024",
+    "page": 15,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay VJ Commercial series datasheet (Doc 45199)",
+    "rev": "Revision 08-May-2026",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Dimension table (inch with mm in brackets) read from p.4; L/W as printed in mm. BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF. Voltage list verified against the rendered Selection Chart pages."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "VJ Commercial (C0G/NP0 and X7R)",
+   "size": "1825",
+   "mfrSizeCode": "VJ1825",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 6.4,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "BW": {
+    "nom": 0.575,
+    "plus": 0.325,
+    "minus": 0.325
+   },
+   "thickness": [
+    {
+     "code": "max",
+     "T": {
+      "nom": 2.18,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "VJ Commercial datasheet gives ONE maximum thickness per case size: no thickness codes and no per-voltage thickness split. Voltages = X7R voltages offered for this case in the Selection Chart (pp.10-11, VOLTAGE row). Actual part thickness may be lower."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 6.5,
+    "gap": 3,
+    "notes": "Vishay table: A (pad width)=6.50, B (pad length)=1.50, C (pad gap)=3.00 mm. Generic MLCC pad guideline; reflow/wave not distinguished."
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay MLCC solder pad guidelines (Doc 45268)",
+    "rev": "Revision 17-Jan-2024",
+    "page": 15,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay VJ Commercial series datasheet (Doc 45199)",
+    "rev": "Revision 08-May-2026",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Dimension table (inch with mm in brackets) read from p.4; L/W as printed in mm. BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF. Voltage list verified against the rendered Selection Chart pages."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "VJ Commercial (C0G/NP0 and X7R)",
+   "size": "2220",
+   "mfrSizeCode": "VJ2220",
+   "L": {
+    "nom": 5.59,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "W": {
+    "nom": 5.08,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "BW": {
+    "nom": 0.6,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "max",
+     "T": {
+      "nom": 2.18,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "VJ Commercial datasheet gives ONE maximum thickness per case size: no thickness codes and no per-voltage thickness split. Voltages = X7R voltages offered for this case in the Selection Chart (pp.10-11, VOLTAGE row). Actual part thickness may be lower."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 5.5,
+    "gap": 4.2,
+    "notes": "Vishay table: A (pad width)=5.50, B (pad length)=1.50, C (pad gap)=4.20 mm. Generic MLCC pad guideline; reflow/wave not distinguished. For safety capacitors the datasheet says A = 5.80 mm (note 4); the standard value 5.50 is stored."
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay MLCC solder pad guidelines (Doc 45268)",
+    "rev": "Revision 17-Jan-2024",
+    "page": 15,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay VJ Commercial series datasheet (Doc 45199)",
+    "rev": "Revision 08-May-2026",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Dimension table (inch with mm in brackets) read from p.4; L/W as printed in mm. BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF. Voltage list verified against the rendered Selection Chart pages."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "VJ Commercial (C0G/NP0 and X7R)",
+   "size": "2225",
+   "mfrSizeCode": "VJ2225",
+   "L": {
+    "nom": 5.59,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "W": {
+    "nom": 6.35,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "BW": {
+    "nom": 0.6,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "max",
+     "T": {
+      "nom": 2.18,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      50,
+      100,
+      200,
+      500,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "VJ Commercial datasheet gives ONE maximum thickness per case size: no thickness codes and no per-voltage thickness split. Voltages = X7R voltages offered for this case in the Selection Chart (pp.10-11, VOLTAGE row). Actual part thickness may be lower."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 6.5,
+    "gap": 4.2,
+    "notes": "Vishay table: A (pad width)=6.50, B (pad length)=1.50, C (pad gap)=4.20 mm. Generic MLCC pad guideline; reflow/wave not distinguished."
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay MLCC solder pad guidelines (Doc 45268)",
+    "rev": "Revision 17-Jan-2024",
+    "page": 15,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/45199/vjcommercialseries.pdf",
+    "doc": "Vishay VJ Commercial series datasheet (Doc 45199)",
+    "rev": "Revision 08-May-2026",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Dimension table (inch with mm in brackets) read from p.4; L/W as printed in mm. BW = Vishay termination (P) min/max converted to nom +/- half-range. Polymer (B) termination parts: length increased by 0.15 mm (doc note). The L/W table is per case size irrespective of dielectric, so C0G/NP0 dimensions are identical. T is a maximum (single-sided). Land guidelines (Doc 45268) are bound into the Doc 45199 PDF. Voltage list verified against the rendered Selection Chart pages."
+  },
+  {
    "mfr": "Yageo",
    "series": "CC / UPY-GPHC (General Purpose & High Cap. X7R)",
    "size": "0603",
@@ -905,6 +1220,175 @@
    "notes": "Top-level L/W = values of the first (thinnest) thickness class; every class carries its own L/W override. BW = L2/L3 min/max (Table 1) converted to nom +/- half-range; 1206 FC/FD differ (see thickness notes). The datasheet gives NO recommended land pattern (only L4 = minimum distance between terminations: 0603 0.4, 0805 0.7, 1206 1.4, 1210 1.4 mm, not a land pattern), so land is null. NP0/C0G datasheet (separate Yageo document) not read. Voltage mapping read from Tables 3-6 (pp.5-8)."
   },
   {
+   "mfr": "Yageo",
+   "series": "CC / UPY-GPHC (General Purpose & High Cap. X7R)",
+   "size": "1812",
+   "mfrSizeCode": "1812",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "JA",
+     "T": {
+      "nom": 0.85,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      50,
+      100,
+      200,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 4.5,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 3.2,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "notes": ""
+    },
+    {
+     "code": "JB",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50,
+      100,
+      200,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 4.5,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 3.2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "notes": "W tolerance +/-0.2 as printed in Table 1 (p.3); Table 7 (p.9) prints +/-0.3 for the same JB row (datasheet self-contradiction)."
+    },
+    {
+     "code": "JC",
+     "T": {
+      "nom": 1.6,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50,
+      100,
+      200,
+      250
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 4.5,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V",
+    "doc": "Yageo UPY-GPHC X7R datasheet, Table 1 and Table 7",
+    "rev": "Product Specification Nov. 6, 2026 V.29 (as printed)",
+    "page": 3,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Top-level L/W = values of the first (thinnest) thickness class; every class carries its own L/W override. BW = L2/L3 min 0.25 / max 0.75 (Table 1) converted to nom +/- half-range. L4 (min. distance between terminations) = 2.2 mm is not a land pattern; the datasheet gives NO recommended land pattern, so land is null. Voltage mapping read from Table 7 (p.9): every class occurs at 50, 100, 200 and 250 V. Table 1 W tolerance of JB (0.2) contradicts Table 7 (0.3); Table 1 used for consistency with the existing records. NP0/C0G datasheet (separate Yageo document) not read."
+  },
+  {
+   "mfr": "Yageo",
+   "series": "CC / UPY-GPHC (General Purpose & High Cap. X7R)",
+   "size": "2220",
+   "mfrSizeCode": "2220",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.5,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "KA",
+     "T": {
+      "nom": 1.15,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "L": {
+      "nom": 5.7,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 5,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "notes": "Only 470 nF and 1 uF at 50 V are listed in Table 7 (p.9)."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V",
+    "doc": "Yageo UPY-GPHC X7R datasheet, Table 1 and Table 7",
+    "rev": "Product Specification Nov. 6, 2026 V.29 (as printed)",
+    "page": 3,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Single thickness class KA. BW = L2/L3 min 0.25 / max 0.75 (Table 1) converted to nom +/- half-range. L4 = 3.8 mm is not a land pattern; the datasheet gives NO recommended land pattern, so land is null. 2220 is offered only at 50 V (Table 7, p.9). 1808/1825/2225 are not in this datasheet. NP0/C0G datasheet not read."
+  },
+  {
    "mfr": "KYOCERA AVX",
    "series": "KGM (standard X7R)",
    "size": "0603",
@@ -1413,6 +1897,363 @@
    "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table; voltage-to-letter mapping derived from cell positions in the capacitance grid (programmatic column mapping, cross-checked against the rendered image). NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
   },
   {
+   "mfr": "KYOCERA AVX",
+   "series": "KGM (standard X7R)",
+   "size": "1812",
+   "mfrSizeCode": "KGM43",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.61,
+    "plus": 0.36,
+    "minus": 0.36
+   },
+   "thickness": [
+    {
+     "code": "A",
+     "T": {
+      "nom": 1.4,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "B",
+     "T": {
+      "nom": 1.45,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "F",
+     "T": {
+      "nom": 2.21,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "J",
+     "T": {
+      "nom": 2.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    }
+   ],
+   "land": {
+    "padX": 1,
+    "padY": 3,
+    "gap": 3.6,
+    "notes": "AVX reflow table: D2=D4 (pad length)=1.00, D3 (gap)=3.60, D5 (pad width)=3.00, D1 (overall)=5.60 mm. Reflow only (KGM datasheet: 1812 is reflow only)."
+   },
+   "landSource": {
+    "url": "https://www.farnell.com/datasheets/2118263.pdf",
+    "doc": "KYOCERA AVX MLCC surface mounting guide (reflow)",
+    "rev": "Version 16.7 (older AVX-branded catalog)",
+    "page": 131,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://static.chipdip.ru/lib/310/DOC035310841.pdf",
+    "doc": "KYOCERA AVX KGM series X7R datasheet (TDS-SMDMLCC-0038)",
+    "rev": "Rev 3 (PDF created Aug 2023); mirror of kyocera-avx.com datasheet",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table (p.4); voltage-to-letter mapping read cell by cell from the rendered capacitance grid (letter occurs at that WVDC for any capacitance). 1812 columns: 16-500 V. NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
+  },
+  {
+   "mfr": "KYOCERA AVX",
+   "series": "KGM (standard X7R)",
+   "size": "1825",
+   "mfrSizeCode": "KGM44",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 6.4,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.61,
+    "plus": 0.36,
+    "minus": 0.36
+   },
+   "thickness": [
+    {
+     "code": "C",
+     "T": {
+      "nom": 2.21,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "F",
+     "T": {
+      "nom": 2.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    }
+   ],
+   "land": {
+    "padX": 1,
+    "padY": 6.35,
+    "gap": 3.6,
+    "notes": "AVX reflow table: D2=D4 (pad length)=1.00, D3 (gap)=3.60, D5 (pad width)=6.35, D1 (overall)=5.60 mm. Reflow only (KGM datasheet: 1825 is reflow only)."
+   },
+   "landSource": {
+    "url": "https://www.farnell.com/datasheets/2118263.pdf",
+    "doc": "KYOCERA AVX MLCC surface mounting guide (reflow)",
+    "rev": "Version 16.7 (older AVX-branded catalog)",
+    "page": 131,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://static.chipdip.ru/lib/310/DOC035310841.pdf",
+    "doc": "KYOCERA AVX KGM series X7R datasheet (TDS-SMDMLCC-0038)",
+    "rev": "Rev 3 (PDF created Aug 2023); mirror of kyocera-avx.com datasheet",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table (p.4); voltage-to-letter mapping read cell by cell from the rendered capacitance grid (letter occurs at that WVDC for any capacitance). 1825 columns: 50-200 V. NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
+  },
+  {
+   "mfr": "KYOCERA AVX",
+   "series": "KGM (standard X7R)",
+   "size": "2220",
+   "mfrSizeCode": "KGM55",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.5,
+    "minus": 0.5
+   },
+   "W": {
+    "nom": 5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.64,
+    "plus": 0.39,
+    "minus": 0.39
+   },
+   "thickness": [
+    {
+     "code": "Z",
+     "T": {
+      "nom": 2.21,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "C",
+     "T": {
+      "nom": 2.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      50,
+      100,
+      200,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 3.3,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      25,
+      500
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    }
+   ],
+   "land": {
+    "padX": 1,
+    "padY": 5,
+    "gap": 4.6,
+    "notes": "AVX reflow table: D2=D4 (pad length)=1.00, D3 (gap)=4.60, D5 (pad width)=5.00, D1 (overall)=6.60 mm. Reflow only (KGM datasheet: 2220 is reflow only)."
+   },
+   "landSource": {
+    "url": "https://www.farnell.com/datasheets/2118263.pdf",
+    "doc": "KYOCERA AVX MLCC surface mounting guide (reflow)",
+    "rev": "Version 16.7 (older AVX-branded catalog)",
+    "page": 131,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://static.chipdip.ru/lib/310/DOC035310841.pdf",
+    "doc": "KYOCERA AVX KGM series X7R datasheet (TDS-SMDMLCC-0038)",
+    "rev": "Rev 3 (PDF created Aug 2023); mirror of kyocera-avx.com datasheet",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table (p.4); voltage-to-letter mapping read cell by cell from the rendered capacitance grid (letter occurs at that WVDC for any capacitance). 2220 columns: 25-500 V. NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
+  },
+  {
+   "mfr": "KYOCERA AVX",
+   "series": "KGM (standard X7R)",
+   "size": "2225",
+   "mfrSizeCode": "KGM56",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 6.3,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.64,
+    "plus": 0.39,
+    "minus": 0.39
+   },
+   "thickness": [
+    {
+     "code": "D",
+     "T": {
+      "nom": 2.21,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    },
+    {
+     "code": "G",
+     "T": {
+      "nom": 2.8,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      50,
+      100,
+      200
+     ],
+     "dielectric": "X7R",
+     "notes": "T is Max Thickness"
+    }
+   ],
+   "land": {
+    "padX": 1,
+    "padY": 6.35,
+    "gap": 4.6,
+    "notes": "AVX reflow table: D2=D4 (pad length)=1.00, D3 (gap)=4.60, D5 (pad width)=6.35, D1 (overall)=6.60 mm. Reflow only (KGM datasheet: 2225 is reflow only)."
+   },
+   "landSource": {
+    "url": "https://www.farnell.com/datasheets/2118263.pdf",
+    "doc": "KYOCERA AVX MLCC surface mounting guide (reflow)",
+    "rev": "Version 16.7 (older AVX-branded catalog)",
+    "page": 131,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://static.chipdip.ru/lib/310/DOC035310841.pdf",
+    "doc": "KYOCERA AVX KGM series X7R datasheet (TDS-SMDMLCC-0038)",
+    "rev": "Rev 3 (PDF created Aug 2023); mirror of kyocera-avx.com datasheet",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "L/W/t tolerances from the KGM Rev 3 table header (t = 'Terminal', used as BW). Thickness letters and max values from the legend under the table (p.4); voltage-to-letter mapping read cell by cell from the rendered capacitance grid (letter occurs at that WVDC for any capacitance). 2225 columns: 50-200 V. NP0/C0G (separate AVX datasheet) not read. Soldering: Reflow only."
+  },
+  {
    "mfr": "PDC",
    "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
    "size": "0603",
@@ -1741,6 +2582,213 @@
    },
    "verified": true,
    "notes": "Newest PDC FN specification found (2023/04/07, official PDC approval sheet; read from a distributor mirror because pdc.com.tw serves only the Mar-2020 catalog). Thickness letters and X7R voltage columns read from the X7R capacitance table (sheet Table 7-2, pp.5-6) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB (termination band) from the dimension table, nominal +/- tolerance as printed. The PDC sheet gives NO recommended land pattern, so land is null. Only the X7R thickness/voltage mapping is stored; C0G has its own thickness letters per voltage (sheet Table 7-1). The older Mar-2020 catalog (FN, pp.48-50) differs slightly: 0805 L 2.10+-0.20, 1210 L 3.30+-0.40, and 1206 also lists thickness E (1.60+-0.20) at 25 V."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "1812",
+   "mfrSizeCode": "43",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.75,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "C",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "F",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-15",
+    "rev": "2019/11/12 / FN-000-001-15",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "PDC FN approval sheet FN-000-001-15 (2019/11/12, the file served at the cited URL; the 2023/04/07 sheet FN-000-001-21 cited on the other PDC FN records was NOT reachable, the URL now returns -15). L/W/BW (MB) from the dimension table (sheet p.2 = PDF p.4), nominal +/- tolerance as printed. Thickness letters and X7R voltage columns read from X7R table 7-2 (sheet p.6 = PDF p.7) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. Thickness values from Table 8 (PDF p.3). The sheet gives NO recommended land pattern, so land is null. The Mar-2020 PDC catalog (FN, pp.48-50) gives the same X7R letter/voltage mapping but L 4.60+-0.50 (this sheet: 4.50+-0.40)."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "1825",
+   "mfrSizeCode": "46",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 6.3,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.75,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "F",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-15",
+    "rev": "2019/11/12 / FN-000-001-15",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "PDC FN approval sheet FN-000-001-15 (2019/11/12, the file served at the cited URL; the 2023/04/07 sheet FN-000-001-21 cited on the other PDC FN records was NOT reachable, the URL now returns -15). L/W/BW (MB) from the dimension table (sheet p.2 = PDF p.4), nominal +/- tolerance as printed. Thickness letters and X7R voltage columns read from X7R table 7-2 (sheet p.6 = PDF p.7) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. Thickness values from Table 8 (PDF p.3). The sheet gives NO recommended land pattern, so land is null. The Mar-2020 PDC catalog (FN, pp.48-50) gives the same X7R letter/voltage mapping but L 4.60+-0.50 (this sheet: 4.50+-0.40). Not requested explicitly: 1825/2225 are listed for X7R in the same FN sheet. Catalog L for this size: 4.60+-0.50."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "2220",
+   "mfrSizeCode": "55",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.85,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "F",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-15",
+    "rev": "2019/11/12 / FN-000-001-15",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "PDC FN approval sheet FN-000-001-15 (2019/11/12, the file served at the cited URL; the 2023/04/07 sheet FN-000-001-21 cited on the other PDC FN records was NOT reachable, the URL now returns -15). L/W/BW (MB) from the dimension table (sheet p.2 = PDF p.4), nominal +/- tolerance as printed. Thickness letters and X7R voltage columns read from X7R table 7-2 (sheet p.6 = PDF p.7) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. Thickness values from Table 8 (PDF p.3). The sheet gives NO recommended land pattern, so land is null. The Mar-2020 PDC catalog (FN, pp.48-50) gives the same X7R letter/voltage mapping but L 5.70+-0.50 (this sheet: 5.70+-0.40)."
+  },
+  {
+   "mfr": "PDC",
+   "series": "FN (general purpose, C0G/X7R/X5R/X6S/X7S, <=50 V)",
+   "size": "2225",
+   "mfrSizeCode": "56",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 6.3,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.85,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "thickness": [
+    {
+     "code": "F",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      25,
+      50
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240510/EFC2A2EC5FA5425E3CBF6AF97A563DB0.pdf",
+    "doc": "PDC FN series approval sheet FN-000-001-15",
+    "rev": "2019/11/12 / FN-000-001-15",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "PDC FN approval sheet FN-000-001-15 (2019/11/12, the file served at the cited URL; the 2023/04/07 sheet FN-000-001-21 cited on the other PDC FN records was NOT reachable, the URL now returns -15). L/W/BW (MB) from the dimension table (sheet p.2 = PDF p.4), nominal +/- tolerance as printed. Thickness letters and X7R voltage columns read from X7R table 7-2 (sheet p.6 = PDF p.7) by cell position; a letter is listed for a voltage when it appears in at least one capacitance row of that column. Thickness values from Table 8 (PDF p.3). The sheet gives NO recommended land pattern, so land is null. The Mar-2020 PDC catalog (FN, pp.48-50) gives the same X7R letter/voltage mapping but L 5.70+-0.50 (this sheet: 5.70+-0.40). Not requested explicitly: 1825/2225 are listed for X7R in the same FN sheet. Catalog L for this size: 5.70+-0.50."
   },
   {
    "mfr": "Walsin",
@@ -2224,6 +3272,95 @@
    },
    "verified": true,
    "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy). Thickness symbols and X7R voltage columns read from sheet 7-2 (pp.7-8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column (a 35 V column exists for 1206/1210). Cells marked * are tolerance-restricted. BW = MB from the dimension table. 1210: C/T/D L 3.20+-0.30, W 2.50+-0.20; G/K/M L 3.20+-0.40, W 2.50+-0.30 (M: 3.20+-0.60 / 2.50+-0.50 for 100 V Cap>1uF, footnote #4). The sheet gives NO recommended land pattern, so land is null. Only the X7R mapping is stored; C0G/NP0 (sheet 7-1) uses its own thickness symbols. The automotive MT series is a different product and is not included."
+  },
+  {
+   "mfr": "Walsin",
+   "series": "General Purpose (C0G/X7R/X5R/X6S/X7S/Y5V, 4-100 V)",
+   "size": "1812",
+   "mfrSizeCode": "1812",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.75,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "thickness": [
+    {
+     "code": "D",
+     "T": {
+      "nom": 1.25,
+      "plus": 0.1,
+      "minus": 0.1
+     },
+     "voltages": [
+      10,
+      16,
+      25,
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "K",
+     "T": {
+      "nom": 2,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "voltages": [
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": ""
+    },
+    {
+     "code": "M",
+     "T": {
+      "nom": 2.5,
+      "plus": 0.3,
+      "minus": 0.3
+     },
+     "voltages": [
+      50,
+      100
+     ],
+     "dielectric": "X7R",
+     "notes": "Override L/W for this thickness.",
+     "L": {
+      "nom": 4.5,
+      "plus": 0.4,
+      "minus": 0.4
+     },
+     "W": {
+      "nom": 3.2,
+      "plus": 0.4,
+      "minus": 0.4
+     }
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2496/0201_to_1812%20Sizes_General_Purpose_Series_Rev2021.pdf",
+    "doc": "Walsin MLCC General Purpose Series approval sheet ASC_General Purpose_001AM_AS",
+    "rev": "Sep. 2021",
+    "page": 3,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Walsin Technology (PSA group) General Purpose series approval sheet, Sep. 2021 (Digi-Key hosted copy, same as the other Walsin records). Thickness symbols and X7R voltage columns read from sheet 7-2 (p.8) by cell position; a symbol is listed for a voltage when it appears in at least one capacitance row of that column. BW = MB from the dimension table (p.3); 1812: D/K L 4.50+-0.40, W 3.20+-0.30; M L 4.50+-0.40, W 3.20+-0.40. (4.5+0.5/-0.3) L applies only to 200 V-4 kV and safety-certified products and BW (0.5+-0.25) likewise; not stored. Symbols G (1.60) and U (2.80) are listed for 1812 in the dimension table but do not occur in the X7R table, so they are not stored. The sheet gives NO recommended land pattern, so land is null. This series sheet covers sizes only up to 1812; Walsin 2220 is not part of it, so no 2220 record. The automotive MT series is a different product and is not included."
   },
   {
    "mfr": "Murata",
@@ -2714,6 +3851,132 @@
    },
    "verified": false,
    "notes": "No per-part sheet for a 1210 X7R part could be retrieved. L/W tolerances are from the sheet of a different 1210 part, GRM329B11H433KA01 (JIS B, 0.85 mm; L 3.2+-0.3, W 2.5+-0.2, T 0.85+0.15/-0.05, e 0.3 min, g 1.0 min), so they are unverified for X7R. BW is null because only a minimum (e 0.3 min) is printed. Thickness values are the catalog \"T max\" column only. Voltage lists come from the X7R (temperature code R7) rows of the catalog Part Number List (printed pp.87-91); the catalog states \"This catalog contains only a portion of the product lineup\", so the lists are NOT the complete lineup (e.g. the common 0603/0805 50 V X7R parts are missing from the catalog list). Where a 50 V X7R sheet was read separately it is added and named in the class notes. Murata gives land a, b, c as ranges; land here is the midpoint of the matching row (ranges in land.notes)."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "1812",
+   "mfrSizeCode": "43",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": null,
+   "thickness": [
+    {
+     "code": "Q",
+     "T": {
+      "nom": 1.5,
+      "plus": 0,
+      "minus": 0.3
+     },
+     "voltages": [
+      250,
+      630
+     ],
+     "dielectric": "X7R",
+     "notes": "T 1.5+0/-0.3 (catalog GRM43Q row; code Q = 1.5 mm nominal). Voltages from the C02E part list: GRM43QR72E154KW01L (250 V), GRM43QR72J683KW01L (630 V)."
+    },
+    {
+     "code": "D",
+     "T": {
+      "nom": 2,
+      "plus": 0,
+      "minus": 0.3
+     },
+     "voltages": [
+      250,
+      630,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "T 2.0+0/-0.3 (catalog GRM43D row; code D = 2.0 mm nominal). Voltages from the C02E part list: GRM43DR72E224/334/474KW01L (250 V), GRM43DR72J104KW01L (630 V), GRM43DR73A333/473KW01L (1000 V)."
+    }
+   ],
+   "land": {
+    "padX": 1.3,
+    "padY": 2.65,
+    "gap": 3.25,
+    "notes": "Murata Table 2 reflow, 4.5x3.2: a 3.0-3.5, b 1.2-1.4, c 2.3-3.0; midpoints stored."
+   },
+   "landSource": {
+    "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM55DR72H474KW10-05B-EN_PDF_CERAMICCAPACITORSMD",
+    "doc": "Murata GRM55DR72H474KW10 Reference Sheet, Notice: 2. Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "Reference Sheet, specifications as of Jun.30,2026",
+    "page": 30,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://www.rcscomponents.kiev.ua/datasheets/c02e.pdf",
+    "doc": "Murata Chip Monolithic Ceramic Capacitors catalog C02E, Medium Voltage GRM series (Murata catalog, distributor mirror; superseded, no current GRM43 sheet could be retrieved)",
+    "rev": "C02E.pdf 10.12.20 (Dec 2016)",
+    "page": 167,
+    "retrieved": "2026-12-01"
+   },
+   "verified": false,
+   "notes": "UNVERIFIED against a current sheet: no current GRM43 per-part Reference Sheet could be retrieved from murata.com (sheet file names are not discoverable without the product search), so L 4.5+-0.4, W 3.2+-0.3, T and the voltage lists are from the old C02E catalog (Dec 2016, p.166 printed / PDF p.167, dimension table GRM43Q / GRM43D, \"4.5+-0.4 x 3.2+-0.3\") and must be re-read on a current sheet. Land is read from the current Reference Sheet (Jun.30,2026) Table 2 row 43 and is verified. BW is null because only e 0.3 min is printed. GRM series in this size is the medium-voltage (diode-snubber / DC-DC) X7R line only; the catalog lists no 1812 X7R part below 250 V in the GRM series. The catalog states it contains only a portion of the lineup, so the voltage lists are not the complete lineup (a distributor listing shows further ratings, e.g. 100 V, not usable as a source). Murata gives land a, b, c as ranges; land here is the midpoint (ranges in land.notes)."
+  },
+  {
+   "mfr": "Murata",
+   "series": "GRM (general purpose, X7R = temperature code R7)",
+   "size": "2220",
+   "mfrSizeCode": "55",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": null,
+   "thickness": [
+    {
+     "code": "D",
+     "T": {
+      "nom": 2,
+      "plus": 0,
+      "minus": 0.3
+     },
+     "voltages": [
+      250,
+      500,
+      1000
+     ],
+     "dielectric": "X7R",
+     "notes": "T 2.0+0/-0.3 (code D = 2.0 mm nominal). Read on current sheets GRM55DR72E105KW01 (250 V), GRM55DR72H474KW10 (500 V), GRM55DR73A104KW01 (1000 V), all as of Jun.30,2026. 630 V (GRM55DR72J154/224KW01L) appears in the old C02E catalog but no current 630 V sheet was read, so it is not listed."
+    }
+   ],
+   "land": {
+    "padX": 1.5,
+    "padY": 4.15,
+    "gap": 4.3,
+    "notes": "Murata Table 2 reflow, 5.7x5.0: a 4.0-4.6, b 1.4-1.6, c 3.5-4.8; midpoints stored."
+   },
+   "landSource": {
+    "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM55DR72H474KW10-05B-EN_PDF_CERAMICCAPACITORSMD",
+    "doc": "Murata GRM55DR72H474KW10 Reference Sheet, Notice: 2. Land Dimensions, Table 2 Reflow Soldering Method",
+    "rev": "Reference Sheet, specifications as of Jun.30,2026",
+    "page": 30,
+    "retrieved": "2026-12-01"
+   },
+   "source": {
+    "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM55DR72H474KW10-05B-EN_PDF_CERAMICCAPACITORSMD",
+    "doc": "Murata GRM55DR72H474KW10 Reference Sheet (current per-part sheet; Murata has discontinued the MLCC catalogs)",
+    "rev": "Reference Sheet, specifications as of Jun.30,2026",
+    "page": 2,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "L 5.7+-0.4, W 5.0+-0.4, T 2.0+0/-0.3, e 0.3 min, g 3.0 min read on the current Reference Sheets (Jun.30,2026, p.2 Type & Dimension). BW is null because only e 0.3 min is printed. GRM series in this size is the medium-voltage (diode-snubber / DC-DC) X7R line only (thickness code D); no 2220 X7R GRM part below 250 V was found. Voltage list is what was read on current sheets, not necessarily the complete lineup. Murata gives land a, b, c as ranges; land here is the midpoint (ranges in land.notes)."
   },
   {
    "mfr": "Samsung",
@@ -3517,6 +4780,326 @@
    },
    "verified": true,
    "notes": "BW = L2 termination band, min/max as printed (nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Novacap and the C0G datasheet were not read."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "1808",
+   "mfrSizeCode": "1808",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.35,
+    "minus": 0.35
+   },
+   "W": {
+    "nom": 2,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "BW": {
+    "nom": 0.625,
+    "plus": 0.375,
+    "minus": 0.375
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 2,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 2."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (0.25 to 1, nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3, rows 16 V to 6000 Vdc; 8000 Vdc and above have no entry for this size) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "1812",
+   "mfrSizeCode": "1812",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "BW": {
+    "nom": 0.695,
+    "plus": 0.445,
+    "minus": 0.445
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 3.2,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 3.2."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (0.25 to 1.14, nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3, rows 16 V to 6000 Vdc; 8000 Vdc and above have no entry for this size) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Leaded options (separate dimension table, p.4) exist for 1812 and are not covered here."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "1825",
+   "mfrSizeCode": "1825",
+   "L": {
+    "nom": 4.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "W": {
+    "nom": 6.4,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.625,
+    "plus": 0.375,
+    "minus": 0.375
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 4,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 4."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (0.25 to 1, nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3, rows 16 V to 6000 Vdc; 8000 Vdc and above have no entry for this size) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "2220",
+   "mfrSizeCode": "2220",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 5,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.625,
+    "plus": 0.375,
+    "minus": 0.375
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 4.5,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 4.5."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (0.25 to 1, nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3, rows 16 V to 6000 Vdc; 8000 Vdc and above have no entry for this size) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Leaded options (separate dimension table, p.4) exist for 2220 and are not covered here."
+  },
+  {
+   "mfr": "Knowles",
+   "series": "Syfer Standard X7R",
+   "size": "2225",
+   "mfrSizeCode": "2225",
+   "L": {
+    "nom": 5.7,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "W": {
+    "nom": 6.3,
+    "plus": 0.4,
+    "minus": 0.4
+   },
+   "BW": {
+    "nom": 0.695,
+    "plus": 0.445,
+    "minus": 0.445
+   },
+   "thickness": [
+    {
+     "code": "",
+     "T": {
+      "nom": 4.5,
+      "plus": 0,
+      "minus": null
+     },
+     "voltages": [
+      16,
+      25,
+      50,
+      63,
+      100,
+      200,
+      250,
+      500,
+      630,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      6000
+     ],
+     "dielectric": "X7R",
+     "notes": "Max thickness 4.5."
+    }
+   ],
+   "land": null,
+   "landSource": null,
+   "source": {
+    "url": "https://www.knowlescapacitors.com/getattachment/d2aed99e-7753-4606-8af5-3ea144a962d7/X7R",
+    "doc": "Knowles Syfer Standard X7R MLCC datasheet",
+    "rev": "Issue 1 (07/05/2025)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "BW = L2 termination band, min/max as printed (0.25 to 1.14, nom +- half range). The datasheet gives a single MAXIMUM thickness per size (\"actual thickness may be considerably less\") and no voltage-to-thickness mapping, so the one class carries every voltage that has a capacitance entry in the Min/Max Capacitance table (p.3, rows 16 V to 6000 Vdc; 8000 Vdc and above have no entry for this size) and T is max-only. No land pattern is given; the datasheet defers to IPC-7351 (p.6), so land is null. Leaded options (separate dimension table, p.4) exist for 2225 and are not covered here."
   }
  ]
 }

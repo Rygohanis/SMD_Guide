@@ -61,10 +61,21 @@ assert.equal(vj.example, 'VJ0805Y102KXAAT');
 eq(vj, 'VJ0805Y102KXAAT', { size: '0805', dielectric: 'Y', value: 1000, tol: 'K', term: 'X', voltage: 'A', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '0805', voltage: 'A' });
 eq(vj, 'VJ0603A1R8BXAAC', { size: '0603', dielectric: 'A', value: 1.8, tol: 'B', term: 'X', voltage: 'A', marking: 'A', pack: 'C' }, { dielectric: 'A', size: '0603', voltage: 'A' });
 
+// big sizes (constructed from the ordering fields; not listed as examples). Chart: Vishay pp.10-11.
+eq(vj, 'VJ1812Y104KXAAT', { size: '1812', dielectric: 'Y', value: 100000, tol: 'K', term: 'X', voltage: 'A', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '1812', voltage: 'A' });
+eq(vj, 'VJ1812Y105KXXAT', { size: '1812', dielectric: 'Y', value: 1000000, tol: 'K', term: 'X', voltage: 'X', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '1812', voltage: 'X' });
+eq(vj, 'VJ2220Y105KXAAT', { size: '2220', dielectric: 'Y', value: 1000000, tol: 'K', term: 'X', voltage: 'A', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '2220', voltage: 'A' });
+eq(vj, 'VJ2220Y104KXEAT', { size: '2220', dielectric: 'Y', value: 100000, tol: 'K', term: 'X', voltage: 'E', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '2220', voltage: 'E' });
+
 // ---- Yageo CC ----
 const yg = load('yageo-cc.json');
 assert.equal(yg.example, 'CC0603KRX7R9BB103');
 eq(yg, 'CC0603KRX7R9BB103', { size: '0603', tol: 'K', pack: 'R', tc: 'X7R', voltage: '9', procterm: 'BB', value: 10000 }, { tc: 'X7R', size: '0603', voltage: '9' });
+eq(yg, 'CC1812KKX7R9BB105', { size: '1812', tol: 'K', pack: 'K', tc: 'X7R', voltage: '9', procterm: 'BB', value: 1000000 }, { tc: 'X7R', size: '1812', voltage: '9' });
+eq(yg, 'CC1812KKX7R0BB105', { size: '1812', tol: 'K', pack: 'K', tc: 'X7R', voltage: '0', procterm: 'BB', value: 1000000 }, { tc: 'X7R', size: '1812', voltage: '0' });
+eq(yg, 'CC1812KKX7RYBB474', { size: '1812', tol: 'K', pack: 'K', tc: 'X7R', voltage: 'Y', procterm: 'BB', value: 470000 }, { tc: 'X7R', size: '1812', voltage: 'Y' });
+eq(yg, 'CC2220KKX7R9BB105', { size: '2220', tol: 'K', pack: 'K', tc: 'X7R', voltage: '9', procterm: 'BB', value: 1000000 }, { tc: 'X7R', size: '2220', voltage: '9' });
+eq(yg, 'CC2220KKX7R9BB474', { size: '2220', tol: 'K', pack: 'K', tc: 'X7R', voltage: '9', procterm: 'BB', value: 470000 }, { tc: 'X7R', size: '2220', voltage: '9' });
 eq(yg, 'CC0603KRNPO9BN121', { size: '0603', tol: 'K', pack: 'R', tc: 'NPO', voltage: '9', procterm: 'BN', value: 120 }, { tc: 'NPO', size: '0603', voltage: '9' });
 
 // ---- KYOCERA AVX ----

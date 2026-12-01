@@ -61,10 +61,21 @@
       "phase": 1
     },
     {
+      "imperial": "1218",
+      "metric": "3246",
+      "L": 3.2,
+      "W": 4.6,
+      "families": [
+        "resistor"
+      ],
+      "phase": 2,
+      "notes": "Wide-terminal (long-side) resistor: terminations are on the 4.6 mm sides."
+    },
+    {
       "imperial": "1808",
       "metric": "4520",
       "L": 4.5,
-      "W": 2.0,
+      "W": 2,
       "families": [
         "mlcc"
       ],
@@ -88,6 +99,7 @@
       "L": 4.5,
       "W": 6.4,
       "families": [
+        "mlcc",
         "mlcc-leaded"
       ],
       "phase": 2
@@ -95,7 +107,7 @@
     {
       "imperial": "2010",
       "metric": "5025",
-      "L": 5.0,
+      "L": 5,
       "W": 2.5,
       "families": [
         "resistor"
@@ -104,20 +116,21 @@
       "notes": "Low-ohm shunts (<7 mOhm, e.g. Isabellenhuette, KOA) can use a different terminal/pad design than standard 2010."
     },
     {
-      "imperial": "2225",
-      "metric": "5664",
-      "L": 5.6,
-      "W": 6.4,
+      "imperial": "2220",
+      "metric": "5750",
+      "L": 5.7,
+      "W": 5,
       "families": [
+        "mlcc",
         "mlcc-leaded"
       ],
       "phase": 2
     },
     {
-      "imperial": "2220",
-      "metric": "5750",
-      "L": 5.7,
-      "W": 5.0,
+      "imperial": "2225",
+      "metric": "5664",
+      "L": 5.6,
+      "W": 6.4,
       "families": [
         "mlcc",
         "mlcc-leaded"

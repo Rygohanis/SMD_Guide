@@ -951,7 +951,7 @@
    },
    "then": {
     "value.min": 4700.0,
-    "value.max": 680000.0,
+    "value.max": 1000000.0,
     "unit": "pF",
     "thicknessClass": [
      "JA",
@@ -968,7 +968,7 @@
    },
    "then": {
     "value.min": 4700.0,
-    "value.max": 680000.0,
+    "value.max": 1000000.0,
     "unit": "pF",
     "thicknessClass": [
      "JA",
@@ -1019,7 +1019,7 @@
    },
    "then": {
     "value.min": 470000.0,
-    "value.max": 470000.0,
+    "value.max": 1000000.0,
     "unit": "pF",
     "thicknessClass": [
      "KA"

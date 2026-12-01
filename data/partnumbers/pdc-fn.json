@@ -691,6 +691,127 @@
    }
   },
   {
+   "if": {
+    "dielectric": "X",
+    "size": "43",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "43",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "43",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "C"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "43",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "C",
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "55",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "55",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "46",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "46",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "56",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "56",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "F"
+    ]
+   }
+  },
+  {
    "text": "Thickness (segment 8) is part of the PDC number: it is the letter from the sheet's Table 8 and must be one of the letters the X7R capacitance table shows for that size/voltage; the printed example uses X. The per-size/voltage letters above are for X7R only; C0G, X5R, X6S, X7S have their own tables."
   }
  ],

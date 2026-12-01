@@ -39,15 +39,20 @@ eq(mu, 'GRM21BR71H104KA01L', { size: '21', thickness: 'B', temp: 'R7', voltage: 
 eq(mu, 'GRM21BR71E105KA99L', { size: '21', thickness: 'B', temp: 'R7', voltage: '1E', value: 1000000, tol: 'K', spec: 'A99', pack: 'L' });
 eq(mu, 'GRM188R71C104KA01D', { size: '18', thickness: '8', temp: 'R7', voltage: '1C', value: 100000, tol: 'K', spec: 'A01', pack: 'D' });
 eq(mu, 'GRM31CR72A225KA73L', { size: '31', thickness: 'C', temp: 'R7', voltage: '2A', value: 2200000, tol: 'K', spec: 'A73', pack: 'L' });
+eq(mu, 'GRM55DR72E105KW01L', { size: '55', thickness: 'D', temp: 'R7', voltage: '2E', value: 1000000, tol: 'K', spec: 'W01', pack: 'L' });
+eq(mu, 'GRM55DR73A104KW01L', { size: '55', thickness: 'D', temp: 'R7', voltage: '3A', value: 100000, tol: 'K', spec: 'W01', pack: 'L' });
+// 1812 is constructed (no GRM43 sheet read): build only, not listed as an example
+assert.equal(build(mu, { size: '43', thickness: 'D', temp: 'R7', voltage: '2E', value: 220000, tol: 'K', spec: 'W01', pack: 'L' }), 'GRM43DR72E224KW01L'); n++;
 eq(mu, 'GRM31MR71H105KA88L', { size: '31', thickness: 'M', temp: 'R7', voltage: '1H', value: 1000000, tol: 'K', spec: 'A88', pack: 'L' });
 
 // thickness code -> T must agree with data/mlcc.json (nominal, or max for max-only entries)
 const mlcc = load('data/mlcc.json').parts;
-const sizeMap = { Murata: { '18': '0603', '21': '0805', '31': '1206', '32': '1210' }, Samsung: { '10': '0603', '21': '0805', '31': '1206', '32': '1210' } };
+const sizeMap = { Murata: { '18': '0603', '21': '0805', '31': '1206', '32': '1210', '43': '1812', '55': '2220' }, Samsung: { '10': '0603', '21': '0805', '31': '1206', '32': '1210' } };
 const T = (d) => d.nom;
 for (const [def, key] of [[mu, 'thicknessCodeToT'], [pn('samsung-cl.json'), 'thicknessByCode']]) {
   const rows = mlcc.filter((p) => p.mfr === def.mfr);
-  assert.equal(rows.length, 4, `${def.mfr}: expected 4 records in mlcc.json`);
+  // 4 base sizes (0603-1210) + Murata 1812/2220 once merged; Samsung CL has no 1812/2220 X7R lineup in its catalog
+  assert.ok(rows.length >= 4 && rows.length <= Object.keys(sizeMap[def.mfr]).length, `${def.mfr}: unexpected record count ${rows.length} in mlcc.json`);
   for (const p of rows) {
     const sc = Object.entries(sizeMap[def.mfr]).find(([, s]) => s === p.size)[0];
     assert.equal(p.mfrSizeCode, sc);
@@ -57,7 +62,7 @@ for (const [def, key] of [[mu, 'thicknessCodeToT'], [pn('samsung-cl.json'), 'thi
         assert.ok(nominal !== undefined, `Murata code ${t.code} unknown`);
         assert.ok(T(t.T) >= nominal && T(t.T) <= nominal + 0.25, `Murata ${p.size} ${t.code}: T ${T(t.T)} vs nominal ${nominal}`);
         const c = def.constraints.find((x) => x.if && x.if.size === sc && x.if.temp === 'R7');
-        assert.ok(c.then.thickness.includes(t.code), `Murata ${p.size}: ${t.code} not in constraint`);
+        if (c) assert.ok(c.then.thickness.includes(t.code), `Murata ${p.size}: ${t.code} not in constraint`);   // 43/55 have none (partial lineup)
       } else {
         const entry = def.derived[key][sc][t.code];
         assert.ok(entry, `Samsung ${p.size}: code ${t.code} not in thickness table`);
@@ -70,6 +75,10 @@ for (const [def, key] of [[mu, 'thicknessCodeToT'], [pn('samsung-cl.json'), 'thi
   }
 }
 
+// Murata 1812/2220: no thickness constraint. The catalog lists "only a portion of the lineup", so a constraint
+// read from it would reject real parts. The ordering-information section does not restrict T per size.
+for (const sc of ['43', '55']) { assert.ok(!mu.constraints.some((x) => x.if && x.if.size === sc), `no constraint for ${sc}`); n++; }
+
 // ---- Samsung ----
 const sa = pn('samsung-cl.json');
 assert.equal(sa.example, 'CL10A106MQ8NNNC');
@@ -79,6 +88,9 @@ eq(sa, 'CL21B104KBCNNNC', { size: '21', diel: 'B', value: 100000, tol: 'K', volt
 // ---- Knowles ----
 const kn = pn('knowles-syfer-x7r.json');
 eq(kn, '1210Y1000103JXT', { size: '1210', term: 'Y', voltage: '100', value: 10000, tol: 'J', diel: 'X', pack: 'T' });
+// 1812 / 2220 are size options of the same ordering information (constructed, build only)
+assert.equal(build(kn, { size: '1812', term: 'Y', voltage: '630', value: 100000, tol: 'K', diel: 'X', pack: 'R' }), '1812Y6300104KXR'); n++;
+assert.equal(build(kn, { size: '2220', term: 'J', voltage: '1K0', value: 22000, tol: 'M', diel: 'X', pack: 'T' }), '2220J1K00223MXT'); n++;
 assert.equal('0' + pf3(100), '0101'); // datasheet: 0101 = 100 pF
 n++;
 

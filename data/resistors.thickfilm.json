@@ -216,6 +216,112 @@
    "notes": "KOA labels: c = top-side termination (mapped to a), d = bottom-side termination (mapped to b), t = thickness (mapped to H). Read from rendered page image; standard (non-AT) variant. KOA specifies 1210 width as 2.6+/-0.2 mm (not the 2.5 mm most others use). The c value for 2E sits in a merged table cell shared with 2H..3A rows."
   },
   {
+   "mfr": "KOA",
+   "series": "RK73B",
+   "size": "2010",
+   "mfrSizeCode": "W2H",
+   "L": {
+    "nom": 5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "b": {
+    "nom": 0.65,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "land": {
+    "padX": 1.4,
+    "padY": 2.3,
+    "gap": 3.3,
+    "notes": "KOA Appendix B reflow table, row group RK73/RS73/HV73/SG73/RN73/...: A=inner gap, B=outer extent, C=pad width, D=pad length; padX=D, padY=C, gap=A; B=A+2D checked. Reflow only, wave not given. Original: A3.3/3.5 B6.1/6.3 C2.3 D1.4 (row 'W2H/2H'; values before the slash taken as W2H, after as 2H, by label order, which is an assumption; the 3.3 gives B=3.3+2x1.4=6.1 as printed)"
+   },
+   "source": {
+    "url": "https://www.koaspeer.com/pdfs/RK73B.pdf",
+    "doc": "KOA Speer RK73B datasheet",
+    "rev": "10/26/25",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://www.koaspeer.com/pdfs/Appendix_B.pdf",
+    "doc": "KOA Speer Appendix B, pad dimensions",
+    "rev": "footer 11/14/26 (catalog p.267)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "KOA labels: c = top-side termination (mapped to a), d = bottom-side termination (mapped to b), t = thickness (mapped to H). Read from rendered page image. Current construction W2H (d = 0.65+/-0.15). The older 2H construction (d = 0.4 +0.2/-0.1) is still listed with identical L/W/t/c; its land gap would be 3.5 (B 6.3). Power 0.75 W per ordering page (W2H/2H)."
+  },
+  {
+   "mfr": "KOA",
+   "series": "RK73B",
+   "size": "2512",
+   "mfrSizeCode": "W3A",
+   "L": {
+    "nom": 6.3,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 3.1,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.5,
+    "plus": 0.3,
+    "minus": 0.3
+   },
+   "b": {
+    "nom": 0.65,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "land": {
+    "padX": 1.7,
+    "padY": 3,
+    "gap": 4.6,
+    "notes": "KOA Appendix B reflow table, row group RK73/RS73/HV73/SG73/RN73/...: A=inner gap, B=outer extent, C=pad width, D=pad length; padX=D, padY=C, gap=A; B=A+2D checked. Reflow only, wave not given. Original: A4.6 B8.0 C3.0 D1.7 (row 'W3A2, W3A, 3A')"
+   },
+   "source": {
+    "url": "https://www.koaspeer.com/pdfs/RK73B.pdf",
+    "doc": "KOA Speer RK73B datasheet",
+    "rev": "10/26/25",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://www.koaspeer.com/pdfs/Appendix_B.pdf",
+    "doc": "KOA Speer Appendix B, pad dimensions",
+    "rev": "footer 11/14/26 (catalog p.267)",
+    "page": 1,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "KOA labels: c = top-side termination (mapped to a), d = bottom-side termination (mapped to b), t = thickness (mapped to H). Read from rendered page image. Row shared by W3A (1 W) and W3A2 (2 W), same dimensions; mfrSizeCode W3A. Older 3A construction (d = 0.4 +0.2/-0.1) is still listed; same land row."
+  },
+  {
    "mfr": "Vishay",
    "series": "CRCW e3 (Draloric)",
    "size": "0603",
@@ -450,6 +556,183 @@
    },
    "verified": true,
    "notes": "Vishay labels: T1 = bottom-side termination (mapped to b), T2 = top-side termination (mapped to a). Read from page 11 rendered image."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "CRCW e3 (Draloric)",
+   "size": "1218",
+   "mfrSizeCode": "CRCW1218 e3",
+   "L": {
+    "nom": 3.2,
+    "plus": 0.1,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 4.6,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.05,
+    "minus": 0.05
+   },
+   "a": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.45,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1.1,
+    "padY": 4.9,
+    "gap": 1.9,
+    "notes": "Reflow. Vishay labels G=gap, Y=pad length (along L), X=pad width; Z=G+2Y checked. padX=Y, padY=X, gap=G. Original G1.90 Y1.10 X4.90 Z4.10"
+   },
+   "landWave": {
+    "padX": 1.3,
+    "padY": 5.1,
+    "gap": 1.8,
+    "notes": "Wave. Original G1.80 Y1.30 X5.10 Z4.40"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Vishay labels: T1 = bottom-side termination (mapped to b), T2 = top-side termination (mapped to a). Read from page 11 rendered image (dimensions) and text layer (solder pad table). Size 1218 is listed in the datasheet (CRCW1218 e3), so recorded."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "CRCW e3 (Draloric)",
+   "size": "2010",
+   "mfrSizeCode": "CRCW2010 e3",
+   "L": {
+    "nom": 5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1.45,
+    "padY": 2.8,
+    "gap": 3.5,
+    "notes": "Reflow. Vishay labels G=gap, Y=pad length (along L), X=pad width; Z=G+2Y checked. padX=Y, padY=X, gap=G. Original G3.50 Y1.45 X2.80 Z6.40"
+   },
+   "landWave": {
+    "padX": 1.65,
+    "padY": 2.85,
+    "gap": 3.4,
+    "notes": "Wave. Original G3.40 Y1.65 X2.85 Z6.70"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Vishay labels: T1 = bottom-side termination (mapped to b), T2 = top-side termination (mapped to a). Read from page 11 rendered image (dimensions) and text layer (solder pad table). "
+  },
+  {
+   "mfr": "Vishay",
+   "series": "CRCW e3 (Draloric)",
+   "size": "2512",
+   "mfrSizeCode": "CRCW2512 e3",
+   "L": {
+    "nom": 6.3,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 3.15,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1.45,
+    "padY": 3.5,
+    "gap": 4.75,
+    "notes": "Reflow. Vishay labels G=gap, Y=pad length (along L), X=pad width; Z=G+2Y checked. padX=Y, padY=X, gap=G. Original G4.75 Y1.45 X3.50 Z7.65"
+   },
+   "landWave": {
+    "padX": 1.6,
+    "padY": 3.65,
+    "gap": 4.6,
+    "notes": "Wave. Original G4.60 Y1.60 X3.65 Z7.80"
+   },
+   "source": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+    "doc": "Vishay Draloric D/CRCW e3 datasheet (doc 20035)",
+    "rev": "Revision 14-Apr-2026",
+    "page": 11,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Vishay labels: T1 = bottom-side termination (mapped to b), T2 = top-side termination (mapped to a). Read from page 11 rendered image (dimensions) and text layer (solder pad table). "
   },
   {
    "mfr": "Yageo",
@@ -688,6 +971,183 @@
    "notes": "Yageo labels: I1 = top-side termination (a), I2 = bottom-side termination (b). Datasheet p.4 Table 1, read from rendered image. RC1210 L is 3.10 mm (not 3.2) and W is 2.60 mm. Land values come from a generic Yageo chip-resistor mounting note (V.10, 2018), not an RC_L-specific page. Datasheet read from a distributor-hosted copy of the manufacturer PDF. Mounting note read from a distributor-hosted copy; it is a generic note referenced by the RC_L datasheet."
   },
   {
+   "mfr": "Yageo",
+   "series": "RC_L",
+   "size": "1218",
+   "mfrSizeCode": "RC1218",
+   "L": {
+    "nom": 3.1,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 4.6,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.45,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1,
+    "padY": 4.8,
+    "gap": 2.2,
+    "notes": "Reflow (Table 1). Yageo mounting doc Fig.4: A=outer extent, B=inner gap, C=pad length, D=pad width; padX=C, padY=D, gap=B. Original A4.2 B2.2 C1.0 D4.8"
+   },
+   "landWave": {
+    "padX": 1.1,
+    "padY": 4.8,
+    "gap": 2.5,
+    "notes": "Wave (Table 2). Original A4.70 B2.50 C1.10 D4.80"
+   },
+   "source": {
+    "url": "https://www.rcscomponents.kiev.ua/datasheets/Yageo_03_18_2021_PYu_RC_Group_51.pdf",
+    "doc": "Yageo RC_L series datasheet",
+    "rev": "Product specification May 15, 2020 V.11",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://sigma.octopart.com/138820526/technical_drawing/Yageo-RC0402FR-072KL.pdf",
+    "doc": "Yageo chip resistor mounting note",
+    "rev": "Feb. 13, 2018 V.10",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Yageo labels: I1 = top-side termination (a), I2 = bottom-side termination (b). Datasheet p.4 Table 1, read from rendered image. Land values come from a generic Yageo chip-resistor mounting note (V.10, 2018), not an RC_L-specific page. Datasheet and mounting note read from distributor-hosted copies of the manufacturer PDFs (the yageo.com copy could not be fetched; no newer revision than V.11 found). Size 1218 is listed in the datasheet, so recorded."
+  },
+  {
+   "mfr": "Yageo",
+   "series": "RC_L",
+   "size": "2010",
+   "mfrSizeCode": "RC2010",
+   "L": {
+    "nom": 5,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1.4,
+    "padY": 2.4,
+    "gap": 3.3,
+    "notes": "Reflow (Table 1). Yageo mounting doc Fig.4: A=outer extent, B=inner gap, C=pad length, D=pad width; padX=C, padY=D, gap=B. Original A6.1 B3.3 C1.4 D2.4"
+   },
+   "landWave": {
+    "padX": 1.1,
+    "padY": 2.5,
+    "gap": 4.2,
+    "notes": "Wave (Table 2). Original A6.40 B4.20 C1.10 D2.50"
+   },
+   "source": {
+    "url": "https://www.rcscomponents.kiev.ua/datasheets/Yageo_03_18_2021_PYu_RC_Group_51.pdf",
+    "doc": "Yageo RC_L series datasheet",
+    "rev": "Product specification May 15, 2020 V.11",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://sigma.octopart.com/138820526/technical_drawing/Yageo-RC0402FR-072KL.pdf",
+    "doc": "Yageo chip resistor mounting note",
+    "rev": "Feb. 13, 2018 V.10",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Yageo labels: I1 = top-side termination (a), I2 = bottom-side termination (b). Datasheet p.4 Table 1, read from rendered image. Land values come from a generic Yageo chip-resistor mounting note (V.10, 2018), not an RC_L-specific page. Datasheet and mounting note read from distributor-hosted copies of the manufacturer PDFs (the yageo.com copy could not be fetched; no newer revision than V.11 found). "
+  },
+  {
+   "mfr": "Yageo",
+   "series": "RC_L",
+   "size": "2512",
+   "mfrSizeCode": "RC2512",
+   "L": {
+    "nom": 6.35,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "W": {
+    "nom": 3.1,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.1,
+    "minus": 0.1
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "b": {
+    "nom": 0.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": {
+    "padX": 1.8,
+    "padY": 4,
+    "gap": 4.4,
+    "notes": "Reflow (Table 1). Yageo mounting doc Fig.4: A=outer extent, B=inner gap, C=pad length, D=pad width; padX=C, padY=D, gap=B. Original A8.0 B4.4 C1.8 D4.0"
+   },
+   "landWave": {
+    "padX": 1.35,
+    "padY": 3.2,
+    "gap": 5.5,
+    "notes": "Wave (Table 2). Original A8.20 B5.50 C1.35 D3.20"
+   },
+   "source": {
+    "url": "https://www.rcscomponents.kiev.ua/datasheets/Yageo_03_18_2021_PYu_RC_Group_51.pdf",
+    "doc": "Yageo RC_L series datasheet",
+    "rev": "Product specification May 15, 2020 V.11",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": {
+    "url": "https://sigma.octopart.com/138820526/technical_drawing/Yageo-RC0402FR-072KL.pdf",
+    "doc": "Yageo chip resistor mounting note",
+    "rev": "Feb. 13, 2018 V.10",
+    "page": 4,
+    "retrieved": "2026-12-01"
+   },
+   "verified": true,
+   "notes": "Yageo labels: I1 = top-side termination (a), I2 = bottom-side termination (b). Datasheet p.4 Table 1, read from rendered image. Land values come from a generic Yageo chip-resistor mounting note (V.10, 2018), not an RC_L-specific page. Datasheet and mounting note read from distributor-hosted copies of the manufacturer PDFs (the yageo.com copy could not be fetched; no newer revision than V.11 found). RC2512 L is 6.35 mm. One dimension row covers both the 1 W and 2 W types (revision history V7 mentions an I2 update for RC2512 2 W, not visible as a separate row)."
+  },
+  {
    "mfr": "ASJ",
    "series": "CR",
    "size": "0603",
@@ -887,6 +1347,90 @@
    "landSource": null,
    "verified": false,
    "notes": "CR40 (1210) was removed from ASJ's current general purpose datasheet (V.17 revision history; V.21 covers 0402-1206 only). Values from an old undated distributor copy (I1=a, I2=b), unverified against current ASJ docs; likely obsolete. No land pattern given. Datasheet read from an older, undated distributor-hosted copy (PDF metadata 2003-2006)."
+  },
+  {
+   "mfr": "ASJ",
+   "series": "CR",
+   "size": "2010",
+   "mfrSizeCode": "CR50",
+   "L": {
+    "nom": 5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.05,
+    "minus": 0.05
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "b": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": null,
+   "source": {
+    "url": "https://pccomponents.com/datasheets/ASJ-CR.PDF",
+    "doc": "ASJ CR series datasheet (undated)",
+    "rev": "undated / superseded",
+    "page": 2,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": null,
+   "verified": false,
+   "notes": "CR50 (2010) was removed from ASJ's current general purpose datasheet (V.17 revision history, 22.05.2020; V.21 covers 0402-1206 only). Values from the old undated distributor copy (L1=a, L2=b), unverified against current ASJ docs; likely obsolete. The copy flags the 2010/2512 rows 'Consult Factory'. No land pattern given. Datasheet read from an older, undated distributor-hosted copy."
+  },
+  {
+   "mfr": "ASJ",
+   "series": "CR",
+   "size": "2512",
+   "mfrSizeCode": "CR63",
+   "L": {
+    "nom": 6.3,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "W": {
+    "nom": 3.2,
+    "plus": 0.15,
+    "minus": 0.15
+   },
+   "H": {
+    "nom": 0.55,
+    "plus": 0.05,
+    "minus": 0.05
+   },
+   "a": {
+    "nom": 0.6,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "b": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "land": null,
+   "source": {
+    "url": "https://pccomponents.com/datasheets/ASJ-CR.PDF",
+    "doc": "ASJ CR series datasheet (undated)",
+    "rev": "undated / superseded",
+    "page": 2,
+    "retrieved": "2026-12-01"
+   },
+   "landSource": null,
+   "verified": false,
+   "notes": "CR63 (2512) was removed from ASJ's current general purpose datasheet (V.17 revision history, 22.05.2020; V.21 covers 0402-1206 only). Values from the old undated distributor copy (L1=a, L2=b), unverified against current ASJ docs; likely obsolete. The copy flags the 2010/2512 rows 'Consult Factory'. No land pattern given. Datasheet read from an older, undated distributor-hosted copy."
   },
   {
    "mfr": "Walsin",

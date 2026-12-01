@@ -35,7 +35,7 @@ if (!undecoded.length) check('all examples decode to a sheet', true);
 const grm = list.find((i) => i.pn === 'GRM21BR71E105KA99L');
 eq('GRM decoded', [grm?.mfr, grm?.datasetId, grm?.size, grm?.voltage, grm?.thicknessCode, grm?.verbatim], ['Murata', 'mlcc', '0805', 25, 'B', false]);
 eq('verbatim missing -> null', list.find((i) => i.patternId === 'asj-cr')?.verbatim, null);
-eq('--pattern filter', buildPnList(patterns, data, { pattern: 'murata-grm' }).length, 5);
+eq('--pattern filter', buildPnList(patterns, data, { pattern: 'murata-grm' }).length, (({ example, examples = [] }) => new Set([example, ...examples]).size)(JSON.parse(readFileSync(join(root, 'data/partnumbers/murata-grm.json'), 'utf8'))));
 
 // ---------------------------------------------------------------- parseDigikeyDims
 eq('dims mm in parens', parseDigikeyDims('0.079" L x 0.049" W (2.00mm x 1.25mm)', '0.053" (1.35mm)'), { L: 2, W: 1.25, H: 1.35 });
@@ -157,7 +157,8 @@ const it = (pn) => cc.items.find((i) => i.pn === pn);
   check('--max noted', lg.some((s) => /--max 3/.test(s)));
   const out4 = join(tmp, 'cc4.json');
   await run({ argv: ['--fixtures', FX, '--out', out4, '--pattern', 'murata-grm'], env: {}, log: quiet, date: '2026-12-01' });
-  eq('--pattern limits items', JSON.parse(readFileSync(out4, 'utf8')).items.length, 5);
+  const grm = JSON.parse(readFileSync(join(root, 'data/partnumbers/murata-grm.json'), 'utf8'));
+  eq('--pattern limits items', JSON.parse(readFileSync(out4, 'utf8')).items.length, new Set([grm.example, ...(grm.examples ?? [])]).size);
 }
 
 // injected fake fetch layer: an error is recorded per PN, a fatal error stops the provider
