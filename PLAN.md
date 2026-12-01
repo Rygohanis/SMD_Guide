@@ -34,7 +34,7 @@ flowchart LR
     WP7 --> WP8
   end
   subgraph P2["Phase II"]
-    Q1[0402 detail<br/>1218·1808·1812·1825·2010·2220·2225·2512 ✅]
+    Q1[01005 → 2512 chip sizes ✅]
     Q2[2010 shunts <7 mΩ<br/>Isabellenhütte / KOA pads]
     Q3[Murata metal-frame caps<br/>L-type / J-type leads]
     Q4[Thin film · anti-sulfur · current sense]
@@ -74,7 +74,11 @@ WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
 - WP11 principle: **datasheet = master**. Distributors give an existence/lifecycle check and discrepancy hints only; they never change `data/*.json`. Dimension results are `agrees | differs | n/a | known-distributor-error`, kept in `data/crosscheck.json` and the Action PR body (maintainer checklist), not on the public sheet. Confirmed distributor mistakes go in the hand-maintained `distributorErrata` list (preserved by the merge). A different distributor datasheet URL is a hint to check for a newer revision, never a replacement for our citation.
 - **Bigger sizes (2026-12-01)**: resistors 1218 (Vishay, Yageo), 2010 + 2512 (KOA, Vishay, Yageo, ASJ unverified); chip MLCC 1812 (Vishay, Yageo, AVX KGM, PDC, Walsin, Murata unverified, Knowles), 2220 (Vishay, Yageo, AVX, PDC, Murata, Knowles), plus 1808 (Vishay, Knowles), 1825 + 2225 (Vishay, AVX, PDC, Knowles). Sheets, ruler and search are data-driven (sizes sorted by EIA order); `PHASE1_SIZES` removed.
   - Not offered in the cited series: Walsin WR resistors stop at 1210 (a separate WR18X/WR20X/WR25X power sheet exists: add only if wanted). Walsin GP MLCC stops at 1812. Samsung CL Standard has no X7R lineup at 1812/2220 (only dimension/thickness-code rows), so nothing added.
-Next: create the Mouser and DigiKey keys, do the first live run (it confirms the constructed example part numbers), commit the real `data/crosscheck.json`.
+- **Small sizes (2026-12-01)**: resistors 0402 (KOA, Vishay, Yageo, ASJ, Walsin), 0201 (KOA, Yageo); chip MLCC 0402 (all 8 makers), 0201 (Yageo, AVX, PDC, Walsin, Murata, Samsung), 01005 (AVX KGM, Samsung). EIA reference + 01005/0201; metric codes 0402/0603 collide with imperial, so a bare code is imperial and `0402m`/`0603m`/`0.4x0.2` is metric.
+- **PN engine complete for every series on the site**: + `walsin-wr.json` (WR04–WR10), + `kyocera-avx-kgm.json` (all 11 KGM sizes; resolves the KGM-dimensions vs classic-X7R-PN mismatch; the classic scheme stays as a second AVX pattern). Murata GRM/Samsung CL/Knowles/KOA/Yageo RC extended to the small sizes. 332 engine tests + one self-check per pattern family.
+- **Community input (bot-safe)**: GitHub issue forms only (suggest manufacturer, data correction with required datasheet URL + page, improvement); blank issues off; no backend, no form service, no Action reads issue text. Per-sheet "Report a correction" link prefills the sheet id. CONTRIBUTING.md (moderation levers) + SECURITY.md. The labels `suggestion:manufacturer`, `data:correction`, `improvement` must exist in the repo.
+- Mouser/DigiKey stay a placeholder: the column is hidden until `data/crosscheck.json` has items.
+Next (when wanted): create the Mouser and DigiKey keys, do the first live run (it confirms the constructed example part numbers), commit the real `data/crosscheck.json`.
 
 ### Metal lead frame data limits
 - PDC FE thickness (Table I, 1.45–13.55 mm) isn't mapped to size/stack/voltage, so H is unknown and excluded from stats.
@@ -82,7 +86,12 @@ Next: create the Mouser and DigiKey keys, do the first live run (it confirms the
 - KEMET L-lead stacks (KPS-MCC/MCL) are not covered. Murata KRM44/KRM55 1-chip specs weren't downloadable. Samsung has no metal-frame line.
 
 ## Known data items to resolve
-- KYOCERA AVX MLCC: dimensions in `mlcc.json` come from the **KGM** series datasheet, but `partnumbers/kyocera-avx-x7r.json` is the classic X7R (`08055C104KAT2A`) scheme. Align: re-read the dimensions from X7RDielectric.pdf, or add the KGM PN scheme.
+- KYOCERA AVX KGM PN: the datasheet prints the How-To-Order template only as separate fields; KGM05AR71E101KH / KGM05CR71H104KH / KGM15AR71A124KT appear only in a distributor-appended list (kept as constructed examples). "J*" tolerance asterisk is unexplained. Capacitance limits per size are not encoded.
+- Resistor 01005 exists in the KOA (1F) and Yageo (RC0100) datasheets: not added yet. Murata GRM 01005 X7R not found.
+- Murata 0402/0201 voltage lists = ratings for which a current Reference Sheet was found (200/250 V 0402 sheets returned 403); not a guaranteed complete lineup.
+- Samsung 0201 dimension table also prints T 0.30±0.05/±0.09 and 0.50±0.05 rows with no thickness code: not mapped. Samsung Dec 2025 catalog has no dimension table or lineup (web links only); Jan 2024 stays the source.
+- PDC FN pattern lists size code 02 (01005) from the Mar-2020 catalog, but sheet -15 has no 02.
+- Walsin WR 0402 reel codes A/D/H (15k/20k/50k) contradict the sheet's own 0402 quantities (10k/20k/70k): quantities not encoded.
 - Several PN examples are constructed from templates, not printed (Vishay VJ, Yageo CC, AVX `08055C104KAT2A`, KOA no-space form). WP11 distributor check must confirm them.
 - ASJ CR 2010 (CR50) / 2512 (CR63): from an old undated datasheet whose rows say "Consult Factory"; dropped from the current one. verified:false, no land.
 - KOA 2010 land: Appendix B prints the row "W2H/2H" with A 3.3/3.5 and B 6.1/6.3. We took the first value as W2H (by label order). Confirm with KOA.

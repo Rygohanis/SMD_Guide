@@ -1,0 +1,27 @@
+name: Suggest an improvement or report a bug
+description: A feature idea or a problem with the site itself (not a data value).
+title: "Improvement: "
+labels: ["improvement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Feature idea
+        - Bug
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What would you change?
+      description: For a bug, say what you did, what you expected and what happened.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Firefox 130, Windows

@@ -20,8 +20,9 @@ Each of the 3D layers can be switched on and off, and the classic views (iso, to
 
 | Phase | Content |
 |---|---|
-| **I (now)** | Thick-film chip resistors 0603 → 2512 (incl. 1218, 2010); chip MLCCs (X7R) 0603 → 2225 (incl. 1808, 1812, 1825, 2220); metal lead frame MLCCs 1206–2225; part number engine; Mouser / DigiKey listing + lifecycle check (needs API keys) |
-| II | 0402 chips · thin film / anti-sulfur / current sense · 2010 low-ohm shunts (< 7 mΩ, Isabellenhütte / KOA pad designs) · SOT-23 and other packages · automated datasheet refresh |
+| **I (now)** | Thick-film chip resistors 0201 → 2512 (incl. 1218, 2010); chip MLCCs (X7R) 01005 → 2225 (incl. 1808, 1812, 1825, 2220); metal lead frame MLCCs 1206–2225; part number engine for every series on the site |
+| placeholder | Mouser / DigiKey listing + lifecycle check (built, waiting for API keys; hidden on the site until it has data) |
+| II | thin film / anti-sulfur / current sense · 2010 low-ohm shunts (< 7 mΩ, Isabellenhütte / KOA pad designs) · SOT-23 and other packages · automated datasheet refresh |
 
 ```mermaid
 flowchart LR

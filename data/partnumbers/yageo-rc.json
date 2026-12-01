@@ -30,6 +30,11 @@
       "length": 4,
       "options": [
         {
+          "code": "0201",
+          "value": "0201",
+          "label": "0201"
+        },
+        {
           "code": "0402",
           "value": "0402",
           "label": "0402"
@@ -239,6 +244,61 @@
           "07",
           "7W"
         ]
+      }
+    },
+    {
+      "if": {
+        "size": "0201"
+      },
+      "then": {
+        "pack": [
+          "R"
+        ],
+        "reel": [
+          "07",
+          "10",
+          "13"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "0201",
+        "tol": "J"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "0201",
+        "tol": "F"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 10000000
+      }
+    },
+    {
+      "if": {
+        "size": "0201",
+        "tol": "D"
+      },
+      "then": {
+        "value.min": 1,
+        "value.max": 1000000
+      }
+    },
+    {
+      "if": {
+        "size": "0201",
+        "tol": "B"
+      },
+      "then": {
+        "value.min": 10,
+        "value.max": 1000000
       }
     },
     {
@@ -578,10 +638,10 @@
       }
     },
     {
-      "text": "Ranges are the standard-power rows of Table 2 (V.11). 2 x power rows (reel 7W/3W) exist for 0402 (1/8 W), 0603 (1/5 W), 0805 (1/4 W), 1206 (1/2 W) and 2512 (2 W), listed for 5 % and 1 % only, 1 ohm to 1 Mohm, +/-200 ppm/C. Which of 7W/3W is valid per size beyond that is not stated."
+      "text": "Ranges are the standard-power rows of Table 2 (V.11). 2 x power rows (reel 7W/3W) exist for 0402 (1/8 W), 0603 (1/5 W), 0805 (1/4 W), 1206 (1/2 W) and 2512 (2 W), listed for 5 % and 1 % only, 1 ohm to 1 Mohm, +/-200 ppm/C. Which of 7W/3W is valid per size beyond that is not stated. 0201 has a single power row (no 2 x power)."
     },
     {
-      "text": "Standard power: 0402 1/16 W, 0603 1/10 W, 0805 1/8 W, 1206 1/4 W, 1210 1/2 W, 1218 1 W, 2010 3/4 W, 2512 1 W. Power is not in the part number except through 7W/3W."
+      "text": "Standard power: 0201 1/20 W, 0402 1/16 W, 0603 1/10 W, 0805 1/8 W, 1206 1/4 W, 1210 1/2 W, 1218 1 W, 2010 3/4 W, 2512 1 W. Power is not in the part number except through 7W/3W."
     },
     {
       "text": "Table 2 merges 0.1 % and 0.5 % into one row \"0.1 %, 0.5 % 10 ohm to 1 Mohm\" for 1210, 1218, 2010 and 2512, so the 0.5 % lower bound of 10 ohm for those sizes is as printed but looks inconsistent with the 1 ohm bound of the smaller sizes."
@@ -593,10 +653,10 @@
       "text": "Jumper: order with tolerance code J (\"for jumper ordering, use code of J\"). The datasheet prints no jumper value string, so none is encoded. Jumper < 50 mohm."
     },
     {
-      "text": "Packaging: paper reel (R) for 0402-1210 in 7/10/13 inch; embossed reel (K) 7 inch only for 1218, 2010, 2512 (Table 3). Quantities: 0402 10k/20k/50k; 0603-1210 5k/10k/20k; 1218/2010/2512 4k."
+      "text": "Packaging: paper reel (R) for 0201-1210 in 7/10/13 inch; embossed reel (K) 7 inch only for 1218, 2010, 2512 (Table 3). Quantities: 0201 and 0402 10k/20k/50k; 0603-1210 5k/10k/20k; 1218/2010/2512 4k."
     },
     {
-      "text": "Out of scope but on the datasheet: sizes 0075/0100/0201, packaging S (ESD safe reel) and reel 7N (0075/0100 only), tolerance rows 10 %/20 % (0805/1206, 24 Mohm to 100 Mohm; no tolerance code printed)."
+      "text": "Out of scope but on the datasheet: sizes 0075/0100, packaging S (ESD safe reel) and reel 7N (0075/0100 only), tolerance rows 10 %/20 % (0805/1206, 24 Mohm to 100 Mohm; no tolerance code printed). Size 0201 added 2026-12-01 from Table 2 (1/20 W, 25 V; one power row only, so no 7W/3W reel for 0201; TCR 1-10 ohm -100..+350 ppm, 10 ohm - 10 Mohm +/-200 ppm)."
     }
   ],
   "notInPartNumber": [

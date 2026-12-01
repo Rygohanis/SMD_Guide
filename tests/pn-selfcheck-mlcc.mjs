@@ -78,6 +78,35 @@ eq(yg, 'CC2220KKX7R9BB105', { size: '2220', tol: 'K', pack: 'K', tc: 'X7R', volt
 eq(yg, 'CC2220KKX7R9BB474', { size: '2220', tol: 'K', pack: 'K', tc: 'X7R', voltage: '9', procterm: 'BB', value: 470000 }, { tc: 'X7R', size: '2220', voltage: '9' });
 eq(yg, 'CC0603KRNPO9BN121', { size: '0603', tol: 'K', pack: 'R', tc: 'NPO', voltage: '9', procterm: 'BN', value: 120 }, { tc: 'NPO', size: '0603', voltage: '9' });
 
+
+// small sizes (constructed from the ordering fields; not listed as examples). Vishay chart p.8, Yageo Table 2 p.4.
+eq(vj, 'VJ0402Y102KXAAT', { size: '0402', dielectric: 'Y', value: 1000, tol: 'K', term: 'X', voltage: 'A', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '0402', voltage: 'A' });
+eq(vj, 'VJ0402Y471KXJAT', { size: '0402', dielectric: 'Y', value: 470, tol: 'K', term: 'X', voltage: 'J', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '0402', voltage: 'J' });
+eq(vj, 'VJ0402Y472KXBAT', { size: '0402', dielectric: 'Y', value: 4700, tol: 'K', term: 'X', voltage: 'B', marking: 'A', pack: 'T' }, { dielectric: 'Y', size: '0402', voltage: 'B' });
+eq(yg, 'CC0201KRX7R9BB102', { size: '0201', tol: 'K', pack: 'R', tc: 'X7R', voltage: '9', procterm: 'BB', value: 1000 }, { tc: 'X7R', size: '0201', voltage: '9' });
+eq(yg, 'CC0201KRX7R7BB104', { size: '0201', tol: 'K', pack: 'R', tc: 'X7R', voltage: '7', procterm: 'BB', value: 100000 }, { tc: 'X7R', size: '0201', voltage: '7' });
+eq(yg, 'CC0402KRX7R0BB103', { size: '0402', tol: 'K', pack: 'R', tc: 'X7R', voltage: '0', procterm: 'BB', value: 10000 }, { tc: 'X7R', size: '0402', voltage: '0' });
+eq(yg, 'CC0402KRX7R5BB225', { size: '0402', tol: 'K', pack: 'R', tc: 'X7R', voltage: '5', procterm: 'BB', value: 2200000 }, { tc: 'X7R', size: '0402', voltage: '5' });
+
+// the small-size data records must agree with the pattern constraints (voltage codes offered / thickness classes)
+{
+  const mlcc = JSON.parse(readFileSync(join(dir, '..', 'mlcc.json'), 'utf8')).parts;
+  const vjV = { 16: 'J', 25: 'X', 50: 'A', 100: 'B' };
+  const ygV = { 6.3: '5', 10: '6', 16: '7', 25: '8', 50: '9', 100: '0' };
+  for (const r of mlcc.filter(r => r.mfr === 'Vishay' && r.size === '0402')) {
+    for (const t of r.thickness) for (const v of t.voltages) {
+      assert.ok(constraintFor(vj, { dielectric: 'Y', size: '0402', voltage: vjV[v] }), `VJ0402 ${v} V has no pattern constraint`); n++;
+    }
+  }
+  for (const r of mlcc.filter(r => r.mfr === 'Yageo' && ['0201', '0402'].includes(r.size))) {
+    for (const t of r.thickness) for (const v of t.voltages) {
+      const c = constraintFor(yg, { tc: 'X7R', size: r.size, voltage: ygV[v] });
+      assert.ok(c, `Yageo ${r.size} ${v} V has no pattern constraint`);
+      assert.ok(c.then.thicknessClass.includes(t.code), `Yageo ${r.size} ${v} V: class ${t.code} not in pattern`); n++;
+    }
+  }
+}
+
 // ---- KYOCERA AVX ----
 const ax = load('kyocera-avx-x7r.json');
 assert.equal(ax.example, '08055A101JAT2A');

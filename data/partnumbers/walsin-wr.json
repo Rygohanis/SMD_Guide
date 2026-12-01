@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "mfr": "Walsin",
+  "series": "WR (general purpose thick film)",
+  "datasetId": "res-thickfilm",
+  "example": "WR12 X 472 J T L",
+  "exampleIsVerbatim": false,
+  "examples": [
+    "WR12 X 472 J T L"
+  ],
+  "constructedExampleNote": "The sheet prints the template as separate cells: WR12 | X | 472_ | J | T | L (Size code | Type code | Resistance code | Tolerance | Packaging code | Termination code). The example is those cells concatenated; the sheet does not print the joined string. \"_\" in the resistance cell means a blank (see notes), so 472_ is written 472 here.",
+  "segments": [
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Size code",
+      "length": 4,
+      "options": [
+        {
+          "code": "WR04",
+          "value": "0402",
+          "label": "WR04 = 0402 / 1005"
+        },
+        {
+          "code": "WR06",
+          "value": "0603",
+          "label": "WR06 = 0603 / 1608"
+        },
+        {
+          "code": "WR08",
+          "value": "0805",
+          "label": "WR08 = 0805 / 2012"
+        },
+        {
+          "code": "WR12",
+          "value": "1206",
+          "label": "WR12 = 1206 / 3216"
+        },
+        {
+          "code": "WR10",
+          "value": "1210",
+          "label": "WR10 = 1210 / 3225"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "type": "enum",
+      "label": "Type code",
+      "length": 1,
+      "options": [
+        {
+          "code": "X",
+          "value": "X",
+          "label": "X: jumper; 5 %, 1 ohm - 10 Mohm; 1 %, 10 ohm - 1 Mohm"
+        },
+        {
+          "code": "W",
+          "value": "W",
+          "label": "W: 1 %, below 10 ohm and above 1 Mohm"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Resistance code",
+      "unit": "ohm",
+      "encoding": "custom",
+      "length": null,
+      "notes": "5 % (J) and jumper (P): E24, 2 significant digits followed by the number of zeros, R = decimal point (4.7 ohm = 4R7, 10 ohm = 100, 220 ohm = 221, jumper = 000). 1 % (F): E24 + E96, 3 significant digits followed by the number of zeros (102 ohm = 1020, 37.4 kohm = 3742, 82 ohm = 82R0). The printed cell is \"472_\" / \"100_\": the trailing \"_\" means a blank character that pads the 3-digit code to the width of the 4-digit code; it is not typed in the pasted/ordered string here (the engine ignores spaces)."
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Tolerance",
+      "length": 1,
+      "options": [
+        {
+          "code": "F",
+          "value": "1%",
+          "label": "F = +/-1 %"
+        },
+        {
+          "code": "J",
+          "value": "5%",
+          "label": "J = +/-5 %"
+        },
+        {
+          "code": "P",
+          "value": "jumper",
+          "label": "P = jumper"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging code",
+      "length": 1,
+      "options": [
+        {
+          "code": "T",
+          "value": "7in",
+          "label": "T = 7 inch reeled taping"
+        },
+        {
+          "code": "E",
+          "value": "7in-updown",
+          "label": "E = 7 inch reeled taping, up side down"
+        },
+        {
+          "code": "Q",
+          "value": "10in",
+          "label": "Q = 10 inch reeled taping"
+        },
+        {
+          "code": "G",
+          "value": "13in",
+          "label": "G = 13 inch reeled taping"
+        },
+        {
+          "code": "H",
+          "value": "13in-50k",
+          "label": "H = 13 inch reel, 50 kpcs only (0402)"
+        },
+        {
+          "code": "B",
+          "value": "bulk",
+          "label": "B = bulk"
+        },
+        {
+          "code": "D",
+          "value": "7in-20k",
+          "label": "D = 7 inch reel, 20 kpcs only (0402)"
+        },
+        {
+          "code": "A",
+          "value": "7in-15k",
+          "label": "A = 7 inch reel, 15 kpcs only (0402)"
+        }
+      ]
+    },
+    {
+      "id": "term",
+      "type": "enum",
+      "label": "Termination code",
+      "length": 1,
+      "options": [
+        {
+          "code": "L",
+          "value": "Sn",
+          "label": "L = Sn base (lead free)"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "tol": [
+          "J",
+          "P"
+        ]
+      },
+      "then": {
+        "value.encoding": "eia-3"
+      }
+    },
+    {
+      "if": {
+        "tol": "F"
+      },
+      "then": {
+        "value.encoding": "eia-4"
+      }
+    },
+    {
+      "if": {
+        "tol": "J"
+      },
+      "then": {
+        "value.series": [
+          "E24"
+        ]
+      }
+    },
+    {
+      "if": {
+        "tol": "F"
+      },
+      "then": {
+        "value.series": [
+          "E24",
+          "E96"
+        ]
+      }
+    },
+    {
+      "if": {
+        "tol": "P"
+      },
+      "then": {
+        "value": [
+          "000"
+        ],
+        "type": [
+          "X"
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "W"
+      },
+      "then": {
+        "tol": [
+          "F"
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "X",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 10000000
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "X",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 1000000
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "type": "W",
+        "tol": "F"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 1,
+            "max": 10,
+            "maxInclusive": false
+          },
+          {
+            "min": 1000001,
+            "max": 10000000
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "pack": [
+          "H",
+          "D",
+          "A"
+        ]
+      },
+      "then": {
+        "size": [
+          "WR04"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "WR10"
+      },
+      "then": {
+        "power": [
+          "1/3W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "WR12"
+      },
+      "then": {
+        "power": [
+          "1/4W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "WR08"
+      },
+      "then": {
+        "power": [
+          "1/8W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "WR06"
+      },
+      "then": {
+        "power": [
+          "1/10W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "WR04"
+      },
+      "then": {
+        "power": [
+          "1/16W"
+        ]
+      }
+    },
+    {
+      "text": "Type code: X = jumper, 5 % (1 ohm to 10 Mohm) and 1 % (10 ohm to 1 Mohm); W = 1 % below 10 ohm and above 1 Mohm. The sheet prints \"1 %, 10 ~ 1M\" for X and \"1 %, < 10; > 1M\" for W, so exactly 1 Mohm belongs to X; the engine range for W starts at 1.000001 Mohm for that reason. Quick-reference data: resistance range 1 ohm to 10 Mohm (5 % and 1 %)."
+    },
+    {
+      "text": "Tolerance F (1 %) takes a 4-character code (3 significant digits + multiplier), J (5 %) and jumper P a 3-digit code. E24 values at 1 % use the 4-character form too (102 ohm = 1020)."
+    },
+    {
+      "text": "Packaging: the A (15 kpcs), D (20 kpcs) and H (50 kpcs) reels are stated \"only for 0402\". The same sheet lists 0402 reeled quantities as 10,000 pcs per 7 inch, 20,000 per 10 inch and 70,000 per 13 inch reel, which does not match D/A/H, so per-code quantities are not encoded."
+    },
+    {
+      "text": "Rated power and voltage per size (not in the number): WR10 1/3 W 200 V, WR12 1/4 W 200 V, WR08 1/8 W 150 V, WR06 1/10 W 75 V, WR04 1/16 W 50 V (max operating voltage; overload 400/400/300/150/100 V)."
+    }
+  ],
+  "notInPartNumber": [
+    "power",
+    "TCR"
+  ],
+  "source": {
+    "url": "https://store.comet.bg/download-file.php?id=28576",
+    "doc": "Walsin WR approval sheet ASC_WR (WR10/WR12/WR08/WR06/WR04), CATALOGUE NUMBERS",
+    "rev": "V30 Dec-2023",
+    "page": 6,
+    "retrieved": "2026-12-01"
+  },
+  "verified": true,
+  "notes": "Read from the CATALOGUE NUMBERS table on page 6 of the V30 (Dec-2023) sheet via a distributor mirror, the same sheet the dimension records cite; the newer V32 (Nov-2024) sheet could not be opened. Only WR10/WR12/WR08/WR06/WR04 (1210 to 0402) are covered. The larger WR18X/WR20X/WR25X power series (1218, 2010, 2512) is a separate sheet and is not part of this series."
+}

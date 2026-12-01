@@ -1,0 +1,53 @@
+name: Suggest a manufacturer or series
+description: Propose a maker or series to add to the guide.
+title: "Suggest: "
+labels: ["suggestion:manufacturer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Nothing is added until a maintainer has checked the numbers against the maker's own datasheet.
+        Only the manufacturer datasheet counts as a source (no distributor pages).
+  - type: input
+    id: maker
+    attributes:
+      label: Manufacturer
+      placeholder: e.g. TDK
+    validations:
+      required: true
+  - type: input
+    id: series
+    attributes:
+      label: Series
+      placeholder: e.g. CGA
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Component type
+      options:
+        - Thick-film resistor
+        - Chip MLCC
+        - MLCC metal frame
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: sizes
+    attributes:
+      label: Sizes
+      description: EIA sizes the series covers.
+      placeholder: e.g. 0603, 0805, 1206
+  - type: input
+    id: datasheet
+    attributes:
+      label: Datasheet URL
+      description: Link to the maker's own datasheet.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

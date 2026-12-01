@@ -236,6 +236,139 @@
  "constraints": [
   {
    "if": {
+    "size": "0201",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0201",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0201",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0201",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0201",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thicknessClass": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "100"
+   },
+   "then": {
+    "thicknessClass": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "160"
+   },
+   "then": {
+    "thicknessClass": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "250"
+   },
+   "then": {
+    "thicknessClass": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "500"
+   },
+   "then": {
+    "thicknessClass": [
+     "N",
+     "E"
+    ]
+   }
+  },
+  {
+   "if": {
+    "size": "0402",
+    "dielectric": "B",
+    "voltage": "101"
+   },
+   "then": {
+    "thicknessClass": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
     "size": "0603",
     "dielectric": "B",
     "voltage": "6R3"

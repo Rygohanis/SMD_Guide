@@ -6,6 +6,8 @@
   "example": "GRM21BR71E105KA99L",
   "exampleIsVerbatim": false,
   "examples": [
+    "GRM033R71E102KA01D",
+    "GRM155R71H104KE14D",
     "GRM21BR71H104KA01L",
     "GRM21BR71E105KA99L",
     "GRM188R71C104KA01D",
@@ -14,7 +16,7 @@
     "GRM55DR72E105KW01L",
     "GRM55DR73A104KW01L"
   ],
-  "constructedExampleNote": "The per-part Reference Sheets print the part number with a packaging placeholder in the title (e.g. \"GRM21BR71H104KA01_\", \"_: packaging code\") and the packaging letter in the part-number-system row (L for these 0805/1206 sheets, D for the 0603 sheet). The examples above are those cells joined. The catalog part lists print \"GRM21BR71C225KA12#\" (# = packaging code). The 2220 examples are the title (\"GRM55DR72E105KW01_\") plus the packaging code L of the current Reference Sheets (Jun.30,2026), whose part-number-system row prints GRM 55 D R7 2E 105 K W01 L. No 1812 example is listed because no GRM43 sheet was read.",
+  "constructedExampleNote": "The per-part Reference Sheets print the part number with a packaging placeholder in the title (e.g. \"GRM21BR71H104KA01_\", \"_: packaging code\") and the packaging letter in the part-number-system row (L for these 0805/1206 sheets, D for the 0603 sheet). The examples above are those cells joined. The catalog part lists print \"GRM21BR71C225KA12#\" (# = packaging code). The 2220 examples are the title (\"GRM55DR72E105KW01_\") plus the packaging code L of the current Reference Sheets (Jun.30,2026), whose part-number-system row prints GRM 55 D R7 2E 105 K W01 L. No 1812 example is listed because no GRM43 sheet was read. The 0402/0201 examples are the Reference Sheet titles (\"GRM155R71H104KE14_\", \"GRM033R71E102KA01_\", Jun.2026) plus packaging code D, which the sheets list in their Package table (180mm Reel PAPER Tape W8P1).",
   "segments": [
     {
       "id": "prefix",
@@ -27,6 +29,16 @@
       "label": "L/W dimension code (catalog: size code table)",
       "length": 2,
       "options": [
+        {
+          "code": "03",
+          "value": "0201",
+          "label": "0.6x0.3 mm, 0201"
+        },
+        {
+          "code": "15",
+          "value": "0402",
+          "label": "1.0x0.5 mm, 0402"
+        },
         {
           "code": "18",
           "value": "0603",
@@ -65,6 +77,16 @@
       "label": "Height (T) code",
       "length": 1,
       "options": [
+        {
+          "code": "3",
+          "value": "0.3",
+          "label": "T 0.3 mm nominal (tolerance depends on the part)"
+        },
+        {
+          "code": "5",
+          "value": "0.5",
+          "label": "T 0.5 mm nominal (tolerance depends on the part)"
+        },
         {
           "code": "8",
           "value": "0.8",
@@ -404,7 +426,7 @@
       }
     },
     {
-      "text": "The size-to-thickness constraints list only the codes seen on X7R (R7) part numbers of the catalog Part Number List, which is \"only a portion of the product lineup\"; other codes may exist. Thickness code -> nominal T from the catalog Height Dimension table: 8 0.8, 9 0.85, A 1.0, B 1.25, C 1.6, D 2.0, E 2.5, M 1.15, Q 1.5, S 2.8 mm (KR types differ). The actual T tolerance and the L/W tolerance depend on the part (e.g. GRM21B: T 1.25+-0.10 on 50 V parts, +-0.15 on 25 V parts); look the part up in data/mlcc.json by size + code + voltage, or read the Reference Sheet."
+      "text": "The size-to-thickness constraints list only the codes seen on X7R (R7) part numbers of the catalog Part Number List, which is \"only a portion of the product lineup\"; other codes may exist. Thickness code -> nominal T from the catalog Height Dimension table: 8 3 0.3, 5 0.5, 8 0.8, 9 0.85, A 1.0, B 1.25, C 1.6, D 2.0, E 2.5, M 1.15, Q 1.5, S 2.8 mm (KR types differ). The actual T tolerance and the L/W tolerance depend on the part (e.g. GRM21B: T 1.25+-0.10 on 50 V parts, +-0.15 on 25 V parts); look the part up in data/mlcc.json by size + code + voltage, or read the Reference Sheet."
     },
     {
       "text": "Code 1X, 2C, 3C, 3U, 4C, 5C, 7U = temperature-compensating types; B1/B3 JIS B, C7 X7S, C8 X6S, D7 X7T, D8 X6T, E7 X7U, R1 JIS R, R6 X5R. Only R7 (X7R) and 5C (C0G) are offered as options here."
@@ -413,6 +435,8 @@
   "notInPartNumber": [],
   "derived": {
     "thicknessCodeToT": {
+      "3": 0.3,
+      "5": 0.5,
       "8": 0.8,
       "9": 0.85,
       "A": 1,
@@ -434,5 +458,5 @@
     "retrieved": "2026-11-27"
   },
   "verified": true,
-  "notes": "Catalog part-numbering example is \"GR M 18 8 B1 1H 102 K A01 D\" (GRM188B11H102KA01D, JIS B). Series ID GRM = general purpose; GR3/GRJ/GQM/GJM are other series with the same code layout. 1812 (43) and 2220 (55) were added from the current Murata part-numbering document (SMD-EN, size code table: 43 = 4.5x3.2 mm 1812, 55 = 5.7x5.0 mm 2220) and Reference Sheets of Jun.30,2026. In the GRM series these two sizes are only the medium-voltage X7R line (250 V to 1 kV); No thickness constraint is set for 43/55: the catalog lists only a portion of the lineup (C02E Dec 2016: Q, D for 1812; current sheets: D for 2220), so a constraint could reject real parts."
+  "notes": "Catalog part-numbering example is \"GR M 18 8 B1 1H 102 K A01 D\" (GRM188B11H102KA01D, JIS B). Series ID GRM = general purpose; GR3/GRJ/GQM/GJM are other series with the same code layout. 1812 (43) and 2220 (55) were added from the current Murata part-numbering document (SMD-EN, size code table: 43 = 4.5x3.2 mm 1812, 55 = 5.7x5.0 mm 2220) and Reference Sheets of Jun.30,2026. In the GRM series these two sizes are only the medium-voltage X7R line (250 V to 1 kV); No thickness constraint is set for 43/55: the catalog lists only a portion of the lineup (C02E Dec 2016: Q, D for 1812; current sheets: D for 2220), so a constraint could reject real parts. 0201 (03) and 0402 (15) were added from the current part-numbering document (SMD-EN, size code table: 03 = 0.6x0.3 mm 0201, 15 = 1.0x0.5 mm 0402; thickness code 3 = 0.3 mm, 5 = 0.5 mm) and Reference Sheets of Jun.2026 (GRM033..., GRM155...). No thickness constraint is set for 03/15 (same reason as 43/55: only a partial lineup was read; the sheets read use code 3 for 0201 and 5 for 0402)."
 }

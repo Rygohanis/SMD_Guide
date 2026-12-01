@@ -4,6 +4,30 @@
   "notes": "Nominal body size per EIA/IEC naming. Imperial code = L x W in 0.01 inch; metric code = L x W in 0.1 mm. Real parts vary by manufacturer: see data/resistors.thickfilm.json and data/mlcc.json for datasheet values.",
   "sizes": [
     {
+      "imperial": "01005",
+      "metric": "0402",
+      "L": 0.4,
+      "W": 0.2,
+      "families": [
+        "resistor",
+        "mlcc"
+      ],
+      "phase": 2,
+      "notes": "Metric code 0402 collides with imperial 0402 (1005M): search treats a bare 0402 as imperial."
+    },
+    {
+      "imperial": "0201",
+      "metric": "0603",
+      "L": 0.6,
+      "W": 0.3,
+      "families": [
+        "resistor",
+        "mlcc"
+      ],
+      "phase": 2,
+      "notes": "Metric code 0603 collides with imperial 0603 (1608M): search must treat a bare 0603 as imperial."
+    },
+    {
       "imperial": "0402",
       "metric": "1005",
       "L": 1.0,

@@ -31,6 +31,7 @@ const DRAW_CODE = { 'res-thickfilm': 'RES', mlcc: 'MLCC', 'mlcc-metal-frame': 'M
 const LEAD_NAME = { L: 'L-type', J: 'J-type', tab: 'Tab' };
 /* thickness not tied to a size: H indicative drawn in 3D (mm) */
 const H_INDICATIVE = (chips) => 3 + (chips - 1) * 2.5;
+const REPO_URL = 'https://github.com/Rygohanis/SMD_Guide';
 const isLeaded = (sheet) => sheet?.meta?.shape === 'mlcc-leaded';
 const col = (m) => `var(--mfr-${MFR[m]?.key ?? 'koa'})`;
 
@@ -335,15 +336,19 @@ function drawDial(animate) {
     const nx = X(cur.L);
     if (nx >= -6 && nx <= W + 6) s += `<g id="needle" style="transform:translateX(${nx}px)" pointer-events="none"><line class="needle-l" x1="0" x2="0" y1="20" y2="118"/><path class="needle-c" d="M-5 20 L5 20 L0 30 Z"/><path class="needle-c" d="M-5 118 L5 118 L0 108 Z"/></g>`;
   }
-  sizes.forEach((e, i) => {
-    const x = X(e.L);
-    if (x < -30 || x > W + 30) return;
-    const ly = i % 2 ? 56 : 30, on = live.has(e.imperial), sel = e.imperial === c.sheet.size;
+  // sizes with the same length (1206/1210/1218, 1808/1812/1825) share one tick: fan their labels out side by side
+  const groups = [];
+  for (const e of sizes) { const g = groups.at(-1); if (g && Math.abs(g[0].L - e.L) < 0.05) g.push(e); else groups.push([e]); }
+  const place = new Map(groups.flatMap((g, gi) => g.map((e, k) => [e, { row: gi % 2, dx: (k - (g.length - 1) / 2) * 54 }])));
+  sizes.forEach((e) => {
+    const x0 = X(e.L), { row, dx } = place.get(e), x = x0 + dx;
+    if (x0 < -30 || x0 > W + 30) return;
+    const ly = row ? 56 : 30, on = live.has(e.imperial), sel = e.imperial === c.sheet.size;
     const sub = on ? `${e.metric}M` : e.phase === 2 ? 'Phase II' : 'no data';
     const lbl = on ? `Size ${e.imperial}, ${e.metric} metric, length ${e.L} mm` : `Size ${e.imperial}, ${sub}`;
     const attrs = on ? ` tabindex="0" role="button" aria-pressed="${sel}" data-size="${e.imperial}"` : ' role="img"';
     s += `<g class="st${on ? '' : ' off'}"${attrs} aria-label="${lbl}"><title>${lbl}</title>
-      <line class="lead" x1="${x}" x2="${x}" y1="${ly + 12}" y2="${base}"/>
+      <line class="lead" x1="${x}" x2="${x0}" y1="${ly + 12}" y2="${base}"/>
       <rect class="bg" x="${x - 26}" y="${ly - 14}" width="52" height="26" rx="2"/>
       <text class="nm" x="${x}" y="${ly}" text-anchor="middle">${e.imperial}</text>
       <text class="mm" x="${x}" y="${ly + 9}" text-anchor="middle">${sub}</text></g>`;
@@ -647,18 +652,23 @@ function ccHtml(r, sheet) {
   const cls = flags.length ? 'warn' : bits.every((b) => b.endsWith('✓')) ? 'ok' : 'no';
   return `<span class="cc ${cls}" title="${esc(tip.join('\n'))}">${esc([...new Set([...bits, ...flags])].join(' · '))}${when ? ` <span class="docn">${esc(when)}</span>` : ''}</span>`;
 }
+const ccActive = () => (crosscheck?.items?.length ?? 0) > 0;   // no keys yet → no data → column and note stay hidden
 const termCell = (r) => (r ? tolHtml(r) : '—');
 const padCell = (l) => (l ? `${f2(l.padX)}×${f2(l.padY)}, ${f2(l.gap)}` : '—');
 function renderTable(c) {
   const act = new Set(c.act.map((r) => r.mfr));
   const shape = c.sheet.meta.shape;
   const leaded = shape === 'mlcc-leaded';
+  const cc = ccActive();
+  $('.cc-note').hidden = !cc;
+  // prefilled GitHub issue form: plain link, values only encoded into the query string (no fetch, no storage)
+  $('#report-link').href = `${REPO_URL}/issues/new?template=data-correction.yml&title=${encodeURIComponent(`Correction: ${c.sheet.id}`)}&sheet=${encodeURIComponent(c.sheet.id)}`;
   const hasSo = leaded && c.recs.some((r) => r.standoff), hasLt = leaded && c.recs.some((r) => r.leadThickness);
   const ext = shape === 'chip-resistor' ? ['a', 'b'] : shape === 'chip-mlcc' ? ['BW'] : leaded ? ['E', ...(hasSo ? ['Standoff'] : []), ...(hasLt ? ['Lead t'] : [])] : [];
   const extTd = (r) => (shape === 'chip-resistor' ? `<td class="n">${termCell(r.termTop)}</td><td class="n">${termCell(r.term)}</td>` : shape === 'chip-mlcc' ? `<td class="n">${termCell(r.term)}</td>`
     : leaded ? `<td class="n">${termCell(r.term)}</td>${hasSo ? `<td class="n">${termCell(r.standoff)}</td>` : ''}${hasLt ? `<td class="n">${termCell(r.leadThickness)}</td>` : ''}` : '');
   const extTitle = { a: 'Top electrode length', b: 'Bottom electrode length', BW: 'Termination band width', E: 'Lead foot length on the PCB', Standoff: 'Gap between PCB and ceramic body', 'Lead t': 'Metal frame sheet thickness' };
-  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th>${leaded ? '<th scope="col" title="Lead style and stacked chips">Lead</th>' : ''}<th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${extTitle[e]}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th><th scope="col" title="Do Mouser and DigiKey list our example part numbers for this maker? Weekly check, flags only.">Distributor check</th><th scope="col">Notes</th></tr>`;
+  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th>${leaded ? '<th scope="col" title="Lead style and stacked chips">Lead</th>' : ''}<th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${extTitle[e]}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th>${cc ? '<th scope="col" title="Do Mouser and DigiKey list our example part numbers for this maker? Weekly check, flags only.">Distributor check</th>' : ''}<th scope="col">Notes</th></tr>`;
   $('#pdt tbody').innerHTML = c.recs.map((r) => {
     const extras = r.extra ? Object.entries(r.extra).map(([k, v]) => `${k}: ${v.plus != null && v.minus != null ? `${v.nom} +${v.plus}/-${v.minus}` : v.nom} mm`) : [];
     const noteText = [r.notes, ...extras, ...r.options.filter((o) => o.notes).map((o) => `${o.code}: ${o.notes}`)].filter(Boolean).join('\n');
@@ -667,7 +677,7 @@ function renderTable(c) {
       <td class="n">${dimHtml(r, 'L')}</td><td class="n">${dimHtml(r, 'W')}</td><td class="n">${hHtml(r)}</td>${extTd(r)}<td class="n">${padCell(r.land)}</td>
       <td class="lk">${link(r.source)}</td><td class="lk">${link(r.landSource)}</td>
       <td>${r.verified ? '<span class="ver">&#10003; Verified</span>' : '<span class="ver no">Unverified</span>'}</td>
-      <td class="cc-c">${ccHtml(r, c.sheet)}</td>
+      ${cc ? `<td class="cc-c">${ccHtml(r, c.sheet)}</td>` : ''}
       <td class="note-c">${noteText ? `<details><summary>Show</summary><p>${esc(noteText).replace(/\n/g, '<br>')}</p></details>` : ''}</td></tr>`;
   }).join('');
 }

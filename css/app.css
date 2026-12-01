@@ -321,6 +321,10 @@ table{border-collapse:collapse;width:100%}
 .cc.warn{border-color:var(--warn);color:var(--warn);background:var(--warn-wash)}
 .cc.no{border-style:dashed;color:var(--ink2)}
 .cc-c{max-width:200px}
+.pd-act{margin:0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--hair);font-size:14px}
+.pd-act a{font-weight:600}
+.pd-act span{font-size:13px;color:var(--ink2)}
+.rev .clinks{font-size:13px;line-height:1.5}
 .cc-note{margin:6px 0 0;font-size:13px;color:var(--ink2)}
 .docn{font:400 12px/1 var(--mono);color:var(--ink2)}
 #pdt td.lk{white-space:normal;min-width:170px;max-width:260px;font-size:13px;line-height:1.3}

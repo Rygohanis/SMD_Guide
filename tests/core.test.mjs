@@ -37,6 +37,20 @@ const hits = (t) => searchSheets(sheets, q(t)).map((s) => s.id);
 console.log('\nindex:', sheets.length, 'sheets');
 for (const t of ['0805', 'yageo mlcc', '2012', 'thick film 1206', 'avx 50v', 'kyocera 0603', 'koa mlcc', 'sot23', 'shunt', 'isabellenhütte', 'vishay 1210 res', '']) console.log(`  "${t}" →`, JSON.stringify(q(t).chips.map((c) => c.type + ':' + c.value)), hits(t).join(' '));
 check('0805 → 2 sheets', () => assert.deepEqual(hits('0805').sort(), ['mlcc/0805', 'res-thickfilm/0805']));
+// 0201 collision: metric 0603 (= imperial 0201) vs imperial 0603. Uses an in-memory EIA table so it holds even if data changes.
+{
+  const d2 = { ...data, eia: { ...data.eia, sizes: [{ imperial: '0201', metric: '0603', L: 0.6, W: 0.3 }, ...data.eia.sizes.filter((z) => z.imperial !== '0201')] } };
+  const q2 = (t) => parseQuery(t, d2).sizes;
+  check('bare 0603 = imperial 0603', () => assert.deepEqual(q2('0603'), ['0603']));
+  check('0201 = imperial 0201', () => assert.deepEqual(q2('0201'), ['0201']));
+  check('0603m = imperial 0201', () => assert.deepEqual(q2('0603m'), ['0201']));
+  check('0603 metric = imperial 0201', () => assert.deepEqual(q2('0603 metric'), ['0201']));
+  check('0603 mm = imperial 0201', () => assert.deepEqual(q2('0603 mm'), ['0201']));
+  check('0.6x0.3 = imperial 0201', () => assert.deepEqual(q2('0.6x0.3'), ['0201']));
+  check('1.6 x 0.8 mm = imperial 0603', () => assert.deepEqual(q2('1.6 x 0.8 mm'), ['0603']));
+  check('1608 = imperial 0603', () => assert.deepEqual(q2('1608'), ['0603']));
+  check('0603 yageo mlcc keeps facets', () => { const r = parseQuery('0603 yageo mlcc', d2); assert.deepEqual(r.sizes, ['0603']); assert.deepEqual(r.mfrs, ['Yageo']); });
+}
 check('metric 2012 → 0805', () => assert.deepEqual(q('2012').sizes, ['0805']));
 check('yageo mlcc', () => assert.equal(hits('yageo mlcc').length, new Set(data.datasets.mlcc.parts.filter((p) => p.mfr === 'Yageo').map((p) => p.size)).size));
 check('thick film 1206', () => assert.deepEqual(hits('thick film 1206'), ['res-thickfilm/1206']));

@@ -158,4 +158,37 @@ for (const f of ['koa-rk73b.json', 'vishay-crcw.json', 'yageo-rc.json', 'asj-cr.
   assert.deepEqual(sizeCodes(asj), ['0402', '0603', '0805', '1206']);
   n += 0;
 }
+// --- Small sizes (0402 / 0201): constructed codes, NOT datasheet examples ----------------------
+{
+  const opt = (j, id, code) => j.segments.find((x) => x.id === id).options.find((o) => o.code === code);
+  const koa = load('koa-rk73b.json');
+  assert.equal(opt(koa, 'size', '1H')?.value, '0201'); assert.equal(opt(koa, 'size', '1E')?.value, '0402');
+  expectPn(koa, { size: '1H', term: 'T', pack: 'TCM', value: eiaMul(10000, 3), tol: 'J' }, 'RK73B1HTTCM103J');
+  expectPn(koa, { size: '1E', term: 'T', pack: 'TD', value: eiaMul(4.7, 3), tol: 'G' }, 'RK73B1ETTD4R7G');
+  assert.ok(koa.constraints.some((c) => c.if?.size?.includes?.('1H') && c.then?.term?.[0] === 'T'), 'KOA 1H only T termination');
+  assert.equal(koa.constraints.find((c) => c.if?.size === '1H' && c.then?.power)?.then.power[0], '0.05W');
+  const kr = (tol) => koa.constraints.find((c) => c.if?.size === '1H' && c.if.tol === tol).then['value.ranges'];
+  assert.deepEqual(kr('G'), [{ min: 10, max: 1e7, tcr: '+/-200' }]);
+  assert.equal(kr('J').length, 2);
+
+  const vis = load('vishay-crcw.json');
+  expectPn(vis, { size: '0402', value: '1K00', tol: 'F', tcr: 'K', pack: 'ED' }, 'CRCW04021K00FKED');
+  expectPn(vis, { size: '0402', value: '0000', tol: 'Z', tcr: '0', pack: 'EE' }, 'CRCW04020000Z0EE');
+  assert.deepEqual(vis.segments.find((x) => x.id === 'size').options.map((o) => o.value).filter((v) => v === '0201'), [], 'Vishay D/CRCW e3 has no 0201');
+
+  const yag = load('yageo-rc.json');
+  assert.equal(opt(yag, 'size', '0201')?.value, '0201');
+  expectPn(yag, { size: '0201', tol: 'J', pack: 'R', reel: '07', value: rNotation(100e3) }, 'RC0201JR-07100KL');
+  expectPn(yag, { size: '0201', tol: 'F', pack: 'R', reel: '13', value: rNotation(4.7) }, 'RC0201FR-134R7L');
+  const y0 = yag.constraints.find((c) => c.if?.size === '0201' && c.then?.reel);
+  assert.deepEqual(y0.then.pack, ['R']); assert.ok(!y0.then.reel.includes('7W') && !y0.then.reel.includes('3W'));
+  const ymax = (tol) => yag.constraints.find((c) => c.if?.size === '0201' && c.if.tol === tol).then;
+  assert.deepEqual([ymax('J')['value.max'], ymax('F')['value.max'], ymax('D')['value.max'], ymax('B')['value.min']], [1e7, 1e7, 1e6, 10]);
+
+  // ASJ: 0402 = CR10 is in the pattern; 0201 (CR05) is not offered by the current datasheet
+  const asj = load('asj-cr.json');
+  expectPn(asj, { size: '10', value: eia4s(10000), tol: 'F', pack: 'K' }, 'CR10-1002-FK');
+  expectPn(asj, { size: '10', value: eiaMul(2.2, 3), tol: 'J', pack: 'N' }, 'CR10-2R2-JN');
+  function eia4s(o) { let e = 0, m = o; while (m >= 1000) { m /= 10; e++; } return String(m) + e; }
+}
 console.log(`pn-selfcheck-res: OK (${n} part numbers rebuilt)`);

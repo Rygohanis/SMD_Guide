@@ -87,4 +87,51 @@ for (const [sz, code] of [['1812', '43'], ['2220', '55']]) {
 eq0(pdc, 'FN43X104K500PFG', { size: '43', dielectric: 'X', value: 100000, tol: 'K', voltage: '500', pack: 'P', thickness: 'F', control: 'G' });
 eq0(pdc, 'FN55X104K250LFG', { size: '55', dielectric: 'X', value: 100000, tol: 'K', voltage: '250', pack: 'L', thickness: 'F', control: 'G' });
 eq0(wal, '1812B104K500CT', { size: '1812', dielectric: 'B', value: 100000, tol: 'K', voltage: '500', term: 'C', pack: 'T' });
+// ---- small sizes 0402 / 0201 (need the 0402/0201 PDC + Walsin X7R records in data/mlcc.json: MERGED STATE ONLY)
+{
+  const exp = {
+    PDC: { '0402': { code: '15', th: { N: [6.3, 10, 16, 25, 50], K: [50] } }, '0201': { code: '03', th: { L: [6.3, 10, 16, 25, 50] } } },
+    Walsin: { '0402': { th: { N: [6.3, 10, 16, 25, 50, 100], E: [50] } }, '0201': { th: { L: [6.3, 10, 16, 25, 50] } } },
+  };
+  const wsz = wal.segments.find(s => s.id === 'size').options.map(o => o.code);
+  for (const [mfr, sizes] of Object.entries(exp)) for (const [sz, e] of Object.entries(sizes)) {
+    const r = need(mfr, sz);
+    assert.equal(r.mfrSizeCode, mfr === 'PDC' ? e.code : sz);
+    if (mfr === 'PDC') assert.equal(pdcSizes[e.code], sz); else assert.ok(wsz.includes(sz));
+    assert.deepEqual(Object.fromEntries(r.thickness.map(t => [t.code, t.voltages])), e.th, `${mfr} ${sz} thickness/voltage map`);
+    assert.ok(r.thickness.every(t => t.dielectric === 'X7R'));
+    assert.ok(r.verified === true && r.source.retrieved === '2026-12-01');
+    for (const v of new Set(r.thickness.flatMap(t => t.voltages))) {
+      const k = Object.keys(volt).find(k => volt[k] === v);
+      const code = mfr === 'PDC' ? e.code : sz;
+      const ok = (mfr === 'PDC' ? pdc : wal).constraints.some(c => c.if && c.if.size === code && c.if.voltage === k);
+      assert.ok(ok, `${mfr} ${sz} ${v} V constraint`);
+      n++;
+    }
+    // constraints must not offer a voltage the data lacks (both directions)
+    const have = new Set(r.thickness.flatMap(t => t.voltages));
+    const code = mfr === 'PDC' ? e.code : sz;
+    for (const c of (mfr === 'PDC' ? pdc : wal).constraints.filter(c => c.if && c.if.size === code)) assert.ok(have.has(volt[c.if.voltage]), `${mfr} ${sz}: constraint for ${c.if.voltage} but no data`);
+    n++;
+  }
+  // 0402 override L/W for the wider-tolerance thickness
+  assert.deepEqual(need('PDC', '0402').thickness.find(t => t.code === 'K').L, { nom: 1, plus: 0.2, minus: 0.2 });
+  assert.deepEqual(need('Walsin', '0402').thickness.find(t => t.code === 'E').W, { nom: 0.5, plus: 0.2, minus: 0.2 });
+  assert.deepEqual(need('PDC', '0402').BW, { nom: 0.25, plus: 0.05, minus: 0.1 });
+  // constructed (not printed) small-size numbers
+  eq0(pdc, 'FN15X104K160PNG', { size: '15', dielectric: 'X', value: 100000, tol: 'K', voltage: '160', pack: 'P', thickness: 'N', control: 'G' });
+  eq0(pdc, 'FN03X102K160LLG', { size: '03', dielectric: 'X', value: 1000, tol: 'K', voltage: '160', pack: 'L', thickness: 'L', control: 'G' });
+  eq0(wal, '0402B104K160CT', { size: '0402', dielectric: 'B', value: 100000, tol: 'K', voltage: '160', term: 'C', pack: 'T' });
+  eq0(wal, '0201B102K160CT', { size: '0201', dielectric: 'B', value: 1000, tol: 'K', voltage: '160', term: 'C', pack: 'T' });
+  // decode: right maker is the unique top candidate
+  const { loadPatterns, decode } = await import('../js/pn.js');
+  const { loadData } = await import('../js/core.js');
+  const pats = await loadPatterns('./data/'), dat = await loadData('./data/');
+  for (const [pn, id] of [['FN15X104K160PNG', 'pdc-fn'], ['FN03X102K160LLG', 'pdc-fn'], ['0402B104K160CT', 'walsin-gp'], ['0201B102K160CT', 'walsin-gp']]) {
+    const c = decode(pn, pats, dat);
+    assert.equal(c[0]?.patternId, id, `${pn} top candidate`);
+    assert.ok(!c[1] || c[1].score < c[0].score, `${pn} tie with ${c[1]?.patternId}`);
+    n++;
+  }
+}
 console.log(`pn-selfcheck-psa: OK (${n} checks)`);

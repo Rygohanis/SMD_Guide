@@ -1,0 +1,1193 @@
+{
+  "schema": 1,
+  "mfr": "KYOCERA AVX",
+  "series": "KGM",
+  "datasetId": "mlcc",
+  "example": "KGM03AR71E101MN",
+  "exampleIsVerbatim": false,
+  "examples": [
+    "KGM03AR71E101MN",
+    "KGM05AR71E101KH",
+    "KGM05CR71H104KH",
+    "KGM15AR71A124KT"
+  ],
+  "constructedExamples": [
+    "KGM02AR71C101KH",
+    "KGM21NR71E104KT",
+    "KGM31BR71E104KT",
+    "KGM31HR71H104KU",
+    "KGM32RR71H104KT",
+    "KGM43AR71H104KV",
+    "KGM43AR71H104KS",
+    "KGM44CR71H102KV",
+    "KGM55ZR71H102KV",
+    "KGM56DR71H102KV"
+  ],
+  "constructedExampleNote": "The KGM datasheet (TDS-SMDMLCC-0038 Rev 3, p.1) prints the How To Order template as separate fields 'KGM 03 A R7 1E 101 M N'; KGM03AR71E101MN is those fields concatenated (not printed as one string). KGM05AR71E101KH, KGM05CR71H104KH and KGM15AR71A124KT are NOT from the maker datasheet: they appear only in a part list that the distributor copy of the PDF appends after p.4. They are kept as template-valid constructed examples (datasheet = master; distributor lists are not a source). The remaining examples are built from the template with a thickness letter, voltage and packaging that the capacitance charts allow for that size.",
+  "segments": [
+    {
+      "id": "prefix",
+      "type": "literal",
+      "code": "KGM"
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "label": "Size (EIA)",
+      "length": 2,
+      "options": [
+        {
+          "code": "02",
+          "value": "01005",
+          "label": "0101 (KGM02), 0.4 x 0.2 mm = EIA 01005"
+        },
+        {
+          "code": "03",
+          "value": "0201",
+          "label": "0201 (KGM03)"
+        },
+        {
+          "code": "05",
+          "value": "0402",
+          "label": "0402 (KGM05)"
+        },
+        {
+          "code": "15",
+          "value": "0603",
+          "label": "0603 (KGM15)"
+        },
+        {
+          "code": "21",
+          "value": "0805",
+          "label": "0805 (KGM21)"
+        },
+        {
+          "code": "31",
+          "value": "1206",
+          "label": "1206 (KGM31)"
+        },
+        {
+          "code": "32",
+          "value": "1210",
+          "label": "1210 (KGM32)"
+        },
+        {
+          "code": "43",
+          "value": "1812",
+          "label": "1812 (KGM43)"
+        },
+        {
+          "code": "44",
+          "value": "1825",
+          "label": "1825 (KGM44)"
+        },
+        {
+          "code": "55",
+          "value": "2220",
+          "label": "2220 (KGM55)"
+        },
+        {
+          "code": "56",
+          "value": "2225",
+          "label": "2225 (KGM56)"
+        }
+      ],
+      "notes": "Size code table of the How To Order block: 02=0101, 03=0201, 05=0402, 15=0603, 21=0805, 31=1206, 32=1210, 43=1812, 44=1825, 55=2220, 56=2225. '0101' is the datasheet's EIA-style name for 0.4 x 0.2 mm (EIA 01005); stored as 01005 in data/mlcc.json."
+    },
+    {
+      "id": "thickness",
+      "type": "enum",
+      "label": "Thickness letter (see Cap Chart)",
+      "length": 1,
+      "options": [
+        {
+          "code": "A",
+          "value": "A",
+          "label": "Thickness letter A (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "B",
+          "value": "B",
+          "label": "Thickness letter B (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "C",
+          "value": "C",
+          "label": "Thickness letter C (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "D",
+          "value": "D",
+          "label": "Thickness letter D (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "E",
+          "value": "E",
+          "label": "Thickness letter E (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "F",
+          "value": "F",
+          "label": "Thickness letter F (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "G",
+          "value": "G",
+          "label": "Thickness letter G (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "H",
+          "value": "H",
+          "label": "Thickness letter H (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "J",
+          "value": "J",
+          "label": "Thickness letter J (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "L",
+          "value": "L",
+          "label": "Thickness letter L (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "M",
+          "value": "M",
+          "label": "Thickness letter M (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "N",
+          "value": "N",
+          "label": "Thickness letter N (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "P",
+          "value": "P",
+          "label": "Thickness letter P (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "R",
+          "value": "R",
+          "label": "Thickness letter R (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "T",
+          "value": "T",
+          "label": "Thickness letter T (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "V",
+          "value": "V",
+          "label": "Thickness letter V (maximum T depends on the size, see constraints / data/mlcc.json)"
+        },
+        {
+          "code": "Z",
+          "value": "Z",
+          "label": "Thickness letter Z (maximum T depends on the size, see constraints / data/mlcc.json)"
+        }
+      ]
+    },
+    {
+      "id": "temp",
+      "type": "enum",
+      "label": "Dielectric",
+      "length": 2,
+      "options": [
+        {
+          "code": "R7",
+          "value": "X7R",
+          "label": "X7R, -55 to 125 C, +-15 %"
+        }
+      ]
+    },
+    {
+      "id": "voltage",
+      "type": "enum",
+      "label": "Rated voltage",
+      "length": 2,
+      "options": [
+        {
+          "code": "0G",
+          "value": "4",
+          "label": "DC 4.0 V"
+        },
+        {
+          "code": "0J",
+          "value": "6.3",
+          "label": "DC 6.3 V"
+        },
+        {
+          "code": "1A",
+          "value": "10",
+          "label": "DC 10 V"
+        },
+        {
+          "code": "1C",
+          "value": "16",
+          "label": "DC 16 V"
+        },
+        {
+          "code": "1E",
+          "value": "25",
+          "label": "DC 25 V"
+        },
+        {
+          "code": "1H",
+          "value": "50",
+          "label": "DC 50 V"
+        },
+        {
+          "code": "2A",
+          "value": "100",
+          "label": "DC 100 V"
+        },
+        {
+          "code": "2D",
+          "value": "200",
+          "label": "DC 200 V"
+        },
+        {
+          "code": "2E",
+          "value": "250",
+          "label": "DC 250 V"
+        },
+        {
+          "code": "2H",
+          "value": "500",
+          "label": "DC 500 V"
+        }
+      ],
+      "notes": "0G (4.0 V) is printed in the voltage key but no KGM capacitance table column uses it; it is not allowed by any size constraint."
+    },
+    {
+      "id": "value",
+      "type": "value",
+      "label": "Capacitance",
+      "unit": "pF",
+      "encoding": "pf-3",
+      "length": 3,
+      "notes": "2 significant digits + number of zeros (10 uF = 106, 10 nF = 103, 47 pF = 470), as printed in the How To Order block."
+    },
+    {
+      "id": "tol",
+      "type": "enum",
+      "label": "Capacitance tolerance",
+      "length": 1,
+      "options": [
+        {
+          "code": "J",
+          "value": "+-5 %",
+          "label": "+-5 % (printed \"J*\", the asterisk is not explained on the printed pages)"
+        },
+        {
+          "code": "K",
+          "value": "+-10 %",
+          "label": "+-10 %"
+        },
+        {
+          "code": "M",
+          "value": "+-20 %",
+          "label": "+-20 %"
+        }
+      ]
+    },
+    {
+      "id": "pack",
+      "type": "enum",
+      "label": "Packaging",
+      "length": 1,
+      "options": [
+        {
+          "code": "H",
+          "value": "7\" paper",
+          "label": "7\" reel, paper tape"
+        },
+        {
+          "code": "N",
+          "value": "13\" paper",
+          "label": "13\" reel, paper tape (0201, 0402)"
+        },
+        {
+          "code": "T",
+          "value": "7\" paper",
+          "label": "7\" reel, paper tape"
+        },
+        {
+          "code": "M",
+          "value": "13\" paper",
+          "label": "13\" reel, paper tape"
+        },
+        {
+          "code": "U",
+          "value": "7\" embossed",
+          "label": "7\" reel, embossed tape"
+        },
+        {
+          "code": "L",
+          "value": "13\" embossed",
+          "label": "13\" reel, embossed tape"
+        },
+        {
+          "code": "V",
+          "value": "7\" embossed",
+          "label": "7\" reel, embossed tape (1812 and larger)"
+        },
+        {
+          "code": "S",
+          "value": "13\" embossed",
+          "label": "13\" reel, embossed tape (1812 and larger)"
+        }
+      ],
+      "notes": "The Packaging Codes table (p.1) is by size; the per-thickness packaging legend (pp.3-4) assigns paper or embossed to each thickness letter. The size-level table also lists U/L (embossed) for 0603, but every 0603 thickness letter (A, B, C) is paper in the legend, so only T/M are allowed for 0603."
+    }
+  ],
+  "constraints": [
+    {
+      "if": {
+        "size": "02"
+      },
+      "then": {
+        "thickness": [
+          "A"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "02",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "1C"
+        ],
+        "pack": [
+          "H"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "03"
+      },
+      "then": {
+        "thickness": [
+          "A"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "03",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H"
+        ],
+        "pack": [
+          "H",
+          "N"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "05"
+      },
+      "then": {
+        "thickness": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "05",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A"
+        ],
+        "pack": [
+          "H",
+          "N"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "05",
+        "thickness": "C"
+      },
+      "then": {
+        "voltage": [
+          "1H"
+        ],
+        "pack": [
+          "H",
+          "N"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "15"
+      },
+      "then": {
+        "thickness": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "15",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "15",
+        "thickness": "B"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2E"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "15",
+        "thickness": "C"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1C",
+          "1H"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21"
+      },
+      "then": {
+        "thickness": [
+          "N",
+          "E",
+          "A"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "thickness": "N"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2E"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "thickness": "E"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "21",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2E",
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31"
+      },
+      "then": {
+        "thickness": [
+          "B",
+          "V",
+          "M",
+          "T",
+          "P",
+          "D",
+          "A",
+          "H"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "B"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "V"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "M"
+      },
+      "then": {
+        "voltage": [
+          "1E",
+          "1H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "T"
+      },
+      "then": {
+        "voltage": [
+          "2D",
+          "2E"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "P"
+      },
+      "then": {
+        "voltage": [
+          "1H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "D"
+      },
+      "then": {
+        "voltage": [
+          "2A",
+          "2D",
+          "2E",
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "2A",
+          "2D",
+          "2E",
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "31",
+        "thickness": "H"
+      },
+      "then": {
+        "voltage": [
+          "0J",
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32"
+      },
+      "then": {
+        "thickness": [
+          "R",
+          "D",
+          "E",
+          "H",
+          "P",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "R"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "T",
+          "M"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "D"
+      },
+      "then": {
+        "voltage": [
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "E"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "H"
+      },
+      "then": {
+        "voltage": [
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "P"
+      },
+      "then": {
+        "voltage": [
+          "2H"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "32",
+        "thickness": "L"
+      },
+      "then": {
+        "voltage": [
+          "1A",
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "U",
+          "L"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "43"
+      },
+      "then": {
+        "thickness": [
+          "A",
+          "B",
+          "F",
+          "J"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "43",
+        "thickness": "A"
+      },
+      "then": {
+        "voltage": [
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "43",
+        "thickness": "B"
+      },
+      "then": {
+        "voltage": [
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "43",
+        "thickness": "F"
+      },
+      "then": {
+        "voltage": [
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "43",
+        "thickness": "J"
+      },
+      "then": {
+        "voltage": [
+          "1C",
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "44"
+      },
+      "then": {
+        "thickness": [
+          "C",
+          "F"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "44",
+        "thickness": "C"
+      },
+      "then": {
+        "voltage": [
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "44",
+        "thickness": "F"
+      },
+      "then": {
+        "voltage": [
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "55"
+      },
+      "then": {
+        "thickness": [
+          "Z",
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "55",
+        "thickness": "Z"
+      },
+      "then": {
+        "voltage": [
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "55",
+        "thickness": "C"
+      },
+      "then": {
+        "voltage": [
+          "1E",
+          "1H",
+          "2A",
+          "2D",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "55",
+        "thickness": "D"
+      },
+      "then": {
+        "voltage": [
+          "1E",
+          "2H"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "56"
+      },
+      "then": {
+        "thickness": [
+          "D",
+          "G"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "56",
+        "thickness": "D"
+      },
+      "then": {
+        "voltage": [
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "56",
+        "thickness": "G"
+      },
+      "then": {
+        "voltage": [
+          "1H",
+          "2A",
+          "2D"
+        ],
+        "pack": [
+          "V",
+          "S"
+        ]
+      }
+    },
+    {
+      "text": "The size/thickness/voltage/packaging constraints come from the KGM Rev 3 capacitance charts (pp.3-4) as already recorded in data/mlcc.json. Capacitance limits per size and voltage are not encoded; use the capacitance chart."
+    },
+    {
+      "text": "This pattern is the KGM series of the TDS-SMDMLCC-0038 datasheet. kyocera-avx-x7r.json is the older classic AVX scheme (e.g. 08055C104KAT2A); the two are different part-number systems."
+    }
+  ],
+  "notInPartNumber": [],
+  "derived": {
+    "maxThicknessMmBySizeCodeAndLetter": {
+      "15": {
+        "A": 0.9,
+        "B": 0.95,
+        "C": 1
+      },
+      "21": {
+        "N": 1,
+        "E": 1.35,
+        "A": 1.45
+      },
+      "31": {
+        "B": 0.94,
+        "V": 1.22,
+        "M": 1.25,
+        "T": 1.35,
+        "P": 1.4,
+        "D": 1.45,
+        "A": 1.8,
+        "H": 1.9
+      },
+      "32": {
+        "R": 1.05,
+        "D": 1.4,
+        "E": 1.45,
+        "H": 1.8,
+        "P": 2.2,
+        "L": 2.8
+      },
+      "43": {
+        "A": 1.4,
+        "B": 1.45,
+        "F": 2.21,
+        "J": 2.8
+      },
+      "44": {
+        "C": 2.21,
+        "F": 2.8
+      },
+      "55": {
+        "Z": 2.21,
+        "C": 2.8,
+        "D": 3.3
+      },
+      "56": {
+        "D": 2.21,
+        "G": 2.8
+      },
+      "02": {
+        "A": 0.22
+      },
+      "03": {
+        "A": 0.33
+      },
+      "05": {
+        "A": 0.55,
+        "C": 0.7
+      }
+    },
+    "note": "Maximum thickness (mm) of each thickness letter per size code, from the legends under the capacitance charts (pp.3-4)."
+  },
+  "source": {
+    "url": "https://static.chipdip.ru/lib/310/DOC035310841.pdf",
+    "doc": "KYOCERA AVX KGM series X7R datasheet (TDS-SMDMLCC-0038), How To Order + Packaging Codes p.1, capacitance charts and thickness legends pp.3-4",
+    "rev": "Rev 3 (PDF created Aug 2023); mirror of kyocera-avx.com datasheet",
+    "page": 1,
+    "retrieved": "2026-12-01"
+  },
+  "verified": true,
+  "notes": "Thickness letter IS part of the part number (position 6). Maximum thickness per letter and size: see derived.maxThicknessMmBySizeCodeAndLetter and data/mlcc.json. Decode ranking: the literal prefix KGM does not collide with Murata GRM or the classic AVX scheme."
+}

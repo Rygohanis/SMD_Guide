@@ -455,6 +455,127 @@
   {
    "if": {
     "dielectric": "X",
+    "size": "03",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thickness": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "03",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "03",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "03",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "03",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "L"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "15",
+    "voltage": "6R3"
+   },
+   "then": {
+    "thickness": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "15",
+    "voltage": "100"
+   },
+   "then": {
+    "thickness": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "15",
+    "voltage": "160"
+   },
+   "then": {
+    "thickness": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "15",
+    "voltage": "250"
+   },
+   "then": {
+    "thickness": [
+     "N"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
+    "size": "15",
+    "voltage": "500"
+   },
+   "then": {
+    "thickness": [
+     "N",
+     "K"
+    ]
+   }
+  },
+  {
+   "if": {
+    "dielectric": "X",
     "size": "18",
     "voltage": "6R3"
    },

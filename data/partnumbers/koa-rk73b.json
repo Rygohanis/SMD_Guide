@@ -19,6 +19,11 @@
       "label": "Type/Size (KOA code; EIA inch size in parentheses)",
       "options": [
         {
+          "code": "1H",
+          "value": "0201",
+          "label": "1H (0201)"
+        },
+        {
           "code": "1E",
           "value": "0402",
           "label": "1E (0402)"
@@ -185,6 +190,16 @@
     },
     {
       "if": {
+        "size": "1H"
+      },
+      "then": {
+        "power": [
+          "0.05W"
+        ]
+      }
+    },
+    {
+      "if": {
         "size": "1E"
       },
       "then": {
@@ -264,6 +279,41 @@
       "then": {
         "power": [
           "2.0W"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1H",
+        "tol": "G"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 10000000,
+            "tcr": "+/-200"
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "1H",
+        "tol": "J"
+      },
+      "then": {
+        "value.ranges": [
+          {
+            "min": 10,
+            "max": 10000000,
+            "tcr": "+/-200"
+          },
+          {
+            "min": 1,
+            "max": 9.1,
+            "tcr": "+/-400"
+          }
         ]
       }
     },
@@ -507,6 +557,7 @@
     {
       "if": {
         "size": [
+          "1H",
           "W2H",
           "W3A",
           "W3A2"
@@ -531,7 +582,7 @@
       "text": "Jumper (0 ohm) is a different KOA series (RK73Z), not on this page. RK73H is not on this ordering page."
     },
     {
-      "text": "AEC-Q200: 0402 (1E), 0603 (1J), 0805 (2A), 1206 (2B), 1210 (2E), 2010 (2H/W2H), 2512 (3A/W3A/W3A2)."
+      "text": "AEC-Q200: 0201 (1H), 0402 (1E), 0603 (1J), 0805 (2A), 1206 (2B), 1210 (2E), 2010 (2H/W2H), 2512 (3A/W3A/W3A2)."
     }
   ],
   "notInPartNumber": [
@@ -546,5 +597,5 @@
     "retrieved": "2026-11-27"
   },
   "verified": true,
-  "notes": "Datasheet prints the example segment-by-segment with spaces (RK73B 2B T TD 102 J); the concatenated form RK73B2BTTD102J is the orderable string (concatenation is inferred, not printed). Page 2 of the PDF (catalog p.22) holds the ratings table used for ranges. Sizes 01005 (1F) and 0201 (1H) exist on the page but are out of scope here. Characteristics 'Nil' means the segment is simply absent."
+  "notes": "Datasheet prints the example segment-by-segment with spaces (RK73B 2B T TD 102 J); the concatenated form RK73B2BTTD102J is the orderable string (concatenation is inferred, not printed). Page 2 of the PDF (catalog p.22) holds the ratings table used for ranges. Size 0201 (1H) was added 2026-12-01 (ratings: 0.05 W, G 10 ohm - 10 Mohm +/-200 ppm; J 10 ohm - 10 Mohm +/-200 ppm and 1 - 9.1 ohm +/-400 ppm; only T termination; standard taping TCM). Size 01005 (1F) exists on the page but is out of scope here. Characteristics 'Nil' means the segment is simply absent."
 }

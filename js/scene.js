@@ -273,7 +273,7 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
     const pts = [p1.clone().addScaledVector(offN, 0.1 * s), A.clone().addScaledVector(offN, 0.1 * s),
       p2.clone().addScaledVector(offN, 0.1 * s), B.clone().addScaledVector(offN, 0.1 * s), A, B];
     const dir = B.clone().sub(A).normalize();
-    const ah = clamp(0.06 * s, 0.05, 0.3);
+    const ah = Math.min(clamp(0.06 * s, 0.05, 0.3), A.distanceTo(B) / 5);   // heads never fill more than 44 % of a short dimension (0201 W = 0.3 mm)
     for (const [P, d] of [[A, dir], [B, dir.clone().negate()]]) {
       const base = P.clone().addScaledVector(d, ah * 2.2);
       pts.push(P, base.clone().addScaledVector(offN, ah * 0.7), P, base.clone().addScaledVector(offN, -ah * 0.7));
@@ -337,10 +337,10 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
       const pe = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: pal.pcbEdge }));
       pe.position.copy(pcb.position); G.land.add(pe);
 
-      const dy = 0.004;
+      const dy = 0.004 * clamp(s / 1.6, 0.25, 1);   // pad layer pitch shrinks with tiny bodies (0201 H = 0.3 mm)
       padsByMfr.forEach((p, i) => {
         const col = toColor(p.color, pal.ink);
-        const y = 0.006 + i * dy;
+        const y = 1.5 * dy + i * dy;
         const line = new THREE.LineBasicMaterial({ color: col });
         for (const sg of [-1, 1]) {
           const cx = sg * (p.gap / 2 + p.padX / 2);
@@ -353,7 +353,7 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
       });
       if (ipc) {
         const dash = new THREE.LineDashedMaterial({ color: pal.ink, dashSize: 0.04 * s, gapSize: 0.025 * s });
-        const y = 0.012 + padsByMfr.length * dy;
+        const y = 3 * dy + padsByMfr.length * dy;
         for (const sg of [-1, 1]) G.land.add(rectLoop(sg * (ipc.gap / 2 + ipc.padX / 2), 0, ipc.padX, ipc.padY, y, dash));
       }
     }

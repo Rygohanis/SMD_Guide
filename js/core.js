@@ -185,7 +185,7 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').tri
 
 /**
  * Parse a free-text query into facet chips. Recognizes:
- *  size: imperial "0805" or metric "2012" / "2012m"
+ *  size: imperial "0805" (a bare 4-digit code is imperial when both readings exist), metric "2012" / "2012m" / "0603 metric", or L x W in mm "0.6x0.3"
  *  voltage: "50v", "6.3v"
  *  manufacturer: id, name or alias (case/diacritics-insensitive, prefix ≥3 chars)
  *  dataset: any catalog keyword / technology / category (multi-word keywords too)
@@ -216,6 +216,16 @@ export function parseQuery(q, data) {
   const metricToImp = Object.fromEntries(data.eia.sizes.map((s) => [s.metric, s.imperial]));
   const imperials = new Set(data.eia.sizes.map((s) => s.imperial));
   const mfrs = data.catalog.manufacturers;
+  // explicit metric syntax: "0603 metric" / "0603 mm" → "0603m"; "0.6x0.3" (L x W in mm) → that size.
+  // A bare 4-digit code is always imperial (metric 0603 = imperial 0201 would otherwise collide with imperial 0603).
+  rest = rest.replace(/(^|\s)(\d{4})\s+(?:metric|mm)(?=\s)/g, '$1$2m');
+  rest = rest.replace(/(^|\s)(\d+(?:[.,]\d+)?)\s*[x×]\s*(\d+(?:[.,]\d+)?)(?:\s*mm)?(?=\s)/g, (all, pre, a, b) => {
+    const l = Number(a.replace(',', '.')), w = Number(b.replace(',', '.'));
+    const e = data.eia.sizes.find((z) => Math.abs(z.L - l) < 0.005 && Math.abs(z.W - w) < 0.005);
+    if (!e) return all;
+    add('size', e.imperial, `${e.imperial} / ${e.metric}M`);
+    return pre;
+  });
   for (const w of rest.split(/\s+/).filter(Boolean)) {
     let m;
     if (imperials.has(w)) { add('size', w, w); continue; }

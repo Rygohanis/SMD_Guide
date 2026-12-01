@@ -1,0 +1,60 @@
+name: Report a data correction
+description: A value on a sheet disagrees with the maker datasheet.
+title: "Correction: "
+labels: ["data:correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **The manufacturer datasheet is the master: distributor pages (Mouser, DigiKey...) are not accepted as a source.**
+        A maintainer verifies every report against the datasheet before any change is made through a pull request.
+  - type: input
+    id: sheet
+    attributes:
+      label: Sheet
+      placeholder: e.g. mlcc/0805
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Manufacturer
+      placeholder: e.g. Yageo
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field
+      options:
+        - L
+        - W
+        - H/T
+        - BW/a/b
+        - Land pattern
+        - Thickness class / voltage map
+        - Part number
+        - Citation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current value on the site
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct value
+    validations:
+      required: true
+  - type: input
+    id: datasheet
+    attributes:
+      label: Datasheet URL and page
+      description: Maker datasheet link plus the page number.
+      placeholder: https://... , p. 5
+    validations:
+      required: true

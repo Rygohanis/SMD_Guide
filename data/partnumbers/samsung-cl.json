@@ -6,9 +6,11 @@
   "example": "CL10A106MQ8NNNC",
   "exampleIsVerbatim": true,
   "examples": [
-    "CL21B104KBCNNNC"
+    "CL21B104KBCNNNC",
+    "CL03B102KO3NNNC",
+    "CL05B104KO5NNNC"
   ],
-  "constructedExampleNote": "CL10A106MQ8NNNC is printed verbatim in the catalog Part Numbering diagram (CL 10 A 106 M Q 8 N N N C = 0603, X5R, 10 uF, +-20 %, 6.3 V, 0.80 mm). CL21B104KBCNNNC is not printed in the catalog; it is the catalog list entry \"CL21B104KBCNNN#\" with the packaging code C (7\" reel, paper) appended, and is the part named in the task brief.",
+  "constructedExampleNote": "CL10A106MQ8NNNC is printed verbatim in the catalog Part Numbering diagram (CL 10 A 106 M Q 8 N N N C = 0603, X5R, 10 uF, +-20 %, 6.3 V, 0.80 mm). CL21B104KBCNNNC is not printed in the catalog; it is the catalog list entry \"CL21B104KBCNNN#\" with the packaging code C (7\" reel, paper) appended, and is the part named in the task brief. CL03B102KO3NNNC and CL05B104KO5NNNC are the Product Lineup (X7R) entries \"CL03B102KO3NNN#\" (p.62) and \"CL05B104KO5NNN#\" (p.63) with packaging code C appended.",
   "segments": [
     {
       "id": "prefix",
@@ -21,6 +23,21 @@
       "label": "Size code (inch/mm)",
       "length": 2,
       "options": [
+        {
+          "code": "02",
+          "value": "01005",
+          "label": "01005/0402"
+        },
+        {
+          "code": "03",
+          "value": "0201",
+          "label": "0201/0603"
+        },
+        {
+          "code": "05",
+          "value": "0402",
+          "label": "0402/1005"
+        },
         {
           "code": "10",
           "value": "0603",
@@ -307,6 +324,16 @@
       "label": "Thickness code (meaning depends on size, see derived.thicknessByCode)",
       "length": 1,
       "options": [
+        {
+          "code": "2",
+          "value": "0.2",
+          "label": "0.20 mm (01005/0402 only)"
+        },
+        {
+          "code": "3",
+          "value": "0.3",
+          "label": "0.30 mm (0201/0603; 0402/1005 with * = only for 12th character L, Y or F)"
+        },
         {
           "code": "5",
           "value": "5",
@@ -647,6 +674,40 @@
       }
     },
     {
+      "if": {
+        "size": "02",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "03",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "3"
+        ]
+      }
+    },
+    {
+      "if": {
+        "size": "05",
+        "diel": "B"
+      },
+      "then": {
+        "thickness": [
+          "3",
+          "5"
+        ]
+      }
+    },
+    {
       "text": "The thickness constraints list the codes seen on X7R (dielectric B) part numbers of the January 2024 catalog lists (omitting codes absent from the code table: 0805 \"6\", 1206 \"K\", 1210 \"D\"). Rated voltage per code is in data/mlcc.json."
     },
     {
@@ -688,6 +749,16 @@
         "I": "2.00+-0.20",
         "J": "2.50+-0.20",
         "V": "2.50+-0.30"
+      },
+      "02": {
+        "2": "0.20+-0.02"
+      },
+      "03": {
+        "3": "0.30+-0.03"
+      },
+      "05": {
+        "3": "0.30+-0.03*",
+        "5": "0.50+-0.05"
       }
     },
     "note": "Thickness IS in the part number (field 7, 11-field system; position 11 of the string). Values are nominal+-tolerance in mm per size."
@@ -700,5 +771,5 @@
     "retrieved": "2026-11-27"
   },
   "verified": true,
-  "notes": "Pages 6-8 of the catalog (printed 06-08): series, size, dielectric, tolerance, voltage, thickness, electrode, product, control, packaging codes. Thickness table is on printed p.07."
+  "notes": "Pages 6-8 of the catalog (printed 06-08): series, size, dielectric, tolerance, voltage, thickness, electrode, product, control, packaging codes. Thickness table is on printed p.07. 01005 (02), 0201 (03) and 0402 (05) added from the same January 2024 catalog (Part Numbering pp.6-8, Standard dimensions p.10, X7R lineup pp.62-64). The December 2025 catalog (MLCC_2512.pdf, 53 pages) has the identical part-numbering section but no printed Standard dimension table or product lineup (web lineup search only)."
 }
