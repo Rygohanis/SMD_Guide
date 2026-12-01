@@ -53,7 +53,23 @@ design/                    design sketches and build spec
 python -m http.server 8000     # then open http://localhost:8000/
 node tests/core.test.mjs       # logic tests
 node tests/pn-engine.test.mjs  # part number engine (decode/encode round-trips)
+node tests/crosscheck.test.mjs # distributor cross-check (offline, fixtures)
 ```
+
+## Distributor cross-check
+
+`scripts/crosscheck.mjs` asks Mouser and DigiKey whether our example part numbers exist (lifecycle, datasheet URL, and for DigiKey size/thickness against our L/W/H) and writes `data/crosscheck.json`: flags and dates only, no prices or stock. The sheets show the result per maker, or "not checked yet".
+
+```bash
+cp .env.example .env                      # then fill in MOUSER_API_KEY, DIGIKEY_CLIENT_ID, DIGIKEY_CLIENT_SECRET (.env is gitignored)
+node scripts/crosscheck.mjs --dry-run     # list the part numbers, no network
+node scripts/crosscheck.mjs               # live run; --only mouser|digikey, --pattern <id>, --max N (default 200)
+```
+
+Without keys the script prints which are missing and exits 0 without touching the file. A provider that did not run keeps its previous results. Environment variables win over `.env`.
+For the weekly GitHub Action (`.github/workflows/crosscheck.yml`), add the three values as repository secrets (Settings, Secrets and variables, Actions) with the same names. It opens a pull request with the updated `data/crosscheck.json`.
+**Principle: the manufacturer datasheet is the master.** Distributor listings often contain wrong dimensions or dielectrics. The check never changes `data/*.json`. Distributors are used for a listing and lifecycle check plus discrepancy hints only. The public sheets show listing, lifecycle and date, never distributor dimensions. A DigiKey dimension that `differs` from our datasheet value is only a review hint for the maintainer (listed in the PR body): re-read the datasheet, and if it confirms ours, add an entry `{ pn, provider, field, distributorValue, note, confirmedAgainst, date }` to `distributorErrata` in `data/crosscheck.json`. That list is kept across runs and the case becomes `known-distributor-error`. A different distributor datasheet URL is only a hint to look for a newer revision.
+The API response shapes are taken from the public docs and are unconfirmed until the first live run.
 
 ## Data caveats
 

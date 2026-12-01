@@ -1,0 +1,2 @@
+{ "Product": { "ManufacturerProductNumber": "GRM188R71C104KA01D", "Manufacturer": { "Name": "Murata Electronics" }, "ProductStatus": { "Status": "Active" }, "DatasheetUrl": "https://example.invalid/murata/grm188.pdf",
+  "Parameters": [ { "ParameterText": "Size / Dimension", "ValueText": "0.079\" L x 0.031\" W (2.00mm x 0.80mm)" }, { "ParameterText": "Thickness (Max)", "ValueText": "0.035\" (0.90mm)" } ] } }

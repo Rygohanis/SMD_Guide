@@ -1,0 +1,37 @@
+name: Distributor cross-check
+on:
+  schedule:
+    - cron: '0 5 * * 1'   # Mondays 05:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Without secrets the script exits 0 and changes nothing, so no PR opens.
+      - name: Run cross-check
+        env:
+          MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
+          DIGIKEY_CLIENT_ID: ${{ secrets.DIGIKEY_CLIENT_ID }}
+          DIGIKEY_CLIENT_SECRET: ${{ secrets.DIGIKEY_CLIENT_SECRET }}
+        id: cc
+        run: |
+          node scripts/crosscheck.mjs --pr-body "$RUNNER_TEMP/pr-body.md"
+          if [ -f "$RUNNER_TEMP/pr-body.md" ]; then echo "ran=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Date
+        id: date
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@v6
+        if: steps.cc.outputs.ran == '1'   # no keys -> no report file -> skip (body-path must exist)
+        with:
+          branch: crosscheck/auto
+          title: Distributor cross-check ${{ steps.date.outputs.d }}
+          commit-message: Distributor cross-check ${{ steps.date.outputs.d }}
+          body-path: ${{ runner.temp }}/pr-body.md
+          add-paths: data/crosscheck.json

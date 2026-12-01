@@ -34,7 +34,7 @@ const H_INDICATIVE = (chips) => 3 + (chips - 1) * 2.5;
 const isLeaded = (sheet) => sheet?.meta?.shape === 'mlcc-leaded';
 const col = (m) => `var(--mfr-${MFR[m]?.key ?? 'koa'})`;
 
-let data, sheets, viewer = null;
+let data, sheets, viewer = null, crosscheck = null;   // crosscheck: data/crosscheck.json, optional (output of scripts/crosscheck.mjs)
 /* part number engine (js/pn.js), loaded lazily; the page works without it */
 let pnMod = null, patterns = null, patternsP = null, patternsErr = null, pnWanted = false;
 const state = { sheet: null, voltage: null, leadType: null, chips: null, mfrs: null, layers: new Set(DEFAULT_LAYERS), level: 'B', theme: 'light', view: 'iso', t: null, pn: null, pnIn: null, fromMfr: null };
@@ -624,6 +624,29 @@ function hHtml(r) {
 const link = (src) => src?.url
   ? `<div style="max-width:240px"><a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.doc)}</a> <span class="docn">${esc([src.rev, src.page != null && 'p.' + src.page].filter(Boolean).join(', '))}</span></div>`
   : '<span class="docn">not published</span>';
+/* distributor cross-check (data/crosscheck.json): listing + lifecycle + date only. Dimensions stay out of the public sheet (datasheet = master). */
+const CC_NAME = { mouser: 'Mouser', digikey: 'DigiKey' };
+const CC_OBSOLETE = /obsolete|discontinued|end of life|last time buy|eol/i;
+const CC_NRND = /nrnd|not recommended/i;
+function ccHtml(r, sheet) {
+  const items = (crosscheck?.items ?? []).filter((i) => i.mfr === r.mfr && i.datasetId === sheet.datasetId && i.size === sheet.size);
+  const none = '<span class="cc no">not checked yet</span>';
+  if (!items.length) return none;
+  const bits = [], flags = [], tip = [];
+  let when = '';
+  for (const p of ['mouser', 'digikey']) {
+    const got = items.filter((i) => i[p] && !i[p].error);
+    if (!got.length) continue;
+    const exact = got.filter((i) => i[p].found && i[p].exact).length;
+    bits.push(exact === got.length ? `${CC_NAME[p]} ✓` : exact === 0 ? `${CC_NAME[p]} not listed` : `${CC_NAME[p]} ${exact}/${got.length}`);
+    for (const i of got) { if (i[p].checked > when) when = i[p].checked; tip.push(`${CC_NAME[p]} ${i.pn}: ${i[p].found ? (i[p].exact ? 'listed' : 'similar part only') : 'not listed'}${i[p].lifecycle ? ', ' + i[p].lifecycle : ''}`); }
+    if (got.some((i) => CC_OBSOLETE.test(i[p].lifecycle ?? ''))) flags.push('obsolete');
+    else if (got.some((i) => CC_NRND.test(i[p].lifecycle ?? ''))) flags.push('NRND');
+  }
+  if (!bits.length) return none;
+  const cls = flags.length ? 'warn' : bits.every((b) => b.endsWith('✓')) ? 'ok' : 'no';
+  return `<span class="cc ${cls}" title="${esc(tip.join('\n'))}">${esc([...new Set([...bits, ...flags])].join(' · '))}${when ? ` <span class="docn">${esc(when)}</span>` : ''}</span>`;
+}
 const termCell = (r) => (r ? tolHtml(r) : '—');
 const padCell = (l) => (l ? `${f2(l.padX)}×${f2(l.padY)}, ${f2(l.gap)}` : '—');
 function renderTable(c) {
@@ -635,7 +658,7 @@ function renderTable(c) {
   const extTd = (r) => (shape === 'chip-resistor' ? `<td class="n">${termCell(r.termTop)}</td><td class="n">${termCell(r.term)}</td>` : shape === 'chip-mlcc' ? `<td class="n">${termCell(r.term)}</td>`
     : leaded ? `<td class="n">${termCell(r.term)}</td>${hasSo ? `<td class="n">${termCell(r.standoff)}</td>` : ''}${hasLt ? `<td class="n">${termCell(r.leadThickness)}</td>` : ''}` : '');
   const extTitle = { a: 'Top electrode length', b: 'Bottom electrode length', BW: 'Termination band width', E: 'Lead foot length on the PCB', Standoff: 'Gap between PCB and ceramic body', 'Lead t': 'Metal frame sheet thickness' };
-  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th>${leaded ? '<th scope="col" title="Lead style and stacked chips">Lead</th>' : ''}<th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${extTitle[e]}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th><th scope="col">Notes</th></tr>`;
+  $('#pdt thead').innerHTML = `<tr><th scope="col">Manufacturer</th><th scope="col">Series</th><th scope="col">Code</th>${leaded ? '<th scope="col" title="Lead style and stacked chips">Lead</th>' : ''}<th scope="col" class="n">L</th><th scope="col" class="n">W</th><th scope="col" class="n">H</th>${ext.map((e) => `<th scope="col" class="n" title="${extTitle[e]}">${e}</th>`).join('')}<th scope="col" class="n" title="Maker recommended pad X × Y, gap between pads">Pad X×Y, gap</th><th scope="col">Datasheet</th><th scope="col">Land source</th><th scope="col">Status</th><th scope="col" title="Do Mouser and DigiKey list our example part numbers for this maker? Weekly check, flags only.">Distributor check</th><th scope="col">Notes</th></tr>`;
   $('#pdt tbody').innerHTML = c.recs.map((r) => {
     const extras = r.extra ? Object.entries(r.extra).map(([k, v]) => `${k}: ${v.plus != null && v.minus != null ? `${v.nom} +${v.plus}/-${v.minus}` : v.nom} mm`) : [];
     const noteText = [r.notes, ...extras, ...r.options.filter((o) => o.notes).map((o) => `${o.code}: ${o.notes}`)].filter(Boolean).join('\n');
@@ -644,6 +667,7 @@ function renderTable(c) {
       <td class="n">${dimHtml(r, 'L')}</td><td class="n">${dimHtml(r, 'W')}</td><td class="n">${hHtml(r)}</td>${extTd(r)}<td class="n">${padCell(r.land)}</td>
       <td class="lk">${link(r.source)}</td><td class="lk">${link(r.landSource)}</td>
       <td>${r.verified ? '<span class="ver">&#10003; Verified</span>' : '<span class="ver no">Unverified</span>'}</td>
+      <td class="cc-c">${ccHtml(r, c.sheet)}</td>
       <td class="note-c">${noteText ? `<details><summary>Show</summary><p>${esc(noteText).replace(/\n/g, '<br>')}</p></details>` : ''}</td></tr>`;
   }).join('');
 }
@@ -1166,6 +1190,7 @@ async function boot() {
     document.body.insertAdjacentHTML('afterbegin', '<p class="nojs">Could not load the datasheet data. Serve this folder over HTTP (for example python -m http.server) and reload.</p>');
     return;
   }
+  crosscheck = await fetch('./data/crosscheck.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);   // optional: absent = "not checked yet"
   sheets = buildIndex(data);
   const nMfr = new Set(Object.values(data.datasets).flatMap((d) => d.parts.map((p) => p.mfr))).size;
   $('#lede').textContent = `Chip component outlines from ${nMfr} manufacturers, drawn to the same scale.`;

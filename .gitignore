@@ -11,3 +11,4 @@ shots/
 design/shots/
 .chrome-profiles/
 shots*.png
+.cache/

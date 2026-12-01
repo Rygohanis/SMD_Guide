@@ -1,0 +1,2 @@
+{ "Product": { "ManufacturerProductNumber": "GRM21BR71E105KA99L", "Manufacturer": { "Name": "Murata Electronics" }, "ProductStatus": { "Status": "Active" }, "DatasheetUrl": "https://example.invalid/murata/grm21br71e105ka99.pdf",
+  "Parameters": [ { "ParameterText": "Size / Dimension", "ValueText": "0.079\" L x 0.049\" W (2.00mm x 1.25mm)" }, { "ParameterText": "Thickness (Max)", "ValueText": "0.053\" (1.35mm)" }, { "ParameterText": "Capacitance", "ValueText": "1 µF" } ] } }
