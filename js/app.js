@@ -1,5 +1,5 @@
 // SMD Guide UI: search, URL state, 2D SVG views, title block, wiring to the 3D viewer (scene.js).
-import { loadData, buildIndex, parseQuery, searchSheets, select, stats, ipc7351, IPC_LEVELS, landZ, MFR_ORDER, kindOf, leadedOptions } from './core.js';
+import { loadData, buildIndex, parseQuery, searchSheets, select, stats, ipc7351, IPC_LEVELS, landZ, MFR_ORDER, kindOf, leadedOptions, shuntRangesAt } from './core.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -263,6 +263,7 @@ function render() {
   renderTitleBlock(c);
   renderViewer(c);
   renderSched(c);
+  renderThresholds(c);
   renderLand(c);
   renderZones(c);
   renderTable(c);
@@ -538,6 +539,38 @@ function renderSched(c) {
   const cell = (r, k) => (r[k] ? `<td>${tolHtml(r[k])}</td>` : '<td class="np">–</td>');
   const drows = c.usable.map((r) => `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(recLabel(r, c.usable))}${shape === 'shunt' && r.rangeLabel ? ` <span class="rl">${esc(r.rangeLabel)}</span>` : ''}</td>${cols.map(([k]) => cell(r, k)).join('')}</tr>`);
   $('#dimt').innerHTML = c.usable.length ? `<thead><tr><th scope="col">Maker</th>${cols.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${drows.join('')}</tbody>` : '';
+}
+
+/* ---- shunts: every value range of every maker on this size. Neighbouring ranges with the same b and pad are one
+   threshold step (KOA TLR2HW 1 and 1.5 mΩ share d and pad, only the height t differs), so they show as one row. */
+function renderThresholds(c) {
+  const fx = (n) => (n == null ? '–' : (Math.round(n * 1000) / 1000).toFixed(String(Math.round(n * 1000) / 1000).split('.')[1]?.length > 2 ? 3 : 2));   // datasheet value as printed (KOA 2.725)
+  const box = $('#thr');
+  box.hidden = c.sheet.meta.shape !== 'shunt';
+  if (box.hidden) return;
+  const parts = data.datasets[c.sheet.datasetId].parts.filter((p) => p.size === c.sheet.size)
+    .sort((a, b) => MFR_ORDER.indexOf(a.mfr) - MFR_ORDER.indexOf(b.mfr) || a.series.localeCompare(b.series));
+  const lo = (g) => g.values ? Math.min(...g.values) : g.rMin, hi = (g) => g.values ? Math.max(...g.values) : g.rMax;
+  const same = (a, b) => a.b.nom === b.b.nom && a.land && b.land && a.land.padX === b.land.padX && a.land.padY === b.land.padY && a.land.gap === b.land.gap;
+  const rows = [];
+  for (const p of parts) {
+    const at = new Set(state.r == null ? [] : shuntRangesAt(p, state.r));
+    const steps = [];
+    for (const g of p.ranges) { const last = steps.at(-1); if (last && same(last[0], g)) last.push(g); else steps.push([g]); }
+    steps.forEach((gs, i) => {
+      const a = lo(gs[0]), z = hi(gs.at(-1));
+      const label = a === z ? `${a} mΩ` : `${a}–${z} mΩ`;
+      const Hs = [...new Set(gs.map((g) => (g.H ?? p.H).nom))];
+      const hTip = Hs.length > 1 ? ` title="${esc(gs.map((g) => `${g.label}: H ${fx((g.H ?? p.H).nom)}`).join(', '))}"` : '';
+      const l = gs[0].land;
+      const on = gs.some((g) => at.has(g));
+      rows.push(`<tr class="${on ? 'on' : ''}${i === 0 ? ' first' : ''}"><td>${i === 0 ? `${markSvg(p.mfr, 12, 4)} ${esc(mName(p.mfr))}<span class="rl">${esc(p.series)}</span>` : ''}</td>`
+        + `<td class="rg">${esc(label)}</td><td title="${esc(`b ${fx(gs[0].b.nom)} +${fx(gs[0].b.plus ?? 0)} / −${fx(gs[0].b.minus ?? 0)}`)}">${fx(gs[0].b.nom)}</td><td${hTip}>${Hs.map(fx).join('/')}</td>`
+        + `<td>${l ? `${fx(l.padX)}×${fx(l.padY)}` : '–'}</td><td>${l ? fx(l.gap) : '–'}</td></tr>`);
+    });
+  }
+  $('#thrt').innerHTML = `<thead><tr><th scope="col">Maker</th><th scope="col">Value range</th><th scope="col">b</th><th scope="col">H</th><th scope="col">pad X×Y</th><th scope="col">gap</th></tr></thead><tbody>${rows.join('')}</tbody>`;
+  $('#thr-note').textContent = `Highlighted: the range used at ${fmtR(state.r)}. Rows join value ranges that share the same b and pad; H can still change inside a row. Hover b for its tolerance.`;
 }
 
 /* ---- Detail B: land pattern, top view, fixed 50 px per mm */

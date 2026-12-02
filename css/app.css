@@ -214,6 +214,18 @@ table{border-collapse:collapse;width:100%}
 .dimt th:not(:first-child){padding-right:30px}
 .dimt td .rl{display:block;font-weight:400;color:var(--ink2);font-size:11px;margin:2px 0 0 16px}
 .dimt td.np{text-align:right;font-style:normal}
+#thr{border-top:1px solid var(--ink)}
+.thrt{width:100%;margin-bottom:4px}
+.thrt{font-size:12px}
+.thrt th,.thrt td{padding:5px 4px}
+.thrt th:first-child,.thrt td:first-child{padding-left:10px}
+.thrt th:last-child,.thrt td:last-child{padding-right:10px}
+.thrt td .rl{display:block;font-weight:400;color:var(--ink2);font-size:11px;margin:2px 0 0 16px}
+.thrt td.rg{text-align:left;font-family:var(--sans)}
+.thrt tr:not(.first) td{border-top-color:transparent}
+.thrt tr.first td{border-top:1px solid var(--hair)}
+.thrt tr.on td{background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:700}
+.thrt tr.on td:first-child{font-weight:600}
 
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .zones figure{margin:0;padding:6px 10px 10px;min-width:0}
