@@ -60,6 +60,20 @@ registerShape('chip-resistor', ({ L, W, H, term, termTop }, ctx) => {
   }
 });
 
+/* Metal strip / metal plate shunt (Vishay WSLP, KOA TLR, Isabellenhütte FMP): resistive alloy plate,
+ * coated on top, solderable terminals on the bottom only. term = bottom terminal length b, which the makers
+ * change with the resistance value (so the drawn terminals follow the selected value). */
+registerShape('shunt', ({ L, W, H, term }, ctx) => {
+  const e = clamp(H * 0.12, 0.02, 0.08);               // terminal plating thickness
+  const c = clamp(H * 0.1, 0.02, 0.06);                // top coating thickness
+  const b = clamp(term ?? L * 0.25, 0.1, L * 0.45);
+  const mMetal = ctx.face('frame'), mCoat = ctx.face('coat'), mTerm = ctx.face('term');
+  ctx.box(L, H - e - c, W, 0, e + (H - e - c) / 2, 0, mMetal);                       // alloy plate
+  ctx.box(L, c, W, 0, H - c / 2, 0, mCoat);                                           // top coating
+  ctx.box(Math.max(L - 2 * b - 0.04, 0.05), e * 0.8, W * 0.92, 0, e * 0.4, 0, mCoat); // bottom coating between terminals
+  for (const sg of [-1, 1]) ctx.box(b, e, W, sg * (L / 2 - b / 2), e / 2, 0, mTerm);  // bottom terminals
+});
+
 registerShape('chip-mlcc', ({ L, W, H, term }, ctx) => {
   const t = clamp(Math.min(H, W) * 0.07, 0.015, 0.06);   // termination plating thickness
   const bw = clamp(term ?? L * 0.2, t * 2, L * 0.4);       // band width
@@ -383,6 +397,10 @@ export function createViewer(container, { theme = 'light', onUserOrbit = null } 
         const [a, b] = ty.leadType === 'L' ? [L / 2, L / 2 + f] : [L / 2 - f, L / 2];
         addDim('E', ty.E, V(a, 0, W / 2), V(b, 0, W / 2), off, s, G.dims2);
       }
+    } else if (model.shape === 'shunt') {
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+      const { L, W } = ty, off = V(0, 0, 0.16 * s);
+      if (ty.term > 0) addDim('b', ty.term, V(-L / 2, 0, W / 2), V(-L / 2 + ty.term, 0, W / 2), off, s, G.dims2);
     } else if (model.shape === 'chip-resistor' || model.shape === 'chip-mlcc') {
       const V = (x, y, z) => new THREE.Vector3(x, y, z);
       const { L, W, H } = ty, off = V(0, 0, 0.16 * s);

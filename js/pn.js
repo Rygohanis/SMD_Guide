@@ -83,6 +83,7 @@ const RE = {
   p3: /^(\d{3}|\dR\d|R\d\d)$/,
   e4: /^(\d{4}|\d{2}R\d|\dR\d{2}|R\d{3})$/,
   rn: /^(\d+[RKM]\d*)$/,
+  rl: /^(\d*[RL]\d*)$/,
 };
 
 /** Code -> number (ohms / pF), or null when the code is not valid for the encoding. */
@@ -105,7 +106,27 @@ export function codeToValue(encoding, code) {
     if (!m) return null;
     return num12(parseFloat(`${m[1]}.${m[3] || '0'}`) * { R: 1, K: 1e3, M: 1e6 }[m[2]]);
   }
+  if (encoding === 'rl-notation') {
+    const m = /^(\d*)([RL])(\d*)$/.exec(c);
+    if (!m || !(m[1] + m[3])) return null;
+    return num12(parseFloat(`${m[1] || '0'}.${m[3] || '0'}`) * (m[2] === 'L' ? 1e-3 : 1));
+  }
   return null;
+}
+
+/**
+ * rl-notation (low-ohm shunts): R = decimal point in ohms, L = decimal point in milliohms, a leading zero is
+ * dropped (R002 = 0.002 Ω, L500 = 0.5 mΩ, 2L000 = 2 mΩ). seg.milliBelow (Ω): values below it are written
+ * with L (Vishay 0.01, KOA 0.1); without it R is always used (Isabellenhütte). seg.length pads with trailing zeros.
+ */
+export function rlCode(number, seg = {}) {
+  const n = Number(number);
+  if (!(n > 0)) return null;
+  const milli = seg.milliBelow != null && n < seg.milliBelow * (1 - 1e-9);
+  const [a, b = ''] = String(num12(milli ? n * 1e3 : n)).split('.');
+  let code = (a === '0' ? '' : a) + (milli ? 'L' : 'R') + b;
+  if (seg.length) { if (code.length > seg.length) return null; code = code.padEnd(seg.length, '0'); }
+  return code;
 }
 
 // significant digits + exponent of the first digit, e.g. 4700 -> {d:'47', e:3}
@@ -181,6 +202,7 @@ export function formatValue(number, unit) {
   const cap = /f$/i.test(unit ?? '');
   const f = (v, u) => `${num12(v)} ${u}`;
   if (cap) return number < 1e3 ? f(number, 'pF') : number < 1e6 ? f(number / 1e3, 'nF') : number < 1e9 ? f(number / 1e6, 'µF') : f(number / 1e9, 'mF');
+  if (number > 0 && number < 0.1) return f(number * 1e3, 'mΩ');
   return number < 1e3 ? f(number, 'Ω') : number < 1e6 ? f(number / 1e3, 'kΩ') : f(number / 1e6, 'MΩ');
 }
 
@@ -285,6 +307,7 @@ function valueTokens(seg, s, pos) {
   if (enc === 'pf-3' || enc === 'eia-3') take(3, RE.p3);
   else if (enc === 'eia-4') take(4, RE.e4);
   else if (enc === 'r-notation') { for (let L = 8; L >= 2; L--) take(L, RE.rn); if (s.substr(pos, 2) === '0R' && !out.includes('0R')) out.push('0R'); }
+  else if (enc === 'rl-notation') { if (seg.length) take(seg.length, RE.rl); else for (let L = 6; L >= 2; L--) take(L, RE.rl); }
   else {
     const re = /^[0-9A-Z]+$/;
     if (seg.length) take(seg.length, re);
@@ -429,13 +452,14 @@ export function encode(p, values = {}) {
         }
         if (code == null) { errors.push(`${seg.id}: custom encoding, pass the code string (cannot derive it from ${v})`); continue; }
       } else {
-        code = valueToCode(enc, v);
-        if (code == null) { errors.push(`${seg.id}: ${v} cannot be written exactly in ${enc}`); continue; }
+        code = enc === 'rl-notation' ? rlCode(v, seg) : valueToCode(enc, v);
+        if (code == null) { errors.push(`${seg.id}: ${v} cannot be written exactly in ${enc}${seg.length ? ` (${seg.length} characters)` : ''}`); continue; }
       }
     } else {
       code = String(v).toUpperCase();
       if (seg.length && code.length !== seg.length) { errors.push(`${seg.id}: code "${code}" must be ${seg.length} characters`); continue; }
       if (isMain && enc !== 'custom' && codeToValue(enc, code) == null) { errors.push(`${seg.id}: "${code}" is not a valid ${enc} code`); continue; }
+      if (isMain && enc === 'rl-notation' && rlCode(codeToValue(enc, code), seg) !== code) { errors.push(`${seg.id}: "${code}" is not how this maker writes ${formatValue(codeToValue(enc, code), seg.unit)} (expected ${rlCode(codeToValue(enc, code), seg) ?? 'no valid code'})`); continue; }
       if (!isMain && !/^[0-9A-Z]+$/.test(code)) { errors.push(`${seg.id}: invalid characters in "${code}"`); continue; }
       if (isMain && enc === 'custom' && !/^[0-9A-Z]+$/.test(code)) { errors.push(`${seg.id}: invalid characters in "${code}"`); continue; }
     }
@@ -499,6 +523,10 @@ export function describe(cand, data) {
       const hit = recs.find((r) => r.mfrSizeCode === `${firstWord(cand.series)}${segOf(cand, 'size')?.code ?? ''}${segOf(cand, 'struct')?.code ?? ''}`);
       if (hit) size = hit.size;
     }
+    if (!size) {                                                            // e.g. Isabellenhütte FMP: one size per series, no size code
+      const ss = [...new Set(recs.map((r) => r.size))];
+      if (ss.length === 1) size = ss[0];
+    }
     if (!leadType) {
       const lts = [...new Set(recs.filter((r) => r.size === size && (chips == null || r.chips === chips)).map((r) => r.leadType).filter(Boolean))];
       if (lts.length === 1) leadType = lts[0];
@@ -521,14 +549,17 @@ export function describe(cand, data) {
     }
   } else if (tseg) warnings.push('no site data given, thickness not looked up');
 
+  // shunts: the resistance value picks the terminal length / pad range on the sheet (mΩ)
+  const resistance = cand.datasetId === 'shunt-lowohm' && cand.value?.number > 0 ? num12(cand.value.number * 1e3) : null;
   const q = [];
+  if (resistance != null) q.push(`r=${resistance}`);
   if (cand.datasetId === 'mlcc-metal-frame') { if (leadType) q.push(`lead=${encodeURIComponent(leadType)}`); if (chips) q.push(`chips=${chips}`); }
   if (voltage != null) q.push(`v=${voltage}`);
   q.push(`m=${encodeURIComponent(cand.mfr)}`);
   if (thickness && cand.datasetId === 'mlcc') q.push(`t=${encodeURIComponent(thickness.code)}`);
   const hash = `#/${cand.datasetId}${size ? '/' + size : ''}?${q.join('&')}`;
   return {
-    datasetId: cand.datasetId, size, voltage, leadType, chips, mfr: cand.mfr,
+    datasetId: cand.datasetId, size, voltage, resistance, leadType, chips, mfr: cand.mfr,
     thickness, valueText: cand.value?.text ?? '', hash, warnings,
   };
 }

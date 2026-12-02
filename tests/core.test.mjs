@@ -68,6 +68,46 @@ check('KEMET 1210 J1 H = 3.35±0.10', () => {
   const k = select(data, 'mlcc-metal-frame', '1210', { leadType: 'J', chips: 1 }).find((r) => r.mfr === 'KEMET');
   assert.equal(k.H.min, 3.25); assert.equal(k.H.max, 3.45); assert.equal(k.term.nom, 0.8);
 });
+// ---- shunts: the value picks terminal length b and the maker's pad (datasheet values, hand-checked)
+const shunt = (size, r, mfr, series) => select(data, 'shunt-lowohm', size, { resistance: r }).find((x) => x.mfr === mfr && (!series || x.series === series));
+check('Vishay WSLP2010 2 mΩ: T 1.47, pad 2.36×3.05 gap 1.40', () => {
+  const v = shunt('2010', 2, 'Vishay');
+  assert.equal(v.term.nom, 1.47); assert.deepEqual([v.land.padX, v.land.padY, v.land.gap], [2.36, 3.05, 1.4]);
+});
+check('Vishay WSLP2010 7 mΩ: T 0.508, pad 1.40 gap 3.30', () => {
+  const v = shunt('2010', 7, 'Vishay');
+  assert.equal(v.term.nom, 0.508); assert.deepEqual([v.land.padX, v.land.gap], [1.4, 3.3]);
+});
+check('Isabellenhütte FMP 2 mΩ: A 0.7, pad 1.25×2.44 gap 3.28; not offered at 7 mΩ', () => {
+  const i = shunt('2010', 2, 'Isabellenhuette');
+  assert.equal(i.term.nom, 0.7); assert.deepEqual([i.land.padX, i.land.padY, i.land.gap], [1.25, 2.44, 3.28]);
+  assert.equal(shunt('2010', 7, 'Isabellenhuette').unavailable, true);
+});
+check('KOA TLR2HW: t and d follow the value', () => {
+  assert.equal(shunt('2010', 0.5, 'KOA').H.nom, 0.7); assert.equal(shunt('2010', 1, 'KOA').H.nom, 0.65); assert.equal(shunt('2010', 2, 'KOA').H.nom, 0.6);
+  assert.equal(shunt('2010', 2, 'KOA').term.nom, 1.5); assert.equal(shunt('2010', 8, 'KOA').term.nom, 0.5);
+  assert.equal(shunt('2010', 2.5, 'KOA').land.gap, 1.3);
+});
+check('KOA 2512 2 mΩ: TLR3AP and TLR3APS need different pads', () => {
+  const a = shunt('2512', 2, 'KOA', 'TLR3AP'), s = shunt('2512', 2, 'KOA', 'TLR3APS');
+  assert.deepEqual([a.term.nom, a.land.padX, a.land.gap], [2.5, 3.25, 1.05]);
+  assert.deepEqual([s.term.nom, s.land.padX, s.land.gap], [1.2, 2.05, 3.45]);
+  for (const r of [a, s]) assert.equal(Math.round((r.land.gap + 2 * r.land.padX) * 100) / 100, 7.55);   // Appendix B: B = A + 2D
+});
+check('every shunt pad is wider than the body and plausible', () => {
+  for (const p of data.datasets['shunt-lowohm'].parts) for (const g of p.ranges) {
+    const Z = g.land.gap + 2 * g.land.padX;
+    assert.ok(Z > p.L.nom && Z < p.L.nom + 2.5, `${p.series} ${g.label}: Z ${Z}`);
+  }
+});
+check('2010 shunt sheet offers 2 mΩ from all 3 makers', () => {
+  const sh = sheets.find((s) => s.id === 'shunt-lowohm/2010');
+  assert.ok(sh.resistances.includes(2));
+  assert.equal(select(data, 'shunt-lowohm', '2010', { resistance: 2 }).filter((r) => !r.unavailable).length, 3);
+});
+check('search "2 mohm 2010" → shunt 2010', () => assert.deepEqual(hits('2 mohm 2010'), ['shunt-lowohm/2010']));
+check('search "shunt" → both shunt sheets', () => assert.deepEqual(hits('shunt'), ['shunt-lowohm/2010', 'shunt-lowohm/2512']));
+check('search "40 mohm" → no sheet', () => assert.deepEqual(hits('40 mohm'), []));
 console.log(fails ? `\n${fails} FAILED` : '\nall checks passed');
 process.exit(fails ? 1 : 0);
 function fmt(r) { return r ? `${r.min ?? '≤'}–${r.nom}–${r.max}` : '—'; }

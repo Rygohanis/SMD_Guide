@@ -35,7 +35,7 @@ flowchart LR
   end
   subgraph P2["Phase II"]
     Q1[01005 → 2512 chip sizes ✅]
-    Q2[2010 shunts <7 mΩ<br/>Isabellenhütte / KOA pads]
+    Q2[Shunts 2010/2512 ✅<br/>R value → pads]
     Q3[Murata metal-frame caps<br/>L-type / J-type leads]
     Q4[Thin film · anti-sulfur · current sense]
     Q5[AI datasheet refresh job]
@@ -78,6 +78,8 @@ WP0–WP9 done and live at https://rygohanis.github.io/SMD_Guide/. Since then:
 - **PN engine complete for every series on the site**: + `walsin-wr.json` (WR04–WR10), + `kyocera-avx-kgm.json` (all 11 KGM sizes; resolves the KGM-dimensions vs classic-X7R-PN mismatch; the classic scheme stays as a second AVX pattern). Murata GRM/Samsung CL/Knowles/KOA/Yageo RC extended to the small sizes. 332 engine tests + one self-check per pattern family.
 - **Community input (bot-safe)**: GitHub issue forms only (suggest manufacturer, data correction with required datasheet URL + page, improvement); blank issues off; no backend, no form service, no Action reads issue text. Per-sheet "Report a correction" link prefills the sheet id. CONTRIBUTING.md (moderation levers) + SECURITY.md. The labels `suggestion:manufacturer`, `data:correction`, `improvement` must exist in the repo.
 - Mouser/DigiKey stay a placeholder: the column is hidden until `data/crosscheck.json` has items.
+- **Shunts (2026-12-02)**: new dataset `shunt-lowohm` (`data/resistors.shunt.json`, shape `shunt`, variant of the resistor switch). Each record has `ranges[]` keyed by resistance (mΩ): terminal length b, H override and the maker pad per range. The sheet has a resistance selector (`r=` in the URL) like the MLCC voltage. 2010: Vishay WSLP2010, KOA TLR2HW, Isabellenhütte FMP. 2512: Vishay WSLP2512, KOA TLR3AP + TLR3APS. PN patterns `vishay-wslp`, `koa-tlr`, `isabellenhuette-fmp` with the new `rl-notation` value encoding; a decoded PN opens the sheet at its value. Isabellenhütte FMP 2022 drawing table is a low-res image: tolerances read from it and confirmed against the 2019 issue text. Not yet: an Isabellenhütte 2512 series, KOA TLR 1206 sheets (2BW/2BP are in the PN pattern only), WSLP 0603-1206.
+
 Next (when wanted): create the Mouser and DigiKey keys, do the first live run (it confirms the constructed example part numbers), commit the real `data/crosscheck.json`.
 
 ### Metal lead frame data limits
@@ -107,4 +109,4 @@ Next (when wanted): create the Mouser and DigiKey keys, do the first live run (i
   - Dims: L/W per size (1210: 3.50±0.40 × 2.50±0.40 … 2225: 6.00±0.50 × 6.30±0.50). Lead foot **E = 1.70±0.15** for all sizes. T comes from the thickness reference table (Table I, still to locate).
   - The 3D shape `mlcc-leaded` needs these params: L, W, T, E, lead type (L/J), chip count (1/2 stacked).
   - The catalog is from 2020, so check for a newer PDC/Walsin revision. PDC and Walsin (MT series) are also candidates as extra **standard chip MLCC makers** for 0402–1210.
-- Shunt data: which Isabellenhütte series (e.g. SMx/PMx/BVx in 2010) and which KOA series (e.g. TLR/PSL…).
+- Shunt data: started with Isabellenhütte FMP (2010) and KOA TLR. Open: Isabellenhütte 2512 (FMS?) and other series (SMx/PMx/BVx), KOA PSL, 1206 shunts.

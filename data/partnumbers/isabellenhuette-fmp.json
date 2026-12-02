@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "mfr": "Isabellenhütte", "series": "FMP", "datasetId": "shunt-lowohm",
+  "example": "FMP-M-R003-1.0",
+  "constructedExamples": ["FMP-M-R002-1.0", "FMP-V-R006-1.0"],
+  "exampleIsVerbatim": true,
+  "segments": [
+    { "id": "prefix", "type": "literal", "code": "FMP", "label": "Type" },
+    { "id": "sep1", "type": "literal", "code": "-" },
+    { "id": "material", "type": "enum", "label": "Material", "options": [
+      { "code": "M", "value": "MANGANIN", "label": "M: MANGANIN® (R002, R003)" },
+      { "code": "V", "value": "V", "label": "V: as printed for R004, R005, R006 (alloy letter not explained on the sheet)" } ] },
+    { "id": "sep2", "type": "literal", "code": "-" },
+    { "id": "value", "type": "value", "label": "Resistance value", "unit": "ohm", "encoding": "rl-notation", "length": 4,
+      "notes": "Resistance value in Ω, 'R' represents the decimal point: R003 = 0.003 Ω. No L notation." },
+    { "id": "sep3", "type": "literal", "code": "-" },
+    { "id": "tol", "type": "enum", "label": "Tolerance", "options": [
+      { "code": "1.0", "value": "1%", "label": "1.0: ±1 %" } ] }
+  ],
+  "constraints": [
+    { "if": { "material": "M" }, "then": { "value": ["R002", "R003"] } },
+    { "if": { "material": "V" }, "then": { "value": ["R004", "R005", "R006"] } },
+    { "text": "The type table (p.1) marks ±1 % and ±5 % as available for every value, but only the ±1 % code (1.0) is printed. ±5 % is not encoded." }
+  ],
+  "notInPartNumber": ["size (FMP is 2010 only)", "power (follows from the value)"],
+  "source": { "url": "https://www.isabellenhuette.com/hubfs/Files/Data-sheets/FMP.pdf", "doc": "Isabellenhütte ISA-PLAN FMP, size 2010", "rev": "Issue 21-September-2022", "page": 1, "retrieved": "2026-12-02" },
+  "verified": true,
+  "notes": "Ordering code p.1: FMP - M - R003 - 1.0 = type, material (MANGANIN®), resistance value [Ω] with R as decimal point, tolerance. The type table on p.1 lists FMP-M-R002, FMP-M-R003, FMP-V-R004, FMP-V-R005, FMP-V-R006. FMP-M-R002-1.0 combines the R002 type with the printed tolerance code."
+}

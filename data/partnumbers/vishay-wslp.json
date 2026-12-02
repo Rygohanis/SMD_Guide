@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "mfr": "Vishay", "series": "WSLP", "datasetId": "shunt-lowohm",
+  "example": "WSLP1206R0100FEA",
+  "exampleIsVerbatim": true,
+  "constructedExamples": ["WSLP20102L000FEA", "WSLP25122L000FEA", "WSLP2010R0100FEA"],
+  "segments": [
+    { "id": "prefix", "type": "literal", "code": "WSLP" },
+    { "id": "size", "type": "enum", "label": "Size (global model WSLPxxxx)", "length": 4, "options": [
+      { "code": "0603", "value": "0603", "label": "0603, 0.4 W" },
+      { "code": "0805", "value": "0805", "label": "0805, 0.5 W" },
+      { "code": "1206", "value": "1206", "label": "1206, 1.0 W" },
+      { "code": "2010", "value": "2010", "label": "2010, 2.0 W" },
+      { "code": "2512", "value": "2512", "label": "2512, 3.0 W" } ] },
+    { "id": "value", "type": "value", "label": "Resistance", "unit": "ohm", "encoding": "rl-notation", "length": 5, "milliBelow": 0.01,
+      "notes": "5 digits. L = mΩ decimal point, R = Ω decimal point. 4L000 = 0.004 Ω, R0100 = 0.01 Ω. 'Use L for resistance values < 0.01 Ω.'" },
+    { "id": "tol", "type": "enum", "label": "Tolerance", "options": [
+      { "code": "D", "value": "0.5%", "label": "D = ±0.5 %" },
+      { "code": "F", "value": "1%", "label": "F = ±1.0 %" },
+      { "code": "G", "value": "2%", "label": "G = ±2.0 %" } ] },
+    { "id": "pack", "type": "enum", "label": "Packaging", "options": [
+      { "code": "EA", "value": "EA", "label": "EA = lead (Pb)-free, tape / reel" },
+      { "code": "EB", "value": "EB", "label": "EB = lead (Pb)-free, 1000 piece reel (non-standard)" },
+      { "code": "TA", "value": "TA", "label": "TA = tin / lead, tape / reel" },
+      { "code": "TB", "value": "TB", "label": "TB = tin / lead, 1000 piece reel (non-standard)" } ] }
+  ],
+  "constraints": [
+    { "if": { "size": "0603", "tol": "D" }, "then": { "value.min": 0.015, "value.max": 0.1 } },
+    { "if": { "size": "0603", "tol": "F" }, "then": { "value.min": 0.01, "value.max": 0.1 } },
+    { "if": { "size": "0805", "tol": ["D", "F"] }, "then": { "value.min": 0.005, "value.max": 0.1 } },
+    { "if": { "size": "1206", "tol": "D" }, "then": { "value.min": 0.005, "value.max": 0.05 } },
+    { "if": { "size": "1206", "tol": "F" }, "then": { "value.min": 0.001, "value.max": 0.05 } },
+    { "if": { "size": "2010", "tol": "D" }, "then": { "value.min": 0.004, "value.max": 0.03 } },
+    { "if": { "size": "2010", "tol": "F" }, "then": { "value.min": 0.001, "value.max": 0.03 } },
+    { "if": { "size": "2512", "tol": "D" }, "then": { "value.min": 0.003, "value.max": 0.01 } },
+    { "if": { "size": "2512", "tol": "F" }, "then": { "value.min": 0.0005, "value.max": 0.01 } },
+    { "if": { "size": "1206", "tol": "G" }, "then": { "value.min": 0.0005, "value.max": 0.05 } },
+    { "if": { "size": ["0603", "0805", "2010", "2512"] }, "then": { "tol": ["D", "F"] } },
+    { "text": "Note (1): WSL1206 is available down to 0.0005 Ω as 2 % tolerance (G) only. The datasheet prints G in the tolerance code list but gives no G range for the other sizes, so G is accepted for 1206 only." },
+    { "text": "Packaging: EB (lead (Pb)-free) and TB (tin / lead) are non-standard codes for 1000 piece reels, identical to the standard EA (lead (Pb)-free) and TA (tin / lead) otherwise (note 2)." },
+    { "text": "Special: up to 2 digits, 'Reserved for future specials'. Not encoded." },
+    { "text": "The terminal length T and the recommended pads change with the value (2010: 0.001–0.0069 Ω vs 0.007–0.03 Ω; 2512: four ranges). See the sheet." }
+  ],
+  "notInPartNumber": ["power (fixed per size)", "terminal length / pad range (follows from the value)"],
+  "source": { "url": "https://www.vishay.com/docs/30122/wslp.pdf", "doc": "Vishay Dale WSLP Power Metal Strip resistors, doc 30122", "rev": "23-Nov-2026", "page": 1, "retrieved": "2026-12-02" },
+  "verified": true,
+  "notes": "Global part number on p.1 ('GLOBAL PART NUMBER INFORMATION'), value ranges in the 'STANDARD ELECTRICAL SPECIFICATIONS' table on p.1. The only verbatim example is WSLP1206R0100FEA; the 2010/2512 examples are built from the template."
+}

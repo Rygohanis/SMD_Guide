@@ -1,0 +1,613 @@
+{
+ "schema": 1,
+ "category": "resistor-shunt",
+ "generated": "2026-12-02",
+ "notes": "Metal strip / metal plate current sense resistors (shunts). Terminal length (b), height and the recommended land pattern depend on the resistance value: each record has ranges[] keyed by value (mΩ). See data/SCHEMA.md.",
+ "parts": [
+  {
+   "mfr": "KOA",
+   "series": "TLR2HW",
+   "size": "2010",
+   "mfrSizeCode": "2HW",
+   "L": {
+    "nom": 5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 2.5,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "ranges": [
+    {
+     "label": "0.5 mΩ",
+     "values": [
+      0.5
+     ],
+     "H": {
+      "nom": 0.7,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "b": {
+      "nom": 1.9,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 2.55,
+      "padY": 3,
+      "gap": 1,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1, B = outer extent 6.1, C = pad width 3, D = pad length 2.55; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"2H, 2HW (0.5mΩ~1.5mΩ)\"."
+     }
+    },
+    {
+     "label": "1 mΩ",
+     "values": [
+      1
+     ],
+     "H": {
+      "nom": 0.65,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "b": {
+      "nom": 1.8,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 2.55,
+      "padY": 3,
+      "gap": 1,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1, B = outer extent 6.1, C = pad width 3, D = pad length 2.55; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"2H, 2HW (0.5mΩ~1.5mΩ)\"."
+     }
+    },
+    {
+     "label": "1.5 mΩ",
+     "values": [
+      1.5
+     ],
+     "b": {
+      "nom": 1.8,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 2.55,
+      "padY": 3,
+      "gap": 1,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1, B = outer extent 6.1, C = pad width 3, D = pad length 2.55; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"2H, 2HW (0.5mΩ~1.5mΩ)\"."
+     }
+    },
+    {
+     "label": "2–6 mΩ",
+     "values": [
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6
+     ],
+     "b": {
+      "nom": 1.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 2.4,
+      "padY": 3,
+      "gap": 1.3,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1.3, B = outer extent 6.1, C = pad width 3, D = pad length 2.4; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"2H, 2HW (2mΩ~6mΩ)\"."
+     }
+    },
+    {
+     "label": "7–10 mΩ",
+     "values": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "b": {
+      "nom": 0.5,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 1.4,
+      "padY": 3,
+      "gap": 3.3,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 3.3, B = outer extent 6.1, C = pad width 3, D = pad length 1.4; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"2H, 2HW (7mΩ~10mΩ)\"."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.koaspeer.com/pdfs/TLR-2BW-2BP-2HW-3AP-3APS.pdf",
+    "doc": "KOA Speer TLR-2BW, 2BP, 2HW, 3AP, 3APS metal plate current sense resistor",
+    "rev": "10/29/26 (p.1), 12/10/25 (p.2)",
+    "page": 1,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.koaspeer.com/pdfs/Appendix_B.pdf",
+    "doc": "KOA Speer Appendix B, pad dimensions",
+    "rev": "footer 11/14/26 (catalog p.267)",
+    "page": 1,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "KOA labels: d = electrode length on the bottom (mapped to b), t = thickness (mapped to H). The top is fully coated: no top electrode. L, W are the same for every value; t and d change with the resistance (table on p.1). Values from the ratings table (p.2): 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9, 10 mΩ, 2 W, ±1 %. Read from rendered page images."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "WSLP2010",
+   "size": "2010",
+   "mfrSizeCode": "WSLP2010",
+   "L": {
+    "nom": 5.08,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "W": {
+    "nom": 2.54,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "H": {
+    "nom": 0.635,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "ranges": [
+    {
+     "label": "1–6.9 mΩ",
+     "rMin": 1,
+     "rMax": 6.9,
+     "b": {
+      "nom": 1.47,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 2.36,
+      "padY": 3.05,
+      "gap": 1.4,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.093 in (2.36), b = pad width 0.120 in (3.05), l = gap between pads 0.055 in (1.40) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    },
+    {
+     "label": "7–30 mΩ",
+     "rMin": 7,
+     "rMax": 30,
+     "b": {
+      "nom": 0.508,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 1.4,
+      "padY": 3.05,
+      "gap": 3.3,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.055 in (1.40), b = pad width 0.120 in (3.05), l = gap between pads 0.130 in (3.30) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.vishay.com/docs/30122/wslp.pdf",
+    "doc": "Vishay Dale WSLP Power Metal Strip resistors, doc 30122",
+    "rev": "23-Nov-2026",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/30122/wslp.pdf",
+    "doc": "Vishay Dale WSLP Power Metal Strip resistors, doc 30122",
+    "rev": "23-Nov-2026",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "Vishay labels: T = terminal length (mapped to b), H = height. Two resistance ranges, 0.001–0.0069 Ω and 0.007–0.03 Ω, with different T and different pads (p.2). Ranges are continuous: any value inside can be ordered (±1 %: 0.001–0.03 Ω, ±0.5 %: 0.004–0.03 Ω, p.1). Copper terminals welded to the element; the terminal wraps the end. Read from the rendered page image; mm values as printed by Vishay."
+  },
+  {
+   "mfr": "Isabellenhuette",
+   "series": "FMP",
+   "size": "2010",
+   "mfrSizeCode": "FMP",
+   "L": {
+    "nom": 5.08,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "W": {
+    "nom": 2.54,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "H": {
+    "nom": 0.4,
+    "plus": 0.2,
+    "minus": 0.2
+   },
+   "ranges": [
+    {
+     "label": "2–6 mΩ (one pad)",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "b": {
+      "nom": 0.7,
+      "plus": 0.2,
+      "minus": 0.2
+     },
+     "land": {
+      "padX": 1.25,
+      "padY": 2.44,
+      "gap": 3.28,
+      "notes": "Isabellenhütte \"solder pad type FMP\": l = 5.78 (outer extent), w = 2.44 (pad width), a = 1.25 (pad length); padX=a, padY=w, gap = l − 2a = 3.28. Drawing Z-YL-257a adds Kelvin sense traces from the inner pad edges. One pad for every value."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.isabellenhuette.com/hubfs/Files/Data-sheets/FMP.pdf",
+    "doc": "Isabellenhütte ISA-PLAN FMP, size 2010 (drawing Z-YL-257a)",
+    "rev": "Issue 21-September-2022",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.isabellenhuette.com/hubfs/Files/Data-sheets/FMP.pdf",
+    "doc": "Isabellenhütte ISA-PLAN FMP, size 2010 (drawing Z-YL-257a)",
+    "rev": "Issue 21-September-2022",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "Isabellenhütte labels: A = terminal length on the bottom (mapped to b). Top is coated, terminals on the bottom only. One body and one pad for all values 2/3/4/5/6 mΩ (p.1 table; M = MANGANIN for R002/R003, V = NOVENTIN for R004–R006). The 2022 drawing table is a low-resolution image: nominal values read from it, tolerances (±0.2) read from it and confirmed against the text layer of the Issue 11-November-2019 copy (drawing Z-YL-257, same L/W/H/A). The 2019 issue had a larger pad (l 6.0, w 3.0, a 1.25) without sense traces; this record uses the 2022 pad."
+  },
+  {
+   "mfr": "KOA",
+   "series": "TLR3AP",
+   "size": "2512",
+   "mfrSizeCode": "3AP",
+   "L": {
+    "nom": 6.35,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "W": {
+    "nom": 3.18,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "ranges": [
+    {
+     "label": "0.5 mΩ",
+     "values": [
+      0.5
+     ],
+     "b": {
+      "nom": 2.725,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 3.375,
+      "padY": 3.83,
+      "gap": 0.8,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 0.8, B = outer extent 7.55, C = pad width 3.83, D = pad length 3.375; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (0.5mΩ~0.82mΩ)\"."
+     }
+    },
+    {
+     "label": "0.68–0.82 mΩ",
+     "values": [
+      0.68,
+      0.75,
+      0.82
+     ],
+     "b": {
+      "nom": 2.675,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 3.375,
+      "padY": 3.83,
+      "gap": 0.8,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 0.8, B = outer extent 7.55, C = pad width 3.83, D = pad length 3.375; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (0.5mΩ~0.82mΩ)\"."
+     }
+    },
+    {
+     "label": "1–1.5 mΩ",
+     "values": [
+      1,
+      1.5
+     ],
+     "b": {
+      "nom": 2.2,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 3.05,
+      "padY": 3.83,
+      "gap": 1.45,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1.45, B = outer extent 7.55, C = pad width 3.83, D = pad length 3.05; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (1mΩ, 1.5mΩ)\"."
+     }
+    },
+    {
+     "label": "2 mΩ",
+     "values": [
+      2
+     ],
+     "b": {
+      "nom": 2.5,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 3.25,
+      "padY": 3.83,
+      "gap": 1.05,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1.05, B = outer extent 7.55, C = pad width 3.83, D = pad length 3.25; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (2mΩ)\"."
+     }
+    },
+    {
+     "label": "3–4 mΩ",
+     "values": [
+      3,
+      4
+     ],
+     "b": {
+      "nom": 2.2,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 3.05,
+      "padY": 3.83,
+      "gap": 1.45,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 1.45, B = outer extent 7.55, C = pad width 3.83, D = pad length 3.05; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (3mΩ~4mΩ)\"."
+     }
+    },
+    {
+     "label": "5–8 mΩ",
+     "values": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "b": {
+      "nom": 1.2,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 2.05,
+      "padY": 3.83,
+      "gap": 3.45,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 3.45, B = outer extent 7.55, C = pad width 3.83, D = pad length 2.05; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (5mΩ~8mΩ)\"."
+     }
+    },
+    {
+     "label": "9–10 mΩ",
+     "values": [
+      9,
+      10
+     ],
+     "b": {
+      "nom": 0.77,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 1.575,
+      "padY": 3.83,
+      "gap": 4.4,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 4.4, B = outer extent 7.55, C = pad width 3.83, D = pad length 1.575; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3AP (9mΩ, 10mΩ)\"."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.koaspeer.com/pdfs/TLR-2BW-2BP-2HW-3AP-3APS.pdf",
+    "doc": "KOA Speer TLR-2BW, 2BP, 2HW, 3AP, 3APS metal plate current sense resistor",
+    "rev": "10/29/26 (p.1), 12/10/25 (p.2)",
+    "page": 1,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.koaspeer.com/pdfs/Appendix_B.pdf",
+    "doc": "KOA Speer Appendix B, pad dimensions (continued)",
+    "rev": "footer 03/05/26 (catalog p.268)",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "KOA labels: d = bottom electrode length (mapped to b), t = thickness (mapped to H, 0.60±0.25 for every value). Electrode length and pads change with the value (p.1 table, Appendix B p.2). Values (p.2 ratings): 3 W 5–10 mΩ; 5 W 0.5, 0.68, 0.75, 0.82, 1, 1.5, 2, 3, 4 mΩ. Note 2 mΩ has a longer electrode (2.50) than 1–1.5 and 3–4 mΩ (2.20). Appendix B also lists TLR 3AW rows with a different 1m~4mΩ grouping (p.1); this record uses the 3AP rows."
+  },
+  {
+   "mfr": "KOA",
+   "series": "TLR3APS",
+   "size": "2512",
+   "mfrSizeCode": "3APS",
+   "L": {
+    "nom": 6.35,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "W": {
+    "nom": 3.18,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "H": {
+    "nom": 0.6,
+    "plus": 0.25,
+    "minus": 0.25
+   },
+   "ranges": [
+    {
+     "label": "2–3 mΩ",
+     "values": [
+      2,
+      3
+     ],
+     "b": {
+      "nom": 1.2,
+      "plus": 0.25,
+      "minus": 0.25
+     },
+     "land": {
+      "padX": 2.05,
+      "padY": 3.83,
+      "gap": 3.45,
+      "notes": "KOA Appendix B flat type, reflow: A = gap 3.45, B = outer extent 7.55, C = pad width 3.83, D = pad length 2.05; padX=D, padY=C, gap=A; B = A + 2D checked. Row \"3APS\"."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.koaspeer.com/pdfs/TLR-2BW-2BP-2HW-3AP-3APS.pdf",
+    "doc": "KOA Speer TLR-2BW, 2BP, 2HW, 3AP, 3APS metal plate current sense resistor",
+    "rev": "10/29/26 (p.1), 12/10/25 (p.2)",
+    "page": 1,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.koaspeer.com/pdfs/Appendix_B.pdf",
+    "doc": "KOA Speer Appendix B, pad dimensions (continued)",
+    "rev": "footer 03/05/26 (catalog p.268)",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "KOA TLR3APS: 3 W, 2 and 3 mΩ only (p.2). Same 6.35 × 3.18 body as TLR3AP but a short 1.20 mm electrode and the same pad as TLR3AP 5–8 mΩ (Appendix B p.2). So TLR3AP 2 mΩ and TLR3APS 2 mΩ need different footprints."
+  },
+  {
+   "mfr": "Vishay",
+   "series": "WSLP2512",
+   "size": "2512",
+   "mfrSizeCode": "WSLP2512",
+   "L": {
+    "nom": 6.35,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "W": {
+    "nom": 3.18,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "H": {
+    "nom": 0.635,
+    "plus": 0.254,
+    "minus": 0.254
+   },
+   "ranges": [
+    {
+     "label": "0.5–0.99 mΩ",
+     "rMin": 0.5,
+     "rMax": 0.99,
+     "b": {
+      "nom": 2.72,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 3.05,
+      "padY": 3.68,
+      "gap": 1.27,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.120 in (3.05), b = pad width 0.145 in (3.68), l = gap between pads 0.050 in (1.27) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    },
+    {
+     "label": "1–4.9 mΩ",
+     "rMin": 1,
+     "rMax": 4.9,
+     "b": {
+      "nom": 2.21,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 3.05,
+      "padY": 3.68,
+      "gap": 1.27,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.120 in (3.05), b = pad width 0.145 in (3.68), l = gap between pads 0.050 in (1.27) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    },
+    {
+     "label": "5–6.9 mΩ",
+     "rMin": 5,
+     "rMax": 6.9,
+     "b": {
+      "nom": 1.19,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 2.11,
+      "padY": 3.68,
+      "gap": 3.18,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.083 in (2.11), b = pad width 0.145 in (3.68), l = gap between pads 0.125 in (3.18) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    },
+    {
+     "label": "7–10 mΩ",
+     "rMin": 7,
+     "rMax": 10,
+     "b": {
+      "nom": 0.762,
+      "plus": 0.254,
+      "minus": 0.254
+     },
+     "land": {
+      "padX": 1.65,
+      "padY": 3.68,
+      "gap": 4.06,
+      "notes": "Vishay SOLDER PAD DIMENSIONS: a = pad length 0.065 in (1.65), b = pad width 0.145 in (3.68), l = gap between pads 0.160 in (4.06) (in mm, converted by Vishay); padX=a, padY=b, gap=l. The drawing adds Kelvin sensing traces from the inner pad edges (\"typical sensing traces\")."
+     }
+    }
+   ],
+   "land": null,
+   "source": {
+    "url": "https://www.vishay.com/docs/30122/wslp.pdf",
+    "doc": "Vishay Dale WSLP Power Metal Strip resistors, doc 30122",
+    "rev": "23-Nov-2026",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "landSource": {
+    "url": "https://www.vishay.com/docs/30122/wslp.pdf",
+    "doc": "Vishay Dale WSLP Power Metal Strip resistors, doc 30122",
+    "rev": "23-Nov-2026",
+    "page": 2,
+    "retrieved": "2026-12-02"
+   },
+   "verified": true,
+   "notes": "Vishay labels: T = terminal length (mapped to b). Four resistance ranges with different T; the pad (a, l) is shared by 0.0005–0.0049 Ω and changes at 0.005 and 0.007 Ω; b = 3.68 for all (p.2 table, merged cells). ±1 %: 0.0005–0.01 Ω; ±0.5 %: 0.003–0.01 Ω (p.1). Read from the rendered page image."
+  }
+ ]
+}

@@ -148,6 +148,12 @@
           <span class="k" id="chips-k" style="margin-top:10px">Stacked chips</span>
           <div class="seg lv" id="chips-seg" role="group" aria-labelledby="chips-k"></div>
         </div>
+        <div class="tb-cell" id="res-cell" hidden>
+          <label class="k" for="res">Resistance (sets terminal length and pads)</label>
+          <select id="res"></select>
+          <p class="volt-note" id="res-note"></p>
+          <div id="rgrp"></div>
+        </div>
         <div class="tb-cell" id="volt-cell">
           <div id="volt-ctl">
             <label class="k" for="volt">Rated voltage</label>
@@ -190,14 +196,14 @@
         <h2>Notes</h2>
         <ol>
           <li><b>Method.</b> IPC-7351B pads use the chip-component formula at density level A, B or C (default B). Fabrication tolerance F = 0.10 mm and placement tolerance P = 0.05 mm. The inner distance S uses the RMS tolerance. Z is rounded up and G down to 0.05 mm. The computed pad uses the envelope of the selected makers (min of mins, max of maxes), so it fits every part shown.</li>
-          <li><b>Data caveats.</b> Yageo and ASJ datasheets were taken from distributor mirrors. Vishay and KYOCERA AVX MLCC thickness is a maximum only, marked "&le;", so no minimum height and no IPC value that needs one. The ASJ 1210 resistor is unverified. There is no KYOCERA AVX thick-film resistor line in this data, and KOA makes no MLCC. Where a maker publishes no land pattern it is listed as "not published".</li>
+          <li><b>Data caveats.</b> Yageo and ASJ datasheets were taken from distributor mirrors. Vishay and KYOCERA AVX MLCC thickness is a maximum only, marked "&le;", so no minimum height and no IPC value that needs one. The ASJ 1210 resistor is unverified. There is no KYOCERA AVX thick-film resistor line in this data, and KOA makes no MLCC. Where a maker publishes no land pattern it is listed as "not published". <b>Shunts:</b> terminal length and pads depend on the resistance value, so pick the value first; the Isabellenhütte FMP drawing table is a low-resolution image (tolerances confirmed against the 2019 issue).</li>
           <li><b>Verification.</b> A part is marked verified only after its numbers were read from the cited page. Follow the datasheet link to check them.</li>
           <li><b>Phase II.</b> <span id="p2-list"></span></li>
         </ol>
       </div>
       <div class="rev">
         <table>
-          <tr><td>Sources</td><td>KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin, PDC datasheets; IPC-7351B</td></tr>
+          <tr><td>Sources</td><td>KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin, PDC, Murata, Samsung, Knowles, TDK, KEMET, Isabellenhütte datasheets; IPC-7351B</td></tr>
           <tr><td>Data generated</td><td class="num" id="gen2"></td></tr>
           <tr><td>Community</td><td class="clinks"><a href="https://github.com/Rygohanis/SMD_Guide/issues/new?template=suggest-manufacturer.yml" target="_blank" rel="noopener noreferrer">Suggest a manufacturer</a> · <a href="https://github.com/Rygohanis/SMD_Guide/issues/new?template=improvement.yml" target="_blank" rel="noopener noreferrer">Suggest an improvement</a> · <a href="https://github.com/Rygohanis/SMD_Guide/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></td></tr>
           <tr><td>Source code</td><td><a href="https://github.com/Rygohanis/SMD_Guide" rel="noopener">github.com/Rygohanis/SMD_Guide</a></td></tr>

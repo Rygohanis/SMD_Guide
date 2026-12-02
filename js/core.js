@@ -1,7 +1,7 @@
 // SMD_Guide core logic: data loading, tolerance math, cross-manufacturer stats, IPC-7351B pads.
 // Style-agnostic: no DOM, no Three.js. Works in the browser and in Node (for tests).
 
-export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC', 'Murata', 'Samsung', 'Knowles', 'TDK', 'KEMET'];
+export const MFR_ORDER = ['KOA', 'Vishay', 'Yageo', 'KYOCERA AVX', 'ASJ', 'Walsin', 'PDC', 'Murata', 'Samsung', 'Knowles', 'TDK', 'KEMET', 'Isabellenhuette'];
 export const VOLTAGES = [6.3, 10, 16, 25, 50, 100, 200, 250, 500, 630];
 
 const round = (v, d = 3) => (v == null ? null : Math.round(v * 10 ** d) / 10 ** d);
@@ -40,13 +40,23 @@ export async function loadData(base = './data/') {
   return { catalog, eia, datasets };
 }
 
-const kindOf = (meta) => (meta.shape === 'chip-mlcc' ? 'mlcc' : meta.shape === 'mlcc-leaded' ? 'leaded' : 'resistor');
+const kindOf = (meta) => (meta.shape === 'chip-mlcc' ? 'mlcc' : meta.shape === 'mlcc-leaded' ? 'leaded' : meta.shape === 'shunt' ? 'shunt' : 'resistor');
 export { kindOf };
 
 /** Thickness classes of one MLCC record valid at the given rated voltage (null voltage = all). */
 export function mlccThicknessAt(part, voltage) {
   return part.thickness.filter((t) => voltage == null || t.voltages.includes(Number(voltage)));
 }
+
+/** Resistance ranges of one shunt record that contain `r` (mΩ); null r = all ranges. */
+export function shuntRangesAt(part, r) {
+  if (r == null) return part.ranges ?? [];
+  const n = Number(r), eq = (a, b) => Math.abs(a - b) < 1e-9;
+  return (part.ranges ?? []).filter((g) => (g.values ? g.values.some((v) => eq(v, n)) : n >= g.rMin - 1e-9 && n <= g.rMax + 1e-9));
+}
+
+/** Resistance values (mΩ) a shunt range offers: its own list, else the catalog values inside [rMin, rMax]. */
+export const shuntRangeValues = (g, catalogValues = []) => g.values ?? catalogValues.filter((v) => v >= g.rMin - 1e-9 && v <= g.rMax + 1e-9);
 
 /**
  * Normalize one record to a common shape for the UI/3D:
@@ -68,6 +78,7 @@ export function normalize(part, category, voltage = null) {
     };
   }
   if (category === 'leaded') return normalizeLeaded(part, base, voltage);
+  if (category === 'shunt') return normalizeShunt(part, base, voltage);
   // MLCC
   const opts = mlccThicknessAt(part, voltage).map((t) => ({
     code: t.code, T: range(t.T), voltages: t.voltages, notes: t.notes ?? '',
@@ -121,6 +132,33 @@ function normalizeLeaded(part, base, voltage) {
   };
 }
 
+/**
+ * Current sense / shunt (shape 'shunt'). The terminal length b, sometimes H, and the maker's pads depend on
+ * the resistance value: `ranges[]` = { label, values[] | rMin..rMax (mΩ), b, H?, land }.
+ * `r` (mΩ) picks the range. No range at r → unavailable. r == null → envelope over all ranges, no maker pad
+ * (the pad is only defined for one value range).
+ */
+function normalizeShunt(part, base, r) {
+  const opts = shuntRangesAt(part, r).map((g) => ({
+    code: g.label, label: g.label, values: g.values ?? null, rMin: g.rMin ?? null, rMax: g.rMax ?? null,
+    T: range(g.H ?? part.H), b: range(g.b), land: g.land ?? part.land ?? null, notes: g.land?.notes ?? '',
+  }));
+  const L = range(part.L), W = range(part.W);
+  if (!opts.length) return { ...base, L, W, H: null, term: null, termTop: null, land: null, options: [], unavailable: true };
+  const span = (rs) => {
+    const mins = rs.map((x) => x.min).filter((v) => v != null);
+    return { nom: round(rs.reduce((s, x) => s + x.nom, 0) / rs.length), min: mins.length === rs.length ? Math.min(...mins) : null, max: Math.max(...rs.map((x) => x.max)), maxOnly: rs.some((x) => x.maxOnly) };
+  };
+  const one = opts.length === 1;
+  return {
+    ...base, L, W,
+    H: one ? opts[0].T : span(opts.map((o) => o.T)),
+    term: one ? opts[0].b : span(opts.map((o) => o.b).filter(Boolean)), termTop: null,
+    land: one ? opts[0].land : null,
+    options: opts, rangeLabel: one ? opts[0].label : null, unavailable: false,
+  };
+}
+
 /** EIA sizes that have records in a dataset, shortest body first (unknown sizes last, by name). */
 export function datasetSizes(data, datasetId) {
   const len = Object.fromEntries(data.eia.sizes.map((s) => [s.imperial, s.L]));
@@ -145,7 +183,7 @@ export function select(data, datasetId, size, params = {}) {
   return ds.parts
     .filter((p) => p.size === size)
     .filter((p) => kind !== 'leaded' || ((params.leadType == null || p.leadType === params.leadType) && (params.chips == null || (p.chips ?? 1) === Number(params.chips))))
-    .map((p) => ({ ...normalize(p, kind, params.voltage ?? null), datasetId, shape: ds.meta.shape }))
+    .map((p) => ({ ...normalize(p, kind, kind === 'shunt' ? params.resistance ?? null : params.voltage ?? null), datasetId, shape: ds.meta.shape }))
     .sort((a, b) => MFR_ORDER.indexOf(a.mfr) - MFR_ORDER.indexOf(b.mfr));
 }
 
@@ -171,14 +209,22 @@ export function buildIndex(data) {
       sheets.push({
         id: `${meta.id}/${size}`, datasetId: meta.id, size, metric: metricOf[size] ?? null,
         mfrs: [...new Set(parts.map((p) => p.mfr))].sort((a, b) => MFR_ORDER.indexOf(a) - MFR_ORDER.indexOf(b)),
-        voltages: kindOf(meta) !== 'resistor' ? [...new Set(parts.flatMap((p) => (p.thickness || []).flatMap((t) => t.voltages || [])))].sort((a, b) => a - b) : [],
+        voltages: kindOf(meta) === 'mlcc' || kindOf(meta) === 'leaded' ? [...new Set(parts.flatMap((p) => (p.thickness || []).flatMap((t) => t.voltages || [])))].sort((a, b) => a - b) : [],
         leadTypes: kindOf(meta) === 'leaded' ? [...new Set(parts.map((p) => p.leadType))].sort() : [],
         chips: kindOf(meta) === 'leaded' ? [...new Set(parts.map((p) => p.chips ?? 1))].sort((a, b) => a - b) : [],
+        resistances: kindOf(meta) === 'shunt' ? shuntValues(parts, meta) : [],
         phase: meta.phase ?? 1, meta, planned: false,
       });
     }
   }
   return sheets;
+}
+
+/** Resistance values (mΩ) any record of a shunt sheet covers: discrete lists + catalog values inside continuous ranges. */
+function shuntValues(parts, meta) {
+  const cat = meta.params?.find((p) => p.id === 'resistance')?.values ?? [];
+  const vs = parts.flatMap((p) => (p.ranges ?? []).flatMap((g) => shuntRangeValues(g, cat)));
+  return [...new Set(vs.map((v) => round(v, 6)))].sort((a, b) => a - b);
 }
 
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
@@ -193,7 +239,7 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').tri
  * → { sizes:[], voltage:null|number, mfrs:[], datasets:[], text:[], chips:[{type,value,label}] }
  */
 export function parseQuery(q, data) {
-  const out = { sizes: [], voltage: null, mfrs: [], datasets: [], text: [], chips: [], leadType: null, chipCount: null };
+  const out = { sizes: [], voltage: null, resistance: null, mfrs: [], datasets: [], text: [], chips: [], leadType: null, chipCount: null };
   let rest = ' ' + norm(q || '') + ' ';
   // lead style (L/J) and stack count facets; they also imply the metal lead frame dataset
   const lt = rest.match(/\s([lj])[- ]?(?:type|lead)s?(?=\s)/);
@@ -202,9 +248,16 @@ export function parseQuery(q, data) {
   if (cc) { out.chipCount = Number(cc[1]); out.chips.push({ type: 'chipCount', value: out.chipCount, label: `${cc[1]} chip${cc[1] === '1' ? '' : 's'}` }); rest = rest.replace(cc[0], ' '); }
   const add = (type, value, label) => {
     const key = type === 'size' ? 'sizes' : type === 'mfr' ? 'mfrs' : type === 'dataset' ? 'datasets' : null;
-    if (type === 'voltage') out.voltage = value; else if (!out[key].includes(value)) out[key].push(value); else return;
+    if (type === 'voltage') out.voltage = value; else if (type === 'resistance') out.resistance = value; else if (!out[key].includes(value)) out[key].push(value); else return;
     out.chips.push({ type, value, label });
   };
+  // resistance in milliohm: "2mohm", "2 mΩ", "2 milliohm", "0.5mr" (before the keywords, so "mohm" is not read as a type)
+  rest = rest.replace(/(^|\s)(\d+(?:[.,]\d+)?)\s*(?:mω|mohms?|milliohms?|mr)(?=\s)/g, (all, pre, n) => {
+    const v = Number(n.replace(',', '.'));
+    add('resistance', v, `${v} mΩ`);
+    if (!out.datasets.includes('shunt-lowohm') && data.datasets?.['shunt-lowohm']) add('dataset', 'shunt-lowohm', 'Current sense / shunt');
+    return pre;
+  });
   // multi-word dataset keywords first (longest first) so "thick film" beats "film"
   const kw = data.catalog.datasets.flatMap((d) =>
     [...(d.keywords || []), d.technology, d.category].filter(Boolean).map((k) => ({ k: norm(k), d })));
@@ -241,7 +294,7 @@ export function parseQuery(q, data) {
 
 /** Filter + rank sheets by a parsed query. Empty query → all live sheets. */
 export function searchSheets(sheets, query) {
-  const { sizes, mfrs, datasets, voltage, text } = query;
+  const { sizes, mfrs, datasets, voltage, text, resistance = null } = query;
   return sheets.filter((s) => {
     if (datasets.length && !datasets.includes(s.datasetId)) return false;
     if (s.planned) return datasets.length > 0 || text.some((t) => (s.meta.keywords || []).some((k) => norm(k).includes(t)));
@@ -251,6 +304,7 @@ export function searchSheets(sheets, query) {
     if (mfrs.length && !mfrs.some((m) => s.mfrs.includes(m))) return false;
     if (voltage != null && s.voltages.length && !s.voltages.includes(voltage)) return false;
     if (voltage != null && !s.voltages.length && s.meta.params?.length === 0) return false;
+    if (resistance != null && !(s.resistances ?? []).some((v) => Math.abs(v - resistance) < 1e-9)) return false;
     if (text.length) {
       const hay = norm([s.size, s.metric, s.meta.technology, s.meta.category, ...s.mfrs].join(' '));
       if (!text.every((t) => hay.includes(t))) return false;

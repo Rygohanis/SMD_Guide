@@ -54,9 +54,28 @@ Normalize every manufacturer's drawing to this form (X = along component length 
 - `thickness[].voltages` = the rated voltages (V) where that thickness code shows up in the mfr's X7R capacitance table for this size. This drives the "size + voltage → H" input in the UI. If you can't find the mapping, leave `voltages: []` and set a note.
 - If L/W tolerances change with the thickness code (common for thick 0805/1206), put the override inside the thickness entry as `"L": Dim, "W": Dim`.
 
+## Shunt record (`data/resistors.shunt.json` → `parts[]`, dataset `shunt-lowohm`, shape `shunt`)
+Metal strip / metal plate current sense resistors. Like MLCC height depends on voltage, the **terminal length and the recommended pads depend on the resistance value**.
+```json
+{
+  "mfr": "Vishay", "series": "WSLP2010", "size": "2010", "mfrSizeCode": "WSLP2010",
+  "L": Dim, "W": Dim, "H": Dim,          // H = default height; a range may override it
+  "ranges": [
+    { "label": "1–6.9 mΩ", "rMin": 1, "rMax": 6.9,   // continuous range (mΩ, inclusive) …
+      "b": Dim, "land": Land },
+    { "label": "2–6 mΩ", "values": [2, 2.5, 3, 4, 5, 6],   // … or the maker's discrete value list (mΩ)
+      "b": Dim, "H": Dim, "land": Land }
+  ],
+  "land": null, "source": Source, "landSource": Source, "verified": true, "notes": ""
+}
+```
+- `b` = bottom terminal length as the maker draws it (Vishay T, KOA d, Isabellenhütte A). Shunts have no top electrode.
+- The sheet's value list = every discrete value plus the catalog `params.resistance.values` inside continuous ranges.
+- A record with no range at the selected value is shown as "not offered at X mΩ".
+
 ## File wrapper
 ```json
-{ "schema": 1, "category": "resistor-thickfilm" | "mlcc", "generated": "2026-11-27", "parts": [ ... ] }
+{ "schema": 1, "category": "resistor-thickfilm" | "resistor-shunt" | "mlcc", "generated": "2026-11-27", "parts": [ ... ] }
 ```
 
 ## MLCC metal lead frame record (`data/mlcc.metalframe.json` → `parts[]`)

@@ -49,6 +49,7 @@ Goal: a **part number engine** that (a) **generates** a valid ordering code from
 | `eia-3` | 2 significant digits + multiplier, R = decimal point | `103` = 10 kΩ, `4R7` = 4.7 Ω |
 | `eia-4` | 3 significant digits + multiplier, R = decimal point | `1002` = 10.0 kΩ, `49R9` |
 | `pf-3` | Capacitance in pF: 2 significant digits + number of zeros, R = decimal point | `104` = 100 nF, `1R5` = 1.5 pF |
+| `rl-notation` | Low-ohm shunts: R = decimal point in Ω, L = decimal point in mΩ, leading 0 dropped. `milliBelow` (Ω) on the segment: values below it use L (Vishay 0.01, KOA 0.1); without it R only. `length` pads with trailing zeros | `2L000` = 2 mΩ, `R0100` = 10 mΩ, `L500` = 0.5 mΩ, `R002` = 2 mΩ |
 | `custom` | Anything else. Describe it exactly in `notes` and add `examples` | |
 
 If an encoding depends on another segment (e.g. 3-digit for ±5 %, 4-digit for ±1 %), express that with a `constraints` entry: `{ "if": {"tol": "J"}, "then": {"value.encoding": "eia-3"} }`.

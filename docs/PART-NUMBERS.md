@@ -82,6 +82,50 @@ Examples:
 - `CR16-1002-FL` (decoded form, not printed in the datasheet) would be 0603, 10 kohm, +/-1 %, 5,000 pcs.
 - `CR21-2R2-JK` (decoded form, not printed) would be 0805, 2.2 ohm, +/-5 %, 10,000 pcs.
 
+## Current sense shunts
+
+Source files: `data/partnumbers/{vishay-wslp,koa-tlr,isabellenhuette-fmp}.json`, value encoding `rl-notation` (R = decimal point in ohm, L = decimal point in milliohm). Tests: `node tests/pn-engine.test.mjs` (section 4b). The decoded value opens the sheet at that resistance (`r=` in the URL), because the terminal length and the pads depend on it.
+
+### Vishay WSLP (0603-2512)
+
+Source: https://www.vishay.com/docs/30122/wslp.pdf (doc 30122, 23-Nov-2026, p.1). Example `WSLP1206R0100FEA`.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Global model | `WSLP` + `0603` `0805` `1206` `2010` `2512` |
+| 2 | Resistance (5 chars) | `L` = mΩ point, `R` = Ω point; L for values < 0.01 Ω: `4L000` = 4 mΩ, `R0100` = 10 mΩ |
+| 3 | Tolerance | `D` ±0.5 %, `F` ±1 %, `G` ±2 % (1206 only, note 1) |
+| 4 | Packaging | `EA` Pb-free reel; `EB` 1000 pcs; `TA` / `TB` tin/lead (note 2) |
+
+Ranges (p.1): 2010 ±1 % 0.001–0.03 Ω, ±0.5 % 0.004–0.03 Ω; 2512 ±1 % 0.0005–0.01 Ω, ±0.5 % 0.003–0.01 Ω.
+
+### KOA Speer TLR (2BW, 2BP, 2HW, 3AP, 3APS)
+
+Source: https://www.koaspeer.com/pdfs/TLR-2BW-2BP-2HW-3AP-3APS.pdf (10/29/26, p.1; ratings p.2). Example `TLR2BWDTD10L0F75`.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Type | `TLR` |
+| 2 | Power rating | `2BW` 1 W 1206, `2BP` 1.5/2/3 W 1206, `2HW` 2 W 2010, `3AP` 3/5 W 2512, `3APS` 3 W 2512 |
+| 3 | Termination | `D` SnAgCu |
+| 4 | Packaging | `TD` 4 mm punched paper, `TE` 4 mm embossed plastic |
+| 5 | Nominal resistance (4 chars) | < 100 mΩ in mΩ with `L` as decimal point: `2L00` = 2 mΩ, `10L0`, `L500` |
+| 6 | Tolerance | `F` ±1 % |
+| 7 | T.C.R. | `50` ±50 ppm/°C, `75` ±75 ppm/°C |
+
+Value lists per type and T.C.R. are encoded as constraints. `TLR3APSDTE2L00F50` = 2512, 2 mΩ: note that TLR3AP 2 mΩ and TLR3APS 2 mΩ need different pads.
+
+### Isabellenhütte FMP (2010)
+
+Source: https://www.isabellenhuette.com/hubfs/Files/Data-sheets/FMP.pdf (Issue 21-September-2022, p.1). Example `FMP-M-R003-1.0`.
+
+| # | Segment | Codes |
+|---|---|---|
+| 1 | Type | `FMP` |
+| 2 | Material | `M` MANGANIN® (R002, R003); `V` as printed for R004-R006 |
+| 3 | Resistance | Ω with `R` as decimal point: `R002` = 2 mΩ |
+| 4 | Tolerance | `1.0` ±1 % (±5 % is offered, but its code is not printed) |
+
 ## MLCC - Vishay VJ Commercial (C0G / X7R)
 
 Source: Vishay Doc 45199, rev 08-May-2026, ordering information on page 3. Machine-readable: `data/partnumbers/vishay-vj.json`.

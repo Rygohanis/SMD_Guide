@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "mfr": "KOA", "series": "TLR", "datasetId": "shunt-lowohm",
+  "example": "TLR2BWDTD10L0F75",
+  "exampleIsVerbatim": true,
+  "constructedExamples": ["TLR3APSDTE2L00F50", "TLR2HWDTE2L00F50", "TLR3APDTEL500F75"],
+  "segments": [
+    { "id": "prefix", "type": "literal", "code": "TLR", "label": "Type" },
+    { "id": "size", "type": "enum", "label": "Power rating / type", "options": [
+      { "code": "2BW", "value": "1206", "label": "2BW: 1 W, 1206" },
+      { "code": "2BP", "value": "1206", "label": "2BP: 1.5 W, 2 W, 3 W, 1206" },
+      { "code": "2HW", "value": "2010", "label": "2HW: 2 W, 2010" },
+      { "code": "3AP", "value": "2512", "label": "3AP: 3 W, 5 W, 2512" },
+      { "code": "3APS", "value": "2512", "label": "3APS: 3 W, 2512" } ] },
+    { "id": "term", "type": "enum", "label": "Termination material", "options": [
+      { "code": "D", "value": "SnAgCu", "label": "D: SnAgCu" } ] },
+    { "id": "pack", "type": "enum", "label": "Packaging", "options": [
+      { "code": "TD", "value": "TD", "label": "TD: 4 mm pitch punched paper" },
+      { "code": "TE", "value": "TE", "label": "TE: 4 mm embossed plastic" } ] },
+    { "id": "value", "type": "value", "label": "Nominal resistance", "unit": "ohm", "encoding": "rl-notation", "length": 4, "milliBelow": 0.1,
+      "notes": "±1 %: 4 digits. All values less than 0.1 Ω (100 mΩ) are expressed in mΩ with L as the decimal point. Ex: 2 mΩ = 2L00." },
+    { "id": "tol", "type": "enum", "label": "Tolerance", "options": [
+      { "code": "F", "value": "1%", "label": "F: ±1 %" } ] },
+    { "id": "tcr", "type": "enum", "label": "T.C.R.", "options": [
+      { "code": "50", "value": "50ppm", "label": "50: ±50 ppm/°C" },
+      { "code": "75", "value": "75ppm", "label": "75: ±75 ppm/°C" } ] }
+  ],
+  "constraints": [
+    { "if": { "size": "2BW", "tcr": "50" }, "then": { "value": ["2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0", "11L0", "12L0", "13L0", "15L0", "16L0", "18L0", "20L0"] } },
+    { "if": { "size": "2BW", "tcr": "75" }, "then": { "value": ["L500", "1L00", "1L50", "2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0", "11L0", "12L0", "13L0", "15L0", "16L0", "18L0", "20L0"] } },
+    { "if": { "size": "2BP", "tcr": "50" }, "then": { "value": ["2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0", "11L0", "12L0", "13L0", "15L0", "16L0", "18L0", "20L0"] } },
+    { "if": { "size": "2BP", "tcr": "75" }, "then": { "value": ["L500", "1L00", "1L50", "2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0", "11L0", "12L0", "13L0", "15L0", "16L0", "18L0", "20L0"] } },
+    { "if": { "size": "2HW" }, "then": { "value": ["L500", "1L00", "1L50", "2L00", "2L50", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0"] } },
+    { "if": { "size": "3AP", "tcr": "50" }, "then": { "value": ["2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0"] } },
+    { "if": { "size": "3AP", "tcr": "75" }, "then": { "value": ["L500", "L680", "L750", "L820", "1L00", "1L50", "2L00", "3L00", "4L00", "5L00", "6L00", "7L00", "8L00", "9L00", "10L0"] } },
+    { "if": { "size": "3APS" }, "then": { "value": ["2L00", "3L00"] } },
+    { "text": "Ratings table p.2: 2BP is 1.5 W at 6–20 mΩ, 2 W at 5 mΩ, 3 W at 0.5–4 mΩ (±50 ppm/°C only for 2, 3, 4 mΩ at 3 W). 3AP is 3 W at 5–10 mΩ and 5 W at 0.5–4 mΩ (±50 ppm/°C only for 2, 3, 4 mΩ at 5 W). The power is not part of the ordering code; the value decides it." },
+    { "text": "Packaging per type: see KOA Appendix A (not encoded)." },
+    { "text": "The electrode length d, the height t (2HW) and the recommended pads (Appendix B) change with the value. TLR3AP 2 mΩ and TLR3APS 2 mΩ have different electrodes and different pads." }
+  ],
+  "notInPartNumber": ["power (follows from type and value)", "electrode length / pad range (follows from the value)"],
+  "source": { "url": "https://www.koaspeer.com/pdfs/TLR-2BW-2BP-2HW-3AP-3APS.pdf", "doc": "KOA Speer TLR-2BW, 2BP, 2HW, 3AP, 3APS metal plate current sense resistor", "rev": "10/29/26", "page": 1, "retrieved": "2026-12-02" },
+  "verified": true,
+  "notes": "Ordering information p.1: TLR · 2BW · D · TD · 10L0 · F · 75 (printed as separate boxes; the code is their concatenation, as on distributor listings such as TLR3APDTE3L00F50). Value lists per type and T.C.R. from the 'applications and ratings' table, p.2."
+}

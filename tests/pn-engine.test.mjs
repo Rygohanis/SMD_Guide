@@ -188,6 +188,32 @@ const pct = (c, id = 'tol') => { const m = /(\d+(?:\.\d+)?)\s*%/.exec(String(seg
     check(`codeToValue ${e} ${c} -> null`, codeToValue(e, c) === null, String(codeToValue(e, c)));
 }
 
+// ---------------------------------------------------------------- 4b. shunts (rl-notation: R = Ω point, L = mΩ point)
+for (const [code, v] of [['2L000', 0.002], ['R0100', 0.01], ['4L000', 0.004], ['L500', 0.0005], ['10L0', 0.01], ['R002', 0.002], ['L680', 0.00068]]) {
+  check(`rl-notation ${code}`, near(codeToValue('rl-notation', code), v), String(codeToValue('rl-notation', code)));
+}
+for (const [pn, pat, size, r] of [
+  ['WSLP20102L000FEA', 'vishay-wslp', '2010', 2], ['wslp20102L000fea', 'vishay-wslp', '2010', 2], ['WSLP1206R0100FEA', 'vishay-wslp', '1206', 10],
+  ['FMP-M-R002-1.0', 'isabellenhuette-fmp', '2010', 2], ['Fmp-m-r002-1.0', 'isabellenhuette-fmp', '2010', 2], ['FMP-M-R003-1.0', 'isabellenhuette-fmp', '2010', 3],
+  ['TLR3APSDTE2L00F50', 'koa-tlr', '2512', 2], ['Tlr3apsdte2l00f50', 'koa-tlr', '2512', 2], ['TLR2BWDTD10L0F75', 'koa-tlr', '1206', 10], ['TLR3APDTEL680F75', 'koa-tlr', '2512', 0.68],
+]) {
+  const c = decode(pn, patterns, data)[0];
+  eq(`shunt ${pn} pattern`, c?.patternId, pat);
+  eq(`shunt ${pn} size`, c?.info?.size, size);
+  check(`shunt ${pn} resistance ${r} mΩ`, near(c?.info?.resistance, r), String(c?.info?.resistance));
+  eq(`shunt ${pn} no warnings`, c?.warnings, []);
+  check(`shunt ${pn} hash r=`, !!c?.info?.hash.includes(`r=${r}&`), c?.info?.hash);
+}
+eq('encode WSLP 2010 2 mΩ', encode(byId['vishay-wslp'], { size: '2010', value: 0.002, tol: 'F', pack: 'EA' }).pn, 'WSLP20102L000FEA');
+eq('encode WSLP 10 mΩ uses R', encode(byId['vishay-wslp'], { size: '2010', value: 0.01, tol: 'F', pack: 'EA' }).pn, 'WSLP2010R0100FEA');
+eq('encode WSLP 2512 0.5 mΩ', encode(byId['vishay-wslp'], { size: '2512', value: 0.0005, tol: 'F', pack: 'EA' }).pn, 'WSLP2512L5000FEA');
+check('WSLP 2010 0.5 mΩ is out of range', encode(byId['vishay-wslp'], { size: '2010', value: 0.0005, tol: 'F', pack: 'EA' }).pn === null);
+check('WSLP rejects 10L00 (Vishay writes R0100)', encode(byId['vishay-wslp'], { size: '2010', value: '10L00', tol: 'F', pack: 'EA' }).pn === null);
+eq('encode TLR3APS 2 mΩ', encode(byId['koa-tlr'], { size: '3APS', term: 'D', pack: 'TE', value: 0.002, tol: 'F', tcr: '50' }).pn, 'TLR3APSDTE2L00F50');
+check('TLR3APS 5 mΩ rejected', encode(byId['koa-tlr'], { size: '3APS', term: 'D', pack: 'TE', value: 0.005, tol: 'F', tcr: '50' }).pn === null);
+eq('encode FMP 2 mΩ', encode(byId['isabellenhuette-fmp'], { material: 'M', value: 0.002, tol: '1.0' }).pn, 'FMP-M-R002-1.0');
+check('FMP-M R005 rejected (V material)', encode(byId['isabellenhuette-fmp'], { material: 'M', value: 0.005, tol: '1.0' }).pn === null);
+
 // ---------------------------------------------------------------- 5. garbage
 for (const g of ['HELLO123', '0805', '', 'GRM', '12345678901234567890', 'RC0805FR-07', 'GRM21BR71E105KA99', 'CRCW0603562R']) {
   const c = decode(g, patterns, data);

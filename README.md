@@ -4,13 +4,14 @@
 
 Live site: **https://rygohanis.github.io/SMD_Guide/**
 
-Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from 12 manufacturers (KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin, PDC, Murata, Samsung, Knowles, TDK, KEMET) side by side. It shows:
+Datasheets say "0805", but every manufacturer's 0805 is slightly different. SMD_Guide puts the published body dimensions (L, W, H with tolerances) and recommended pads from 13 manufacturers (KOA, Vishay, Yageo, KYOCERA AVX, ASJ, Walsin, PDC, Murata, Samsung, Knowles, TDK, KEMET, Isabellenhütte) side by side. It shows:
 
 - the **typical part in 3D**: the average nominal across makers, with dimension callouts
 - the **tolerance envelope**: the min of mins and max of maxes, which a footprint has to clear
 - **land patterns**: each maker's recommended pads, plus IPC-7351B pads computed from the tolerances
 - a **maker overlay**, to see how the outlines differ
 - for MLCCs, **size + rated voltage → the possible thickness classes (H)**
+- **current sense shunts**: size + **resistance value → terminal length and the maker's recommended pads** (Vishay WSLP, KOA TLR, Isabellenhütte FMP; 2010 and 2512)
 - **metal lead frame MLCCs** ("MegaCap"): L-type / J-type / tab leads, 1–2 stacked chips
 - a **part number engine**: paste an ordering code into the search box to decode it and open its sheet (with the exact thickness where the code fixes it), or build a valid ordering code from parameters on any sheet. It covers 22 series, and every datasheet example round-trips in the tests.
 
@@ -22,7 +23,8 @@ Each of the 3D layers can be switched on and off, and the classic views (iso, to
 |---|---|
 | **I (now)** | Thick-film chip resistors 0201 → 2512 (incl. 1218, 2010); chip MLCCs (X7R) 01005 → 2225 (incl. 1808, 1812, 1825, 2220); metal lead frame MLCCs 1206–2225; part number engine for every series on the site |
 | placeholder | Mouser / DigiKey listing + lifecycle check (built, waiting for API keys; hidden on the site until it has data) |
-| II | thin film / anti-sulfur / current sense · 2010 low-ohm shunts (< 7 mΩ, Isabellenhütte / KOA pad designs) · SOT-23 and other packages · automated datasheet refresh |
+| I (shunts) | Metal strip / metal plate shunts 2010 (Vishay WSLP2010, KOA TLR2HW, Isabellenhütte FMP) and 2512 (Vishay WSLP2512, KOA TLR3AP / TLR3APS), 0.5–30 mΩ, pads per value range |
+| II | thin film / anti-sulfur · more shunt series (e.g. Isabellenhütte 2512, KOA PSL) · SOT-23 and other packages · automated datasheet refresh |
 
 ```mermaid
 flowchart LR
@@ -42,6 +44,7 @@ index.html, css/, js/      static site (no build step, Three.js from CDN)
 data/catalog.json          index of datasets, manufacturers, planned Phase II types
 data/eia-sizes.json        EIA size reference 0402 → 2512
 data/resistors.thickfilm.json, data/mlcc.json   datasheet values
+data/resistors.shunt.json  shunts: value ranges → terminal length b, H, pads
 data/SCHEMA.md             data format, including tolerance, source and land-pattern conventions
 tests/core.test.mjs        node tests for the stats, IPC and search logic
 design/                    design sketches and build spec

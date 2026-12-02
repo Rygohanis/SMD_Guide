@@ -40,9 +40,10 @@
       "name": "Isabellenhütte",
       "aliases": [
         "isabellenhütte",
-        "isa"
-      ],
-      "phase": 2
+        "isabellenhuette",
+        "isa",
+        "isa-plan"
+      ]
     },
     {
       "id": "Walsin",
@@ -119,7 +120,71 @@
         "thick film",
         "thickfilm",
         "chip resistor"
-      ]
+      ],
+      "variantLabel": "Thick film"
+    },
+    {
+      "id": "shunt-lowohm",
+      "phase": 1,
+      "file": "resistors.shunt.json",
+      "family": "Passive",
+      "category": "Resistor",
+      "technology": "Current sense / shunt",
+      "shape": "shunt",
+      "dims": [
+        "L",
+        "W",
+        "H"
+      ],
+      "parent": "res-thickfilm",
+      "variantLabel": "Shunt (metal, ≤ 30 mΩ)",
+      "params": [
+        {
+          "id": "resistance",
+          "label": "Resistance",
+          "unit": "mΩ",
+          "values": [
+            0.5,
+            0.68,
+            0.75,
+            0.82,
+            1,
+            1.5,
+            2,
+            2.5,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        }
+      ],
+      "keywords": [
+        "shunt",
+        "shunts",
+        "current sense",
+        "current sensing",
+        "low ohm",
+        "low-ohm",
+        "metal strip",
+        "metal plate",
+        "power metal strip",
+        "wslp",
+        "tlr",
+        "fmp",
+        "isa-plan",
+        "milliohm",
+        "mohm"
+      ],
+      "notes": "Metal strip / metal plate shunts (Vishay WSLP, KOA TLR, Isabellenhütte FMP). Terminal length, height and the recommended pads depend on the resistance value, like MLCC height depends on voltage."
     },
     {
       "id": "mlcc",
@@ -175,21 +240,6 @@
         "thin film",
         "thinfilm"
       ]
-    },
-    {
-      "id": "shunt-lowohm",
-      "phase": 2,
-      "file": null,
-      "family": "Passive",
-      "category": "Resistor",
-      "technology": "Current sense / shunt",
-      "shape": "shunt",
-      "keywords": [
-        "shunt",
-        "current sense",
-        "low ohm"
-      ],
-      "notes": "2010 shunts <7 mOhm (Isabellenhuette, KOA) use different pad designs."
     },
     {
       "id": "mlcc-metal-frame",
