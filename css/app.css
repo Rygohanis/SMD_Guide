@@ -208,6 +208,12 @@ table{border-collapse:collapse;width:100%}
 .landt td.np{color:var(--ink2);font-family:var(--sans);font-style:italic;text-align:left}
 .landt tr.off td{opacity:.38}
 .landt tr.ipc td{color:var(--blue)}
+.dimt{margin:0 0 8px;width:100%}
+.dimt th,.dimt td{padding:6px 5px}
+.dimt th:first-child,.dimt td:first-child{padding-left:10px}
+.dimt th:not(:first-child){padding-right:30px}
+.dimt td .rl{display:block;font-weight:400;color:var(--ink2);font-size:11px;margin:2px 0 0 16px}
+.dimt td.np{text-align:right;font-style:normal}
 
 .zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .zones figure{margin:0;padding:6px 10px 10px;min-width:0}

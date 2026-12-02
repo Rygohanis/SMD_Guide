@@ -532,6 +532,12 @@ function renderSched(c) {
   const mo = ['L', 'W', 'H'].some((d) => c.st[d]?.someMaxOnly && c.st[d].minOfMins != null);
   const tn = extra.length ? (shape === 'chip-resistor' ? ' a = top electrode length, b = bottom electrode length.' : shape === 'shunt' ? ` b = bottom terminal length (Vishay T, KOA d, Isabellenhütte A) at ${fmtR(state.r)}.` : leaded ? ' E = lead foot length on the PCB.' : ' BW = termination band width.') : '';
   $('#sched-note').textContent = `A footprint that fits every selected part has to clear the max-of-maxes column. Red values set the tolerance envelope in View A.${tn}${mo ? ' * min of makers that publish a minimum; others give max only' : ''}`;
+  // per maker, like the pad table under Detail B: nominal with the maker's tolerance
+  const act = new Set(c.act.map((r) => r.mfr));
+  const cols = [['L', 'L'], ['W', 'W'], ['H', 'H'], ...extra];
+  const cell = (r, k) => (r[k] ? `<td>${tolHtml(r[k])}</td>` : '<td class="np">–</td>');
+  const drows = c.usable.map((r) => `<tr class="${act.has(r.mfr) ? '' : 'off'}"><td>${markSvg(r.mfr, 12, 4)} ${esc(recLabel(r, c.usable))}${shape === 'shunt' && r.rangeLabel ? ` <span class="rl">${esc(r.rangeLabel)}</span>` : ''}</td>${cols.map(([k]) => cell(r, k)).join('')}</tr>`);
+  $('#dimt').innerHTML = c.usable.length ? `<thead><tr><th scope="col">Maker</th>${cols.map(([, n]) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${drows.join('')}</tbody>` : '';
 }
 
 /* ---- Detail B: land pattern, top view, fixed 50 px per mm */
